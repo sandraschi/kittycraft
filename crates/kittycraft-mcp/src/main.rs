@@ -68,7 +68,7 @@ fn handle_mcp_line(store: &KittyStore, line: &str) -> Option<Value> {
 
     Some(match method {
         "initialize" => ok(json!({
-            "protocolVersion": "2024-11-05",
+            "protocolVersion": "2026-07-28",
             "capabilities": {
                 "tools": { "listChanged": false },
                 "resources": { "listChanged": false }
@@ -215,7 +215,7 @@ fn main() -> ExitCode {
             }
         }
         Cmd::Mcp => {
-            eprintln!("[kittycraft-mcp] MCP 2024-11-05 stdio ready");
+            eprintln!("[kittycraft-mcp] MCP 2026-07-28 stdio ready");
             let stdin = io::stdin();
             let mut stdout = io::stdout().lock();
             for line in stdin.lock().lines().map_while(Result::ok) {

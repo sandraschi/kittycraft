@@ -21,7 +21,7 @@ KittyCraft implements the **Pure-Rust ArtCraft** 3-tier containment harness:
 | Layer | Crate | Role |
 |---|---|---|
 | **L1 Core** | `crates/kittycraft-core` | Pure-Rust cat & kitten domain engine, SQLite persistence, bundled `SKILL.md` skills, and universal `Command` dispatch bus with zero-panic lint walls (`unwrap_used` / `expect_used` / `panic` denied). |
-| **L2 CLI + MCP** | `crates/kittycraft-mcp` | Single native `kittycraft` binary providing `clap` CLI subcommands (`skills list`) and a JSON-RPC `2024-11-05` MCP stdio server (`mcp`) with zero Python/Node runtime dependencies. |
+| **L2 CLI + MCP** | `crates/kittycraft-mcp` | Single native `kittycraft` binary providing `clap` CLI subcommands (`skills list`) and a JSON-RPC `2026-07-28` MCP stdio server (`mcp`) with zero Python/Node runtime dependencies. |
 | **L3 Desktop App** | `crates/kittycraft-app` | Native GPU-rendered `eframe`/`egui` workstation invoking L1 directly in-process (zero HTTP/WebView2 overhead). |
 
 **Lineage**: Adapted from the Storytold ArtCraft pattern ([storytold/artcraft](https://github.com/storytold/artcraft)): one workspace, one command bus, headless-first CLI + MCP + native GUI.
