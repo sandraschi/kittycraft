@@ -714,7 +714,7 @@ pub fn call_llm_turn(
 
     let raw = String::from_utf8_lossy(&output.stdout).to_string();
     let v: Value = serde_json::from_str(&raw).map_err(|e| {
-        KittyCraftError::Llm(format!("Invalid JSON from provider: {e} — raw: {raw}"))
+        KittyCraftError::Llm(format!("Invalid JSON from provider: {e} - raw: {raw}"))
     })?;
 
     if let Some(err) = v.get("error") {

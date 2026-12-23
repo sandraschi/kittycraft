@@ -356,7 +356,7 @@ pub fn ui_medical_and_insurance(ui: &mut Ui, st: &mut ViewsState, store: &Arc<Ki
                         pill_badge(ui, "24h NOTFALL", pal.danger);
                     }
                 });
-                ui.label(RichText::new(format!("  {} — {}", h.kind, h.specialty)).color(pal.text_muted));
+                ui.label(RichText::new(format!("  {} - {}", h.kind, h.specialty)).color(pal.text_muted));
             }
         });
         ui.add_space(6.0);
@@ -395,7 +395,7 @@ pub fn ui_medical_and_insurance(ui: &mut Ui, st: &mut ViewsState, store: &Arc<Ki
             }
             if let Ok(list) = store.list_vet_visits() {
                 for v in list.into_iter().take(5) {
-                    ui.label(format!("{} | {} | {} — {} ({:.2} EUR)", v.date, v.clinic, v.reason, v.diagnosis, v.cost_eur.unwrap_or(0.0)));
+                    ui.label(format!("{} | {} | {} - {} ({:.2} EUR)", v.date, v.clinic, v.reason, v.diagnosis, v.cost_eur.unwrap_or(0.0)));
                 }
             }
         });
@@ -504,7 +504,7 @@ pub fn ui_diary_and_calendar(ui: &mut Ui, st: &mut ViewsState, store: &Arc<Kitty
             if let Ok(entries) = store.list_diary(15) {
                 for e in entries {
                     ui.label(format!(
-                        "{} | {} ({}) — {} kg",
+                        "{} | {} ({}) - {} kg",
                         e.date,
                         e.title,
                         e.mood,
@@ -550,7 +550,7 @@ pub fn ui_diary_and_calendar(ui: &mut Ui, st: &mut ViewsState, store: &Arc<Kitty
             if let Ok(events) = store.list_sitter_events() {
                 for ev in events {
                     ui.label(format!(
-                        "{}..{} | {} ({}) — {}",
+                        "{}..{} | {} ({}) - {}",
                         ev.start_date,
                         ev.end_date,
                         ev.sitter_name,
@@ -653,7 +653,7 @@ pub fn ui_tools_and_photos(ui: &mut Ui, st: &mut ViewsState, store: &Arc<KittySt
             ui.separator();
             if let Ok(photos) = store.list_photos() {
                 for p in photos.into_iter().take(6) {
-                    ui.label(format!("{} | {} [{}] — {}", p.created_at, p.cat_name, p.preset, p.caption));
+                    ui.label(format!("{} | {} [{}] - {}", p.created_at, p.cat_name, p.preset, p.caption));
                 }
             }
         });

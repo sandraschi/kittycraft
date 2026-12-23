@@ -424,11 +424,11 @@ impl eframe::App for KittyCraftApp {
                                 }
                             }
                             HelpTab::Shortcuts => {
-                                ui.label("F1 — Handbuch & Kurzanleitung öffnen/schließen");
-                                ui.label("Ctrl+J — Katzi-Berater Chat Dock ein-/ausblenden");
-                                ui.label("Ctrl+K — Command Palette");
-                                ui.label("Ctrl+Mausrad / Ctrl+= / Ctrl+- — UI Zoom rein/raus");
-                                ui.label("Ctrl+0 — Zoom auf 100% zurücksetzen");
+                                ui.label("F1 - Handbuch & Kurzanleitung öffnen/schließen");
+                                ui.label("Ctrl+J - Katzi-Berater Chat Dock ein-/ausblenden");
+                                ui.label("Ctrl+K - Command Palette");
+                                ui.label("Ctrl+Mausrad / Ctrl+= / Ctrl+- - UI Zoom rein/raus");
+                                ui.label("Ctrl+0 - Zoom auf 100% zurücksetzen");
                             }
                         }
                     });
@@ -439,11 +439,11 @@ impl eframe::App for KittyCraftApp {
             egui::Window::new("Keyboard Shortcuts")
                 .open(&mut self.show_shortcuts_modal)
                 .show(&ctx, |ui| {
-                    ui.label("F1 — Handbuch & Kurzanleitung");
-                    ui.label("Ctrl+J — Katzi-Berater Chat Dock");
-                    ui.label("Ctrl+K — Command Palette");
-                    ui.label("Ctrl+Wheel / Ctrl+= / Ctrl+- — Zoom In / Out");
-                    ui.label("Ctrl+0 — Reset Zoom (100%)");
+                    ui.label("F1 - Handbuch & Kurzanleitung");
+                    ui.label("Ctrl+J - Katzi-Berater Chat Dock");
+                    ui.label("Ctrl+K - Command Palette");
+                    ui.label("Ctrl+Wheel / Ctrl+= / Ctrl+- - Zoom In / Out");
+                    ui.label("Ctrl+0 - Reset Zoom (100%)");
                 });
         }
 

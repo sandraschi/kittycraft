@@ -60,7 +60,7 @@ mod tests {
         assert_eq!(skills.len(), 2);
         for s in skills {
             assert!(s.skill_md.len() <= 12 * 1024);
-            assert!(!s.skill_md.contains('—'));
+            assert!(!s.skill_md.contains('\u{2014}'));
             assert!(skill_by_name(s.name).is_ok());
         }
         Ok(())
