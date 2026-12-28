@@ -1,0 +1,52 @@
+@id	language.name	English
+@id	kitty.status	Show KittyCraft Status
+@id	kitty.breeds_list	List Cat Breeds
+@id	kitty.match_breeds	Match Cat Breeds
+@id	kitty.toxic_check	Check Cat Toxicity
+@id	kitty.food_calc	Calculate Cat Food Ration
+@id	kitty.hospitals_and_insurance	Vet Hospitals and Insurance
+@id	kitty.diary_list	List Cat Diary Entries
+@id	kitty.diary_add	Add Cat Diary Entry
+@id	kitty.calendar_list	List Sitter Calendar
+@id	kitty.calendar_add	Add Sitter Event
+@id	kitty.vet_visit_add	Record Vet Visit
+@id	kitty.skill_read	Read Bundled Skills
+ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)
+ui	1. Lokale LLMs & Env-Keys	1. Lokale LLMs & Env-Keys
+ui	2. Aktiver Provider & BYOK	2. Aktiver Provider & BYOK
+ui	3. Coop mit Agentic DE (MCP)	3. Coop mit Agentic DE (MCP)
+ui	About KittyCraft	About KittyCraft
+ui	Allow once	Allow once
+ui	Bundled Skills	Bundled Skills
+ui	Chat (Ctrl+J)	Chat (Ctrl+J)
+ui	Checkliste seriöse Zucht	Checkliste seriöse Zucht
+ui	Command Palette... (Ctrl+K)	Command Palette... (Ctrl+K)
+ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - Reset Zoom (100%)
+ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - Zoom auf 100% zurücksetzen
+ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - Katzi-Berater Chat Dock
+ui	Ctrl+K - Command Palette	Ctrl+K - Command Palette
+ui	Die goldenen Regeln	Die goldenen Regeln
+ui	Einstellungen speichern	Einstellungen speichern
+ui	Eintrag speichern	Eintrag speichern
+ui	F1 - Handbuch & Kurzanleitung	F1 - Handbuch & Kurzanleitung
+ui	Foto-Metadaten speichern	Foto-Metadaten speichern
+ui	Futter-, Klo- & Altersrechner	Futter-, Klo- & Altersrechner
+ui	Impfplan (Katze)	Impfplan (Katze)
+ui	Katzen-Versicherungen (OP & Voll)	Katzen-Versicherungen (OP & Voll)
+ui	Katzi-Berater Chat	Katzi-Berater Chat
+ui	LLM & Settings	LLM & Settings
+ui	Leichte Katzenhaar-Allergie	Leichte Katzenhaar-Allergie
+ui	License: MIT OR Apache-2.0	License: MIT OR Apache-2.0
+ui	Mit Hund	Mit Hund
+ui	Notfall-Kliniken & Überweisungsspitäler	Notfall-Kliniken & Überweisungsspitäler
+ui	Reset Layout	Reset Layout
+ui	Reset Zoom 100% (Ctrl+0)	Reset Zoom 100% (Ctrl+0)
+ui	Senioren-Vorsorge ab 10 Jahren	Senioren-Vorsorge ab 10 Jahren
+ui	Sitter-Termin speichern	Sitter-Termin speichern
+ui	Sonnenfenster Warm	Sonnenfenster Warm
+ui	Tierarzt-Besuch dokumentieren	Tierarzt-Besuch dokumentieren
+ui	Tierarzt-Besuch speichern	Tierarzt-Besuch speichern
+ui	Tool-Calling im Chat aktivieren	Tool-Calling im Chat aktivieren
+ui	Typische Katzenkrankheiten	Typische Katzenkrankheiten
+ui	View prompt	View prompt
+ui	Willkommen bei KittyCraft	Willkommen bei KittyCraft
