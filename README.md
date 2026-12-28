@@ -7,6 +7,20 @@
 
 **Local-first cat and kitten advisor, breed encyclopedia, care/medical/legal hub, and AI chat workstation in pure Rust.** Includes kitten and adult breed portraits, daily diary, sitter calendar, bundled skills, and the `Ctrl+J` Katzi-Berater AI advisor chat dock.
 
+**Last reviewed:** 2026-12-28
+
+## Feature Matrix
+
+| Area | Status | Notes |
+|---|---|---|
+| 20-breed encyclopedia, matcher & 40 embedded cat photos | Implemented | Kitten + adult photos compiled into standalone `.exe`, resizable detail split, big aspect-preserving photos throughout |
+| Cats in Media & Film + Candid Cat Problems | Implemented | 10 iconic media cats (Garfield, Tom, Grumpy Cat, Findus, Kater Mikesch, Krummbein) + 6 candid behavior problems |
+| Care, 2-Cat Rule, Seniors, Medical, Hospitals, Toxins & Legal | Implemented | Lily emergency check, FORL/CNI, 24h hospitals, cat insurance, AT castration law & balcony safety |
+| SQLite Diary, Sitter Calendar, Calculators & Photo Tool | Implemented | Local SQLite persistence, 12 MCP tools + CLI |
+| Live LLM Discovery, Settings (`Ctrl+,`) & Skill Chat (`Ctrl+J`) | Implemented | Ollama/LM Studio discovery, Gemini/OpenAI-Compat/Anthropic BYOK, 2 bundled skills (`skill://`) |
+| Craft Quality Gates (`craft-gates.py all`) & i18n Catalogs | Implemented | 6/6 gates passing, 40 attributed assets in `ATTRIBUTION.md`, `en`/`de`/`en-XA`/`ar-XB` catalogs |
+| Full bilingual EN/DE live UI switching & headless GUI tests | Planned | Tier 2 milestone (see [docs/gaps.md](docs/gaps.md)) |
+
 ## Features
 
 - **Breed Encyclopedia**: Kitten and adult portraits with temperament, care, and housing guidance.

@@ -1,0 +1,9 @@
+[app]
+name = "kittycraft"
+crate_ui = "kittycraft-app"
+key_model = "english"
+locales_offered = ["en", "de"]
+coverage_floor = 80
+
+[skip]
+coverage = "cargo-llvm-cov not installed on host"

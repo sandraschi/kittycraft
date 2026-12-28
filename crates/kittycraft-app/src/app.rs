@@ -2,9 +2,9 @@ use crate::chat_dock::ChatDockState;
 use crate::settings_view::{ui_settings, SettingsState};
 use crate::theme::{apply_theme, palette, pill_badge};
 use crate::views::{
-    ui_behavior, ui_breeders_and_rescue, ui_diary_and_calendar, ui_encyclopedia,
-    ui_legal_and_vaccines, ui_matcher, ui_medical_and_insurance, ui_seniors, ui_tools_and_photos,
-    ui_toxins, ViewsState,
+    ui_behavior, ui_breeders_and_rescue, ui_cat_problems, ui_cats_in_media, ui_diary_and_calendar,
+    ui_encyclopedia, ui_legal_and_vaccines, ui_matcher, ui_medical_and_insurance, ui_seniors,
+    ui_tools_and_photos, ui_toxins, ViewsState,
 };
 use egui::{Key, Modifiers, RichText, ScrollArea};
 use kittycraft_core::skills::skills_list;
@@ -17,6 +17,8 @@ pub enum ActiveView {
     Encyclopedia,
     BreedersAndRescue,
     Behavior,
+    CatProblems,
+    CatsInMedia,
     Seniors,
     MedicalAndInsurance,
     LegalAndVaccines,
@@ -27,11 +29,13 @@ pub enum ActiveView {
 }
 
 impl ActiveView {
-    pub const ALL: [Self; 11] = [
+    pub const ALL: [Self; 13] = [
         Self::Matcher,
         Self::Encyclopedia,
         Self::BreedersAndRescue,
         Self::Behavior,
+        Self::CatProblems,
+        Self::CatsInMedia,
         Self::Seniors,
         Self::MedicalAndInsurance,
         Self::LegalAndVaccines,
@@ -47,6 +51,8 @@ impl ActiveView {
             Self::Encyclopedia => "Enzyklopädie (20 Rassen)",
             Self::BreedersAndRescue => "Züchter & Tierschutz",
             Self::Behavior => "Verhalten & 2-Katzen-Regel",
+            Self::CatProblems => "Probleme (Unsauberkeit & Co.)",
+            Self::CatsInMedia => "Katzen in Medien & Film",
             Self::Seniors => "Alte Katzen (Senioren)",
             Self::MedicalAndInsurance => "Medizin, Spitäler & Vers.",
             Self::LegalAndVaccines => "Recht & Impfungen",
@@ -90,11 +96,13 @@ impl KittyCraftApp {
     pub fn new(_cc: &eframe::CreationContext<'_>) -> Self {
         let store = match KittyStore::open_default() {
             Ok(s) => Arc::new(s),
-            Err(_) =>
-            {
-                #[allow(clippy::unwrap_used)]
-                Arc::new(KittyStore::open_in_memory().unwrap_or_else(|_| unreachable!()))
-            }
+            Err(_) => match KittyStore::open_in_memory() {
+                Ok(mem) => Arc::new(mem),
+                Err(e) => {
+                    eprintln!("Fatal: unable to open SQLite store: {e}");
+                    std::process::exit(1);
+                }
+            },
         };
         let chat = ChatDockState::from_store(&store);
         Self {
@@ -356,13 +364,15 @@ impl eframe::App for KittyCraftApp {
         egui::CentralPanel::default().show(ui, |ui| match self.active_view {
             ActiveView::Matcher => ui_matcher(ui, &mut self.views),
             ActiveView::Encyclopedia => ui_encyclopedia(ui, &mut self.views),
-            ActiveView::BreedersAndRescue => ui_breeders_and_rescue(ui),
-            ActiveView::Behavior => ui_behavior(ui),
-            ActiveView::Seniors => ui_seniors(ui),
+            ActiveView::BreedersAndRescue => ui_breeders_and_rescue(ui, &mut self.views),
+            ActiveView::Behavior => ui_behavior(ui, &mut self.views),
+            ActiveView::CatProblems => ui_cat_problems(ui, &mut self.views),
+            ActiveView::CatsInMedia => ui_cats_in_media(ui, &mut self.views),
+            ActiveView::Seniors => ui_seniors(ui, &mut self.views),
             ActiveView::MedicalAndInsurance => {
                 ui_medical_and_insurance(ui, &mut self.views, &self.store);
             }
-            ActiveView::LegalAndVaccines => ui_legal_and_vaccines(ui),
+            ActiveView::LegalAndVaccines => ui_legal_and_vaccines(ui, &mut self.views),
             ActiveView::Toxins => ui_toxins(ui, &mut self.views),
             ActiveView::DiaryAndCalendar => ui_diary_and_calendar(ui, &mut self.views, &self.store),
             ActiveView::ToolsAndPhotos => ui_tools_and_photos(ui, &mut self.views, &self.store),

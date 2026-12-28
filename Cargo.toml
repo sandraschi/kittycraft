@@ -24,9 +24,13 @@ chrono = { version = "0.4", features = ["serde"] }
 image = "0.25"
 rfd = "0.15"
 
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
 [workspace.lints.clippy]
 unwrap_used = "deny"
 expect_used = "deny"
 panic = "deny"
 unimplemented = "deny"
 todo = "deny"
+unreachable = "deny"

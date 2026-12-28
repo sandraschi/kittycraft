@@ -744,3 +744,165 @@ pub fn cat_human_age(cat_years: f64) -> f64 {
         24.0 + (y - 2.0) * 4.0
     }
 }
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct MediaCat {
+    pub id: String,
+    pub name: String,
+    pub era_and_medium: String,
+    pub breed_label: String,
+    pub photo_breed_id: String,
+    pub story: String,
+    pub reality_check: String,
+}
+
+pub fn media_cats() -> Vec<MediaCat> {
+    vec![
+        MediaCat {
+            id: "garfield".into(),
+            name: "Garfield".into(),
+            era_and_medium: "seit 1978 | Comic & Filme von Jim Davis".into(),
+            breed_label: "Exotic Shorthair / Rote Hauskatze (Foto: BKH)".into(),
+            photo_breed_id: "bkh".into(),
+            story: "Der sarkastische, Lasagne-liebende Kater, der Montage hasst und seinen Besitzer Jon charmant im Griff hat.".into(),
+            reality_check: "Realitäts-Check: Übergewicht ist bei echten Katzen KEIN lustiger Charakterzug -- Adipositas führt zu Diabetes, Arthrose und Fettleber! Zwiebeln & Knoblauch in Lasagne sind zudem giftig.".into(),
+        },
+        MediaCat {
+            id: "tom".into(),
+            name: "Tom (Tom & Jerry)".into(),
+            era_and_medium: "seit 1940 | MGM-Zeichentrickklassiker".into(),
+            breed_label: "Russisch Blau / Graue Hauskatze".into(),
+            photo_breed_id: "russisch_blau".into(),
+            story: "Seit über 80 Jahren auf endloser, slapstick-reicher Jagd nach Maus Jerry -- gewann 7 Oscars.".into(),
+            reality_check: "Echte Katzen haben enormen Jagdtrieb: Wohnungskatzen brauchen tägliche Jagdspiele mit Federangel + Futter-Beute am Ende, sonst jagen sie nachts menschliche Füße.".into(),
+        },
+        MediaCat {
+            id: "grumpy-cat".into(),
+            name: "Grumpy Cat (Tardar Sauce)".into(),
+            era_and_medium: "2012-2019 | Internet-Ikone & Memes".into(),
+            breed_label: "Snowshoe-Mischling (Foto: Heilige Birma)".into(),
+            photo_breed_id: "heilige_birma".into(),
+            story: "Ihr permanent grimmiger Blick machte sie weltberühmt -- dabei war Tardar Sauce im echten Leben eine sanfte, freundliche Hauskatze.".into(),
+            reality_check: "Ihr 'Grumpy'-Gesicht entstand durch Kleinwuchs und Unterbiss -- niemals gezielt nach genetischen Fehlbildungen (Qualzucht!) suchen.".into(),
+        },
+        MediaCat {
+            id: "findus".into(),
+            name: "Findus (Pettersson & Findus)".into(),
+            era_and_medium: "seit 1984 | Kinderbücher & Filme von Sven Nordqvist".into(),
+            breed_label: "Getigerte Europäisch Kurzhaar (EKH)".into(),
+            photo_breed_id: "ekh".into(),
+            story: "Der hyperaktive, sprechende kleine Kater in grüner Latzhose, der den alten Pettersson auf Trab hält und Pfannkuchentorte feiert.".into(),
+            reality_check: "Genau so quirlig sind echte junge EKH-Kitten! Deshalb immer die 2-Katzen-Regel beachten -- ein einzelnes Kitten treibt Menschen allein in den Wahnsinn.".into(),
+        },
+        MediaCat {
+            id: "kater-mikesch".into(),
+            name: "Kater Mikesch".into(),
+            era_and_medium: "1962 | Buch von Otfried Preußler & Augsburger Puppenkiste".into(),
+            breed_label: "Schwarze Hauskatze (Foto: Burma)".into(),
+            photo_breed_id: "burma".into(),
+            story: "Der mutige, kluge Kater aus Holleschitz, der sprechen lernt, in Stiefeln in die Welt zieht und den Kindern im deutschsprachigen Raum ans Herz wuchs.".into(),
+            reality_check: "Schwarze Katzen haben es im Tierheim statistisch am schwersten ('Black Cat Syndrome') -- dabei sind sie genauso wunderbare, soziale Gefährten!".into(),
+        },
+        MediaCat {
+            id: "puss-in-boots".into(),
+            name: "Der gestiefelte Kater (Puss in Boots)".into(),
+            era_and_medium: "Märchen & Shrek-Filme (ab 2004)".into(),
+            breed_label: "Rote Tabby / Abessinier-Typ".into(),
+            photo_breed_id: "abessinier".into(),
+            story: "Schwertschwingender Charmeur mit dem legendären Kulleraugen-Blick, der jeden Gegner weichkocht.".into(),
+            reality_check: "Katzen sind Meister der Manipulation beim Betteln -- konsequente Futterzeiten statt Nachgeben halten sie gesund.".into(),
+        },
+        MediaCat {
+            id: "grinsekatze".into(),
+            name: "Grinsekatze (Cheshire Cat -- Alice im Wunderland)".into(),
+            era_and_medium: "1865 (Lewis Carroll) & Disney (1951)".into(),
+            breed_label: "British Shorthair (BKH) Typ".into(),
+            photo_breed_id: "bkh".into(),
+            story: "Verschwindet langsam bis nur noch ihr breites Grinsen in der Luft hängt -- das perfekte Sinnbild für die geheimnisvolle Unabhängigkeit der Katze.".into(),
+            reality_check: "BKH-Katzen haben tatsächlich die runden 'Bäckchen', sind ruhig und souverän, wollen aber trotzdem Spielzeit und Artgenossen.".into(),
+        },
+        MediaCat {
+            id: "krummbein".into(),
+            name: "Krummbein (Crookshanks -- Harry Potter)".into(),
+            era_and_medium: "ab 1999 | Bücher & Filme von J.K. Rowling".into(),
+            breed_label: "Perserkatze (flaches Gesicht)".into(),
+            photo_breed_id: "perser".into(),
+            story: "Hermines eigensinniger, hochintelligenter Kater, der als Einziger sofort erkennt, dass Krätze kein normales Haustier ist.".into(),
+            reality_check: "WARNUNG bei Perserkatzen: Extrem flache Nasen ('Peke-Face') sind Qualzucht mit Atemnot und tränenden Augen! Nur seriöse Linien mit deutlicher Nase ('Perser mit Nase') oder Alternative wie Ragdoll/Birma wählen.".into(),
+        },
+        MediaCat {
+            id: "salem".into(),
+            name: "Salem Saberhagen (Sabrina)".into(),
+            era_and_medium: "1996-2003 | Kult-Sitcom".into(),
+            breed_label: "Schwarze Bombay / EKH (Foto: Oriental Shorthair)".into(),
+            photo_breed_id: "oriental_shorthair".into(),
+            story: "Ein in eine schwarze Katze verwandelter Hexenmeister mit Weltherrschaftsfantasien und spitzer Zunge.".into(),
+            reality_check: "Orientalen und Siamkatzen reden tatsächlich fast ununterbrochen mit ihren Menschen -- extrem sozial, niemals allein halten!".into(),
+        },
+        MediaCat {
+            id: "mrs-norris-und-maine-coon".into(),
+            name: "Mrs. Norris & Filmkater-Riesen (Maine Coon)".into(),
+            era_and_medium: "ab 2001 | Harry Potter & Kino".into(),
+            breed_label: "Maine Coon".into(),
+            photo_breed_id: "maine_coon".into(),
+            story: "Gespielt von imposanten Maine-Coon-Katzen -- sanfte Riesen mit Luchs-Pinseln an den Ohren.".into(),
+            reality_check: "Maine Coons brauchen XXL-Kratzbäume, riesige Katzentoiletten und regelmäßige HCM-Herzschall-Vorsorge beim Kardiologen.".into(),
+        },
+    ]
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct CatProblem {
+    pub title: String,
+    pub severity: String,
+    pub symptoms: String,
+    pub why_it_happens: String,
+    pub solution: String,
+}
+
+pub fn cat_problems() -> Vec<CatProblem> {
+    vec![
+        CatProblem {
+            title: "Unsauberkeit & Harnmarkieren (Pieseln aufs Bett/Sofa)".into(),
+            severity: "SEHR HOCH (häufigster Abgabegrund)".into(),
+            symptoms: "Urinieren auf weiche Flächen (Bett, Teppich, Wäsche) oder stehendes Markieren an Wände/Türen.".into(),
+            why_it_happens: "1) ZUERST IMMER MEDIZINISCH ABKLÄREN: Blasenentzündung (FLUTD), Harnsteine oder Schmerzen! 2) Zu wenig/falsche Klos (n+1 Regel!), Haubenklo, parfümiertes Streu, oder Stress/Revierkonflikt. Niemals 'Trotz'!".into(),
+            solution: "Sofort Urinprobe beim Tierarzt! Dann: n+1 große offene Klos, feines geruchloses Bentonit-Streu, 2x täglich reinigen, betroffene Stellen mit Enzymreiniger (z.B. Biodor) entduften, Kastration bei unkastrierten Tieren.".into(),
+        },
+        CatProblem {
+            title: "Kratzen an Sofas, Tapeten & Türen".into(),
+            severity: "MITTEL (Alltagskonflikt)".into(),
+            symptoms: "Katze zerlegt die neue Couch-Ecke oder Türrahmen statt den kleinen wackeligen Kratzbaum.".into(),
+            why_it_happens: "Kratzen ist Krallenpflege UND Reviermarkierung an zentralen Durchgangsorten. Billige, wackelige Kratzbäume sind zu kurz zum Strecken und werden ignoriert.".into(),
+            solution: "Stabiler, deckenhoher Kratzbaum + hohe Sisal-Kratzbretter direkt an den bevorzugten Laufwegen (neben dem Sofa!). Niemals mit Wasser besprühen -- stattdessen freundlich umsetzen und am Kratzbaum loben.".into(),
+        },
+        CatProblem {
+            title: "3-Uhr-Zoomies, Nachtaktivität & Dauer-Miauen".into(),
+            severity: "HOCH (Schlafmangel)".into(),
+            symptoms: "Katze rast um 3 Uhr morgens über das Bett, kratzt an der Schlafzimmertür oder schreit nach Futter.".into(),
+            why_it_happens: "Katzen sind dämmerungsaktiv und tagsüber in reiner Wohnungshaltung oft unausgelastet. Wer um 4 Uhr aufsteht und füttert, trainiert die Katze perfekt auf frühes Wecken!".into(),
+            solution: "Abends vor dem Schlafen 15-20 Minuten intensiv jagen (Federangel), danach die Hauptmahlzeit ('Jagen -> Fressen -> Putzen -> Schlafen'). Nachts konsequent ignorieren oder zeitgesteuerten Futterautomat nutzen.".into(),
+        },
+        CatProblem {
+            title: "Revieraggression & missglückte Zusammenführung".into(),
+            severity: "HOCH (Verletzungs- & Stressrisiko)".into(),
+            symptoms: "Fauchen, Jagen, Kämpfe mit Fellflug, Mobbing am Katzenklo ('Klomobbing') nach Einzug einer neuen Katze.".into(),
+            why_it_happens: "Katzen sind territoriale Tiere -- einfach 'zusammensetzen und machen lassen' endet oft in monatelanger Feindschaft!".into(),
+            solution: "Langsame Zusammenführung mit Gittertür (Geruchstausch, gemeinsames Füttern mit Abstand am Gitter, erst öffnen wenn beide entspannt sind). Ausreichend Klos, erhöhte Catwalks und getrennte Futterplätze schaffen.".into(),
+        },
+        CatProblem {
+            title: "Langeweile & Frust in reiner Wohnungshaltung".into(),
+            severity: "MITTEL BIS HOCH".into(),
+            symptoms: "Angriffe auf menschliche Knöchel/Hände, Herunterwerfen von Gegenständen, Kahllecken (Overgrooming) oder Apathie.".into(),
+            why_it_happens: "Einzelhaltung einer jungen Katze in einer reizarmen Wohnung ohne Kletter- und Jagdmöglichkeiten.".into(),
+            solution: "2-Katzen-Regel (passendes Alter & Geschlecht!), gesicherter Balkon (Katzennetz!), vertikale Catwalks, Fummelbretter, Clickertraining und tägliche aktive Spielrunden.".into(),
+        },
+        CatProblem {
+            title: "Freigänger-Gefahren, Straßenverkehr & Kastrationspflicht".into(),
+            severity: "SEHR HOCH (Lebensgefahr)".into(),
+            symptoms: "Hohe Unfallrate an Straßen, Revierkämpfe (FIV/FeLV-Übertragung), Giftköder/Schneckenkorn, Kippfenster-Fallen.".into(),
+            why_it_happens: "Unkastrierte Freigänger streunen kilometerweit (Paarung/Kämpfe) und verursachen massives Tierheim-Elend. In Österreich gilt gesetzliche Kastrationspflicht für alle Freigängerkatzen!".into(),
+            solution: "Freigang nur in sehr verkehrsarmer Lage, erst nach Kastration, Chip + TASSO/Animaldata-Registrierung, vollständiger Impfung (inkl. FeLV/Tollwut) -- oder sicher eingezäunter Garten / vernetzter Balkon! Kippfenster IMMER mit Kippfensterschutz sichern!".into(),
+        },
+    ]
+}
