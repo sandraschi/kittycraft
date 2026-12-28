@@ -1,53 +1,513 @@
 @id	language.name	한국어
-@id	kitty.status	Show KittyCraft Status
-@id	kitty.breeds_list	List Cat Breeds
-@id	kitty.match_breeds	Match Cat Breeds
-@id	kitty.toxic_check	Check Cat Toxicity
-@id	kitty.food_calc	Calculate Cat Food Ration
-@id	kitty.hospitals_and_insurance	Vet Hospitals and Insurance
-@id	kitty.diary_list	List Cat Diary Entries
-@id	kitty.diary_add	Add Cat Diary Entry
-@id	kitty.calendar_list	List Sitter Calendar
-@id	kitty.calendar_add	Add Sitter Event
-@id	kitty.vet_visit_add	Record Vet Visit
-@id	kitty.skill_read	Read Bundled Skills
-ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)
-ui	1. Lokale LLMs & Env-Keys	1. Lokale LLMs & Env-Keys
-ui	2. Aktiver Provider & BYOK	2. Aktiver Provider & BYOK
-ui	3. Coop mit Agentic DE (MCP)	3. Coop mit Agentic DE (MCP)
-ui	About KittyCraft	About KittyCraft
-ui	Allow once	Allow once
-ui	Bundled Skills	Bundled Skills
-ui	Chat (Ctrl+J)	Chat (Ctrl+J)
-ui	Checkliste seriöse Zucht	Checkliste seriöse Zucht
-ui	Command Palette... (Ctrl+K)	Command Palette... (Ctrl+K)
-ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - Reset Zoom (100%)
-ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - Zoom auf 100% zurücksetzen
-ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - Katzi-Berater Chat Dock
-ui	Ctrl+K - Command Palette	Ctrl+K - Command Palette
-ui	Die goldenen Regeln	Die goldenen Regeln
-ui	Einstellungen speichern	Einstellungen speichern
-ui	Einstellungen: Darstellung, Skins, Sprache & LLM	Einstellungen: Darstellung, Skins, Sprache & LLM
-ui	Eintrag speichern	Eintrag speichern
-ui	F1 - Handbuch & Kurzanleitung	F1 - Handbuch & Kurzanleitung
-ui	Foto-Metadaten speichern	Foto-Metadaten speichern
-ui	Futter-, Klo- & Altersrechner	Futter-, Klo- & Altersrechner
-ui	Impfplan (Katze)	Impfplan (Katze)
-ui	Katzen-Versicherungen (OP & Voll)	Katzen-Versicherungen (OP & Voll)
-ui	Katzi-Berater Chat	Katzi-Berater Chat
-ui	LLM & Settings	LLM & Settings
-ui	Leichte Katzenhaar-Allergie	Leichte Katzenhaar-Allergie
-ui	License: MIT OR Apache-2.0	License: MIT OR Apache-2.0
-ui	Mit Hund	Mit Hund
-ui	Notfall-Kliniken & Überweisungsspitäler	Notfall-Kliniken & Überweisungsspitäler
-ui	Reset Layout	Reset Layout
-ui	Reset Zoom 100% (Ctrl+0)	Reset Zoom 100% (Ctrl+0)
-ui	Senioren-Vorsorge ab 10 Jahren	Senioren-Vorsorge ab 10 Jahren
-ui	Sitter-Termin speichern	Sitter-Termin speichern
-ui	Sonnenfenster Warm	Sonnenfenster Warm
-ui	Tierarzt-Besuch dokumentieren	Tierarzt-Besuch dokumentieren
-ui	Tierarzt-Besuch speichern	Tierarzt-Besuch speichern
-ui	Tool-Calling im Chat aktivieren	Tool-Calling im Chat aktivieren
-ui	Typische Katzenkrankheiten	Typische Katzenkrankheiten
-ui	View prompt	View prompt
-ui	Willkommen bei KittyCraft	Willkommen bei KittyCraft
+@id	kitty.status	KittyCraft 상태 표시
+@id	kitty.breeds_list	고양이 품종 목록
+@id	kitty.match_breeds	고양이 품종 매칭
+@id	kitty.toxic_check	고양이 독성 물질 확인
+@id	kitty.food_calc	고양이 사료 급여량 계산
+@id	kitty.hospitals_and_insurance	동물병원 및 펫보험
+@id	kitty.diary_list	고양이 일기 목록
+@id	kitty.diary_add	고양이 일기 추가
+@id	kitty.calendar_list	펫시터 일정 목록
+@id	kitty.calendar_add	펫시터 일정 추가
+@id	kitty.vet_visit_add	동물병원 진료 기록 추가
+@id	kitty.skill_read	내장 스킬 읽기
+ui	- 12. Woche: Auffrischung RCP (+ bei Freigang FeLV / Leukose)	- 12주차: 종합백신(RCP) 추가접종 (외출묘는 고양이 백혈병 FeLV 포함)
+ui	- 16. Woche / 15 Monate: Grundimmunisierung abschließen; Tollwut bei Freigang/Reise.	- 16주차 / 15개월: 기초접종 완료; 외출·여행 시 광견병 접종.
+ui	- 2-Katzen-Regel: Kätzchen und junge Wohnungskatzen brauchen kätzische Gesellschaft (Ausnahme: ausdrückliche erwachsene Einzelkatzen aus dem Tierschutz).	- 2마리 원칙: 아기 고양이와 젊은 실내묘는 고양이 친구가 필요합니다(보호소에서 단독 사육을 권장하는 성묘 제외).
+ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- 8주차: 고양이 허피스·칼리시·범백혈구감소증(RCP)
+ui	- Abgabe NICHT vor der 12.-14. Lebenswoche (voll geimpft, entwurmt, sozialisiert).	- 생후 12~14주 이전 분양 금지(접종·구충·사회화 완료 후 분양).
+ui	- Arthrose erkennen: Katze springt nicht mehr auf die Fensterbank -> Aufstiegshilfen / Rampen, flacher Klo-Einstieg, Wärmekissen.	- 관절염 징후: 창턱에 못 올라가면 계단·경사로, 낮은 화장실 입구, 온열 매트 준비.
+ui	- Balkon- & Fenstersicherung: Kippfensterschutz & stabiles Katzennetz verhindern tödliche Stürze und Einklemmen.	- 발코니·창문 방묘: 틸트창 보호대와 튼튼한 방묘망으로 추락 및 끼임 사고 예방.
+ui	- CNI (Chronische Niereninsuffizienz): Viel trinken/urinieren, Gewichtsverlust.	- 만성 신부전(CKD): 다음·다뇨, 체중 감소.
+ui	- CNI-Management: Hochwertiges Nierenfutter / Phosphatbinder, mehrere Trinkbrunnen.	- CKD 관리: 고품질 신장 처방식·인 흡착제, 여러 대의 정수기 배치.
+ui	- Eltern nachweislich auf HCM (Herzultraschall) & PKD (Nieren) getestet.	- 부모묘의 HCM(심장초음파) 및 PKD(신장) 검사 증빙 확인.
+ui	- FLUTD / Harnröhrenverschluss (Kater-Notfall!): Häufiges erfolgloses Pressen am Klo -> SOFORT Notdienst!	- FLUTD / 요도 폐색(수컷 응급!): 화장실에서 계속 힘주는데 소변이 안 나옴 -> 즉시 응급실!
+ui	- FORL (Zahnresorption): Sehr schmerzhaft, äußerlich oft unsichtbar -> Dentalröntgen nötig!	- 치아흡수병변(FORL): 극심한 통증, 겉으로 잘 안 보임 -> 치과 엑스레이 필수!
+ui	- HCM (Hypertrophe Kardiomyopathie): Herzwandverdickung, besonders bei BKH, Maine Coon, Ragdoll.	- 비대성 심근병증(HCM): 심근벽 비후, 특히 브리티시 숏헤어·메인쿤·랙돌에 다발.
+ui	- Jährliches Geriatrie-Blutbild inkl. SDMA (Niere), T4 (Schilddrüse) & Blutdruck.	- 연 1회 노령묘 혈액검사(신장 SDMA, 갑상선 T4, 혈압 측정 포함).
+ui	- Kastrationspflicht (AT): Alle Katzen mit regelmäßigem Zugang ins Freie müssen kastriert werden (Ausnahme bäuerliche Zucht nur unter strengen Auflagen).	- 중성화 의무(오스트리아): 정기적으로 외출하는 모든 고양이는 중성화 필수(엄격한 농가 예외 제외).
+ui	- Katzenklo-Formel (n + 1): Anzahl Katzen + 1 Klos, offen, feines Klumpstreu, räumlich getrennt von Futter & Wasser.	- 화장실 공식(마릿수+1): 오픈형, 고운 응고형 모래, 밥그릇·물그릇과 떨어진 위치에 배치.
+ui	- Keine Abgabe von Wohnungs-Kitten in Einzelhaltung.	- 실내 아기 고양이 단독 입양 금지.
+ui	- Kratzen umlenken: Stabile hohe Kratzstämme an Laufwegen (nicht im Eck versteckt).	- 스크래칭 유도: 구석에 숨기지 말고 이동 동선에 튼튼하고 높은 스크래처 배치.
+ui	- Langsame Vergesellschaftung: Neue Katze zuerst in Ankunftszimmer, Geruchstausch, dann Gittertür mit Leckerlis.	- 점진적 합사: 새 고양이는 독립 방부터 시작, 냄새 교환 후 방묘문 너머로 간식 급여.
+ui	- Mikrochip & Heimtierausweis: Für EU-Reisen zwingend + Tollwutimpfung (mind. 21 Tage vor Abreise).	- 마이크로칩 및 EU 반려동물 여권: EU 여행 시 필수 + 광견병 접종(출발 21일 전).
+ui	- Nächtliches Miauen (kognitive Dysfunktion): Kleines Nachtlicht, feste Rituale.	- 야간 울음(인지기능 저하): 은은한 수면등과 규칙적인 일과 유지.
+ui	- Pfotenhilfe Lochen / Arche Noah Graz / Katzenhilfe lokal.	- Pfotenhilfe Lochen / Arche Noah Graz / 지역 고양이 보호단체.
+ui	- TierQuarTier Wien (1220): Moderne Katzenabteilung, klare Vermittlungschecks.	- TierQuarTier 빈(1220): 현대식 고양이 보호동, 체계적인 입양 심사.
+ui	- Vereinszugehörigkeit (KKÖ / ÖVEK / FIFe / DEKZV / TICA) mit Stammbaum.	- 공인 협회(KKÖ / ÖVEK / FIFe / DEKZV / TICA) 등록 및 혈통서 확인.
+ui	- Wiener Tierschutzverein (Tierschutzhaus Vösendorf): Kitten, Paar-Katzen & Senioren.	- 빈 동물보호협회(뵈젠도르프 보호소): 아기 고양이, 짝꿍 묘, 노령묘.
+ui	1) ZUERST IMMER MEDIZINISCH ABKLÄREN: Blasenentzündung (FLUTD), Harnsteine oder Schmerzen! 2) Zu wenig/falsche Klos (n+1 Regel!), Haubenklo, parfümiertes Streu, oder Stress/Revierkonflikt. Niemals 'Trotz'!	1) 항상 의학적 원인부터 확인: 방광염(FLUTD), 요로결석, 통증! 2) 화장실 부족(n+1 공식), 후드형 화장실, 향료 모래, 스트레스·영역 갈등. 절대 복수가 아닙니다!
+ui	1. Berater & Match: Wohnung vs. Freigang, Haushalt, Allergiehinweis & Pflege -> Top-Katzenrassen.	1. 어드바이저 & 매칭: 실내/외출, 가족 구성, 알레르기, 관리 난이도 -> 맞춤 품종 추천.
+ui	1. Lokale LLMs & Env-Keys	1. 로컬 LLM 및 환경 키
+ui	11 offizielle Craft-Skins, 7 Flotten-Sprachen (en/de/fr/es/ja/ko/zh), lokale LLM-Discovery (Ollama/LM Studio), BYOK & Agentic DE Coop.	공식 Craft 스킨 11종, 7개 언어(en/de/fr/es/ja/ko/zh), 로컬 LLM 탐지(Ollama/LM Studio), BYOK 및 Agentic DE 연동.
+ui	1865 (Lewis Carroll) & Disney (1951)	1865년(루이스 캐럴) & 디즈니(1951년)
+ui	1962 | Buch von Otfried Preußler & Augsburger Puppenkiste	1962년 | 오트프리트 프로이슬러 원작 & 아우크스부르크 인형극
+ui	1996-2003 | Kult-Sitcom	1996-2003년 | 컬트 시트콤
+ui	2-Katzen-Regel & Sozialverhalten	2마리 원칙과 사회성
+ui	2-Katzen-Regel (passendes Alter & Geschlecht!), gesicherter Balkon (Katzennetz!), vertikale Catwalks, Fummelbretter, Clickertraining und tägliche aktive Spielrunden.	2마리 원칙(연령·성별 조화), 방묘망 발코니, 수직 캣워크, 노즈워크 퍼즐, 클리커 훈련, 매일 사냥 놀이.
+ui	2. Aktiver Provider & BYOK	2. 활성 공급자 및 BYOK
+ui	2. Enzyklopädie: 20 Katzenrassen mit Kitten- und Erwachsenen-Porträt.	2. 백과사전: 아기·성묘 사진이 포함된 20개 고양이 품종.
+ui	20 Rassen	20품종
+ui	2012-2019 | Internet-Ikone & Memes	2012-2019년 | 인터넷 아이콘 & 밈
+ui	24h NOTFALL	24시간 응급
+ui	24h Notaufnahme, Kardiologie (HCM), Innere Medizin (CNI), Chirurgie	24시간 응급실, 심장내과(HCM), 내과(CKD), 외과
+ui	24h Notfall, Innere Medizin, Dermatologie	24시간 응급, 내과, 피부과
+ui	3-Uhr-Zoomies, Nachtaktivität & Dauer-Miauen	새벽 3시 우다다, 야행성 활동 및 계속 울기
+ui	3. Coop mit Agentic DE (MCP)	3. Agentic DE 연동 (MCP)
+ui	3. Züchter & Tierschutz: KKÖ/FIFe/TICA-Checks & Tierheime.	3. 브리더 & 보호소: KKÖ/FIFe/TICA 체크리스트 및 보호소.
+ui	4. Verhalten & 2-Katzen-Regel: Klo-Formel (n+1), Kratzmöbel & Gittertür.	4. 행동 & 2마리 원칙: 화장실 공식(n+1), 스크래처, 방묘문 합사.
+ui	5. Medizin, Gift-Lexikon & Senioren: Lilien-Notfall, FORL, CNI, 24h-Kliniken & Versicherungen.	5. 의료·독성 사전·노령묘: 백합 응급, FORL, CKD, 24시 병원 및 보험.
+ui	6. Katzi-Tagebuch, Sitter-Kalender, Rechner & Phototool.	6. 고양이 일기, 펫시터 일정, 계산기 및 포토 툴.
+ui	7. AI Katzi-Berater Chat (Ctrl+J): Fragen direkt mit gebündelten Skills klären.	7. AI 고양이 어드바이저 채팅(Ctrl+J): 내장 스킬로 바로 질문하세요.
+ui	API Key (BYOK):	API 키 (BYOK):
+ui	Abends vor dem Schlafen 15-20 Minuten intensiv jagen (Federangel), danach die Hauptmahlzeit ('Jagen -> Fressen -> Putzen -> Schlafen'). Nachts konsequent ignorieren oder zeitgesteuerten Futterautomat nutzen.	취침 전 15~20분 깃털 낚싯대로 격렬히 사냥 놀이 후 식사 급여('사냥 -> 식사 -> 그루밍 -> 수면'). 밤중 요구는 일관되게 무시하거나 자동급식기 사용.
+ui	Abessinier	아비시니안
+ui	About KittyCraft	KittyCraft 정보
+ui	Agria Tierversicherung	Agria 반려동물 보험
+ui	Aktiv	활발함
+ui	Aktivität:	활동량:
+ui	Akutes Nierenversagen innerhalb 24-72h - schon Pollen oder Vasenwasser!	24~72시간 내 급성 신부전 - 꽃가루나 꽃병 물만으로도 치명적!
+ui	Allianz / Helvetia PetCare	Allianz / Helvetia PetCare
+ui	Allow once	한 번 허용
+ui	Alte Katzen (Senioren 11+)	노령묘 (11세 이상)
+ui	Alte Katzen (Senioren)	노령묘 케어
+ui	Angriffe auf menschliche Knöchel/Hände, Herunterwerfen von Gegenständen, Kahllecken (Overgrooming) oder Apathie.	사람 발목·손 공격, 물건 떨어뜨리기, 과도한 그루밍(탈모) 또는 무기력.
+ui	Anzahl Katzen:	고양이 수:
+ui	Anzeichen:	징후:
+ui	Augen-Fokus	눈동자 포커스
+ui	Ausgeglichen, anhänglich, sozial - verträgt kaum Einzelhaltung.	균형 잡히고 애교 많으며 사교적 - 외동 생활은 어려움.
+ui	Auto / Settings...	자동 / 설정...
+ui	BKH-Katzen haben tatsächlich die runden 'Bäckchen', sind ruhig und souverän, wollen aber trotzdem Spielzeit und Artgenossen.	브리티시 숏헤어는 실제로 동그란 볼과 차분한 매력이 있지만, 놀이 시간과 친구도 꼭 필요합니다.
+ui	BYOK-Key eingetragen.	BYOK 키 입력됨.
+ui	Balinese	발리니즈
+ui	Barmenia Tierkrankenversicherung	Barmenia 반려동물 건강보험
+ui	Base URL:	기본 URL:
+ui	Bedarf: ~{kcal} kcal/Tag -> {wet} g Nassfutter ODER {dry} g Trockenfutter	권장량: 약 {kcal} kcal/일 -> 습식 {wet} g 또는 건식 {dry} g
+ui	Befund:	진단 소견:
+ui	Bengal	뱅갈
+ui	Berater & Match	어드바이저 & 매칭
+ui	Bewährte Abdeckung bei stationären Klinikaufenthalten & Diagnostik.	입원 치료 및 정밀 검사에 검증된 보장.
+ui	Beziehung:	관계:
+ui	Bilder	이미지
+ui	Bildpfad:	이미지 경로:
+ui	Bis:	종료일:
+ui	Britisch Kurzhaar (BKH)	브리티시 숏헤어 (BSH)
+ui	British Shorthair (BKH) Typ	브리티시 숏헤어 계열
+ui	Bundled Skills	내장 스킬
+ui	Burma (Burmese)	버미즈
+ui	CMS-Gentest, HCM & Ohrenpflege; kälteempfindlich.	CMS 유전자 검사, HCM 및 귀 관리; 추위에 약함.
+ui	Canadian Sphynx	캐나디안 스핑크스
+ui	Caption:	캡션:
+ui	Chat (Ctrl+J)	채팅 (Ctrl+J)
+ui	Chat Preprompt (Skills + Live Status)	채팅 사전 프롬프트 (스킬 + 상태)
+ui	Chat-Transkripte lokal speichern (.jsonl)	채팅 기록 로컬 저장 (.jsonl)
+ui	Chat: AN	채팅: 켜짐
+ui	Chat: AUS	채팅: 꺼짐
+ui	Checkliste seriöse Zucht	신뢰할 수 있는 브리더 체크리스트
+ui	Clear	지우기
+ui	Clown unter den Katzen, schläft gern unter der Decke.	고양이계의 개그맨, 이불 속에서 자는 것을 좋아함.
+ui	Command Palette	명령 팔레트
+ui	Command Palette... (Ctrl+K)	명령 팔레트... (Ctrl+K)
+ui	Command: {cmd}	명령어: {cmd}
+ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - 확대/축소 초기화 (100%)
+ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - 화면 배율 100%로 초기화
+ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - 고양이 어드바이저 채팅 도크
+ui	Ctrl+J - Katzi-Berater Chat Dock ein-/ausblenden	Ctrl+J - 고양이 어드바이저 채팅 표시/숨김
+ui	Ctrl+K - Command Palette	Ctrl+K - 명령 팔레트
+ui	Ctrl+Mausrad / Ctrl+= / Ctrl+- - UI Zoom rein/raus	Ctrl+휠 / Ctrl+= / Ctrl+- - UI 확대/축소
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- - Zoom In / Out	Ctrl+휠 / Ctrl+= / Ctrl+- - 확대 / 축소
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- / Klick = Reset 100%	Ctrl+휠 / Ctrl+= / Ctrl+- / 클릭 = 100% 초기화
+ui	Datei...	파일...
+ui	Datum:	날짜:
+ui	Denke nach...	생각 중...
+ui	Deny	거부
+ui	Der gestiefelte Kater (Puss in Boots)	장화 신은 고양이
+ui	Der hyperaktive, sprechende kleine Kater in grüner Latzhose, der den alten Pettersson auf Trab hält und Pfannkuchentorte feiert.	초록 멜빵바지를 입고 말하는 장난꾸러기 고양이. 페트손 할아버지를 바쁘게 만들고 팬케이크를 사랑함.
+ui	Der mutige, kluge Kater aus Holleschitz, der sprechen lernt, in Stiefeln in die Welt zieht und den Kindern im deutschsprachigen Raum ans Herz wuchs.	말을 배워 장화를 신고 모험을 떠나는 용감하고 똑똑한 고양이 미케슈.
+ui	Der sarkastische, Lasagne-liebende Kater, der Montage hasst und seinen Besitzer Jon charmant im Griff hat.	월요일을 싫어하고 라자냐를 사랑하는 시니컬한 치즈 고양이. 집사 존을 손바닥 위에서 다룸.
+ui	Devon Rex	데본 렉스
+ui	Dichtes Plüsch-Kurzhaar (Blue, Lilac, Silver Tabby)	빽빽하고 포근한 단모 (블루, 라일락, 실버 태비)
+ui	Die goldenen Regeln	고양이 양육 황금 규칙
+ui	Du	나
+ui	EUR:	EUR:
+ui	Echte Katzen haben enormen Jagdtrieb: Wohnungskatzen brauchen tägliche Jagdspiele mit Federangel + Futter-Beute am Ende, sonst jagen sie nachts menschliche Füße.	실제 고양이는 사냥 본능이 강합니다. 실내묘는 매일 낚싯대 사냥 놀이 후 간식 보상을 주지 않으면 밤에 사람 발을 사냥합니다.
+ui	Edit	편집
+ui	Ein in eine schwarze Katze verwandelter Hexenmeister mit Weltherrschaftsfantasien und spitzer Zunge.	검은 고양이로 변한 마법사. 세계 정복을 꿈꾸며 독설이 특기.
+ui	Einstellungen speichern	설정 저장
+ui	Einstellungen: Darstellung, Skins, Sprache & LLM	설정: 외관, 스킨, 언어 및 LLM
+ui	Eintrag speichern	일기 저장
+ui	Einzelhaltung einer jungen Katze in einer reizarmen Wohnung ohne Kletter- und Jagdmöglichkeiten.	오를 곳과 사냥 놀이가 없는 단조로운 집에서의 어린 고양이 단독 사육.
+ui	Empfohlene Katzenklos (n + 1): {count} Klos	권장 화장실 수 (n + 1): {count}개
+ui	Energie, Zoomies & Auslastung	에너지, 우다다 및 활동량 해소
+ui	Energie: {energy}/5 | Stimmfreude: {vocal}/5	활동량: {energy}/5 | 수다성: {vocal}/5
+ui	Eng anliegendes Point-Kurzhaar	몸에 밀착된 포인트 단모
+ui	Entspricht ca. {years} Menschenjahren	사람 나이로 약 {years}세 상당
+ui	Env-Key automatisch erkannt (leer lassen ok).	환경 변수 키 자동 감지됨 (비워두어도 됨).
+ui	Environment API-Keys:	환경 변수 API 키:
+ui	Enzyklopädie (20 Rassen)	품종 백과 (20종)
+ui	Erbrechen, Durchfall, Nierenrisiko.	구토, 설사, 신장 손상 위험.
+ui	Erhöhter Fell-/Pflegeaufwand	털 관리 부담이 다소 높음
+ui	Erwachsen	성묘
+ui	Europa / Österreich	유럽 / 오스트리아
+ui	Europäisch Kurzhaar (Hauskatze)	유러피안 숏헤어 (코리안/집고양이)
+ui	Exotic Shorthair / Rote Hauskatze (Foto: BKH)	엑조틱 숏헤어 / 치즈 고양이 (사진: BSH)
+ui	Extra System-Hinweis:	추가 시스템 지시:
+ui	Extrem gesprächig, sozial, hasst Alleinsein, sehr anhänglich.	매우 수다스럽고 사교적이며 혼자 있는 것을 싫어함.
+ui	Extrem verschmust, sucht Wärme, verspielt und menschenfixiert.	애교가 넘치고 따뜻한 곳을 찾으며 사람에게 밀착함.
+ui	F1 - Handbuch & Kurzanleitung	F1 - 설명서 및 빠른 시작
+ui	F1 - Handbuch & Kurzanleitung öffnen/schließen	F1 - 설명서 및 빠른 시작 열기/닫기
+ui	Familie mit Kindern	어린이가 있는 가정
+ui	Fauchen, Jagen, Kämpfe mit Fellflug, Mobbing am Katzenklo ('Klomobbing') nach Einzug einer neuen Katze.	새 고양이 입양 후 하악질, 추격, 털 날리는 싸움, 화장실 매복 괴롭힘.
+ui	Fehler: {err}	오류: {err}
+ui	Fell: {coat} (Pflege {grooming}/5)	피모: {coat} (관리 {grooming}/5)
+ui	File	파일
+ui	Findus (Pettersson & Findus)	핀두스 (페트손과 핀두스)
+ui	Foto gespeichert.	사진이 저장되었습니다.
+ui	Foto-Metadaten speichern	사진 메타데이터 저장
+ui	Frage zu Katze, Rasse, Lilien-Notfall, Klo-Regel...	고양이, 품종, 백합 응급, 화장실 규칙 등을 질문하세요...
+ui	Frankreich	프랑스
+ui	Frankreich / Myanmar	프랑스 / 미얀마
+ui	Freie Tierarztwahl, bis zu 100% GOT-Erstattung im Premium-Tarif.	자유로운 병원 선택, 프리미엄 플랜 최대 100% 보장.
+ui	Freigang / Garten	외출 / 정원
+ui	Freigang nur in sehr verkehrsarmer Lage, erst nach Kastration, Chip + TASSO/Animaldata-Registrierung, vollständiger Impfung (inkl. FeLV/Tollwut) -- oder sicher eingezäunter Garten / vernetzter Balkon! Kippfenster IMMER mit Kippfensterschutz sichern!	교통량이 극히 적은 지역에서만 중성화·마이크로칩 등록·완전 접종(FeLV/광견병) 후 외출하거나 방묘 정원·발코니를 이용하세요! 틸트창 보호대는 필수입니다!
+ui	Freigänger-Gefahren, Straßenverkehr & Kastrationspflicht	외출묘 위험, 교통사고 및 중성화 의무
+ui	Freundlich, klettert hervorragend, liebt gesicherten Balkon/Garten.	온순하고 등반을 잘하며 안전한 발코니와 정원을 좋아함.
+ui	Futter-, Klo- & Altersrechner	사료·화장실·나이 계산기
+ui	Futterration, Katzenklo-Formel (n+1), Menschenjahre & Foto-Archiv.	사료 급여량, 화장실 공식(n+1), 사람 나이 환산, 사진 아카이브.
+ui	Für ungesicherten Freigang ungeeignet	보호 장치 없는 자유 외출에 부적합
+ui	Fütterung & Hinweise:	급여 및 주의사항:
+ui	GSD-IV Gentest, HCM & PK-Defizienz beim Züchter abfragen.	브리더에게 GSD-IV 유전자 검사, HCM 및 PK 결핍증 확인.
+ui	Garfield	가필드
+ui	Gegenüber Hunden oft zurückhaltend	강아지에게 다소 경계심을 보일 수 있음
+ui	Gemini Modelle:	Gemini 모델:
+ui	Genau so quirlig sind echte junge EKH-Kitten! Deshalb immer die 2-Katzen-Regel beachten -- ein einzelnes Kitten treibt Menschen allein in den Wahnsinn.	실제 아기 고양이도 똑같이 에너지가 넘칩니다! 2마리 원칙을 지키세요 -- 외동 아기 고양이는 집사를 지치게 합니다.
+ui	Generell sehr gesund; Fel-d1 Allergengehalt oft etwas niedriger.	전반적으로 매우 건강하며 알레르겐 Fel-d1 수치가 다소 낮은 편.
+ui	Gespeichert.	저장되었습니다.
+ui	Gespielt von imposanten Maine-Coon-Katzen -- sanfte Riesen mit Luchs-Pinseln an den Ohren.	위풍당당한 메인쿤이 연기 -- 귀 끝 털이 멋진 온순한 거인.
+ui	Gesundheit: {health}	건강 주의사항: {health}
+ui	Gesundheitsgeprüfte Linien	건강 검진 완료 혈통
+ui	Getigerte Europäisch Kurzhaar (EKH)	고등어 태비 유러피안 숏헤어
+ui	Gewicht (kg):	체중 (kg):
+ui	Gewicht, Stimmung, Pflege & Katzensitter-Betreuung lokal in SQLite speichern.	체중, 기분, 케어 및 펫시터 일정을 로컬 SQLite에 저장합니다.
+ui	Gift-Lexikon & Notfall-Check	독성 사전 & 응급 확인
+ui	Gift-Lexikon (Lilien!)	독성 사전 (백합 주의!)
+ui	Glattes, sehr kurzes Fell in vielen Farben	매끄럽고 매우 짧은 다양한 색상의 털
+ui	Glänzendes Rosetten- oder Marmor-Kurzhaar	윤기 나는 로젯 또는 마블 무늬 단모
+ui	Grinsekatze (Cheshire Cat -- Alice im Wunderland)	체셔 고양이 (이상한 나라의 앨리스)
+ui	Großbritannien	영국
+ui	Grumpy Cat (Tardar Sauce)	그럼피 캣 (타르타르 소스)
+ui	Grund:	방문 사유:
+ui	HCM & PKD testen lassen.	HCM 및 PKD 검사 권장.
+ui	HCM & PKD testen lassen; oft verträglicher bei leichter Allergie.	HCM·PKD 검사 권장; 경미한 알레르기에 비교적 잘 맞는 편.
+ui	HCM & Taubheits-Check bei überwiegend weißen Linien.	흰 털 비중이 높은 혈통은 HCM 및 청력 검사 필요.
+ui	HCM, Hüftdysplasie (HD), SMA & PKD; braucht viel Platz & große Klos.	HCM, 고관절 이형성(HD), SMA, PKD 주의; 넓은 공간과 특대형 화장실 필요.
+ui	HCM-Gentest & Herzschall wichtig; reine Wohnungshaltung empfohlen.	HCM 유전자 검사 및 심장초음파 중요; 완전 실내 사육 권장.
+ui	HCM-Schall & PKD-Test bei Zucht; neigt zu Übergewicht.	번식 시 HCM 초음파·PKD 검사 중요; 비만 주의.
+ui	HOCH	높음
+ui	HOCH (Schlafmangel)	높음 (수면 부족)
+ui	HOCH (Verletzungs- & Stressrisiko)	높음 (부상 및 스트레스 위험)
+ui	Haarlos mit feinem Pfirsichflaum	털이 없고 복숭아 솜털 같은 피부
+ui	Halblanghaar mit blauen Augen (Point-Variante der Sibirischen)	푸른 눈의 세미롱헤어 (시베리안 포인트 변종)
+ui	Halblanghaar ohne dichte Unterwolle, weiße Pfoten	속털이 적고 하얀 양말 발의 세미롱헤어
+ui	Haltung:	사육 환경:
+ui	Handbuch & Kurzanleitung (F1)...	설명서 및 빠른 시작 (F1)...
+ui	Haushalt:	가족 구성:
+ui	Heilige Birma	버만
+ui	Help	도움말
+ui	Herkunft: {origin} | Gewicht: {weight} | Lebenserwartung: {lifespan} J.	원산지: {origin} | 체중: {weight} | 기대 수명: {lifespan}년
+ui	Hermines eigensinniger, hochintelligenter Kater, der als Einziger sofort erkennt, dass Krätze kein normales Haustier ist.	헤르미온느의 고집 세고 영리한 고양이. 스캐버스가 평범한 쥐가 아님을 단번에 알아봄.
+ui	Herzrasen, Unruhe, Erbrechen, Krämpfe (Theobromin).	빈맥, 불안, 구토, 경련 (테오브로민 중독).
+ui	Hinweis: Chat sendet App-Daten an {provider}.	안내: 채팅이 앱 데이터를 {provider}(으)로 전송합니다.
+ui	Hochaktiv, sehr intelligent, fordert Beschäftigung & Kletterwände.	활동량이 매우 높고 영리하며 캣월과 충분한 놀이가 필요함.
+ui	Hofheim am Taunus	호프하임 암 타우누스
+ui	Hohe Unfallrate an Straßen, Revierkämpfe (FIV/FeLV-Übertragung), Giftköder/Schneckenkorn, Kippfenster-Fallen.	높은 교통사고율, 영역 싸움(FIV/FeLV 전염), 독극물 미끼, 틸트창 끼임 사고.
+ui	Hoher Bewegungsdrang - Wohnung ohne Freigang/Catwalk kritisch	운동 욕구가 매우 높아 캣워크 없는 실내 환경은 어려움
+ui	Hypokaliämie-Test & Diabetes-Prävention (Gewicht).	저칼륨혈증 검사 및 당뇨 예방(체중 관리).
+ui	Hämolyse (Blutarmut), blasse Schleimhäute, Schwäche.	용혈성 빈혈, 창백한 잇몸, 기력 저하.
+ui	Ihr 'Grumpy'-Gesicht entstand durch Kleinwuchs und Unterbiss -- niemals gezielt nach genetischen Fehlbildungen (Qualzucht!) suchen.	뾰루퉁한 얼굴은 왜소증과 부정교합 때문 -- 유전적 기형을 노린 비윤리적 번식은 절대 피하세요.
+ui	Ihr permanent grimmiger Blick machte sie weltberühmt -- dabei war Tardar Sauce im echten Leben eine sanfte, freundliche Hauskatze.	늘 화난 표정으로 세계적 스타가 되었지만 실제로는 매우 순하고 다정한 집고양이였습니다.
+ui	Impfpass & Chip-Registrierung	예방접종 수첩 및 마이크로칩 등록
+ui	Impfplan (Katze)	예방접종 일정 (고양이)
+ui	Intelligent, leise, gegenüber Fremden scheu, bindet sich stark.	영리하고 조용하며 낯가림이 있지만 보호자와 깊은 유대를 맺음.
+ui	Iran / Großbritannien	이란 / 영국
+ui	Jetzt scannen	지금 스캔
+ui	Kanada	캐나다
+ui	Kartäuser (Chartreux)	샤르트뢰
+ui	Kaschmirartiges Halblanghaar (weiß mit Farbzeichnung)	캐시미어 같은 세미롱헤어 (흰 바탕에 포인트 무늬)
+ui	Kater Mikesch	수컷 고양이 미케슈
+ui	Katze	고양이
+ui	Katze rast um 3 Uhr morgens über das Bett, kratzt an der Schlafzimmertür oder schreit nach Futter.	새벽 3시에 침대 위를 질주하거나 방문을 긁고 밥 달라고 계속 울음.
+ui	Katze zerlegt die neue Couch-Ecke oder Türrahmen statt den kleinen wackeligen Kratzbaum.	작고 흔들리는 스크래처 대신 새 소파 모서리나 문틀을 뜯어놓음.
+ui	Katzen in Medien & Film	미디어·영화 속 고양이
+ui	Katzen in Medien, Film & Popkultur	미디어, 영화 및 대중문화 속 고양이
+ui	Katzen sind Meister der Manipulation beim Betteln -- konsequente Futterzeiten statt Nachgeben halten sie gesund.	고양이는 간식 조르기의 달인 -- 흔들리지 않고 정해진 급여 시간을 지키는 것이 건강의 비결입니다.
+ui	Katzen sind dämmerungsaktiv und tagsüber in reiner Wohnungshaltung oft unausgelastet. Wer um 4 Uhr aufsteht und füttert, trainiert die Katze perfekt auf frühes Wecken!	고양이는 박명박모성이라 낮에 에너지가 남기 쉽습니다. 새벽 4시에 일어나 밥을 주면 매일 일찍 깨우도록 훈련시키는 셈입니다!
+ui	Katzen sind territoriale Tiere -- einfach 'zusammensetzen und machen lassen' endet oft in monatelanger Feindschaft!	고양이는 영역 동물입니다 -- 무작정 합사하면 몇 달간 적대 관계가 이어질 수 있습니다!
+ui	Katzen- & Kitten-Berater	고양이·아기 고양이 어드바이저
+ui	Katzen-Berater & Match	고양이 어드바이저 & 품종 매칭
+ui	Katzen-Enzyklopädie (20 Rassen)	고양이 품종 백과 (20종)
+ui	Katzen-Probleme ohne Beschönigung	고양이 문제 행동 현실 가이드
+ui	Katzen-Versicherungen (OP & Voll)	고양이 보험 (수술 & 종합)
+ui	Katzenjahre:	고양이 나이:
+ui	Katzenmedizin, Ultraschall, Chirurgie	고양이 내과, 초음파, 외과
+ui	Katzenname:	고양이 이름:
+ui	Katzensitter-Kalender	펫시터 캘린더
+ui	Katzi-Berater Chat	고양이 어드바이저 채팅
+ui	Katzi-Phototool	고양이 포토 툴
+ui	Katzi-Tagebuch & Sitter	일기 & 펫시터
+ui	Katzi-Tagebuch & Sitter-Kalender	고양이 일기 & 펫시터 캘린더
+ui	Kein API-Key gefunden - bitte BYOK eingeben oder Env-Key setzen.	API 키가 없습니다 - BYOK를 입력하거나 환경 변수를 설정하세요.
+ui	Kein Höchstaufnahmealter, lebenslange Deckung, Zahn/FORL je nach Tarif.	가입 연령 상한 없음, 평생 보장, 플랜에 따라 치과/FORL 보장.
+ui	Keyboard Shortcuts	키보드 단축키
+ui	Keyboard Shortcuts...	키보드 단축키...
+ui	Kinderfreundlich & geduldig	어린이에게 친절하고 인내심이 강함
+ui	Kitten	아기 고양이
+ui	Kitten- & Erwachsenen-Porträt, Charakter, Fellpflege & Erbkrankheiten.	아기·성묘 사진, 성격, 털 관리 및 유전 질환 안내.
+ui	Kitten-Pastell	아기 고양이 파스텔
+ui	KittyCraft Handbuch, Docs & Bundled Skills	KittyCraft 설명서, 문서 및 내장 스킬
+ui	KittyCraft bringt einen vollständigen stdio MCP-Server mit (Tools + Bundled Skills als MCP Resources). In Antigravity / Claude / Cursor ist kein separater API-Key nötig:	KittyCraft는 완전한 stdio MCP 서버(도구 + 내장 스킬 리소스)를 포함합니다. Antigravity / Claude / Cursor에서는 별도 API 키가 필요 없습니다:
+ui	Kletterfreudig, wasserliebend, sozial, verspielt bis ins Alter.	등반과 물을 좋아하고 사교적이며 나이 들어서도 활발함.
+ui	Klicke ein Modell zum Auswählen:	사용할 모델을 클릭하세요:
+ui	Klinik:	병원:
+ui	Kommt bei langsamer Gewöhnung gut mit Hunden klar	천천히 적응시키면 강아지와도 잘 지냄
+ui	Kranken- & OP-Schutz	질병 및 수술 보장
+ui	Kratzbaum & Catwalks	캣타워 & 캣워크
+ui	Kratzen an Sofas, Tapeten & Türen	소파, 벽지, 문 긁기
+ui	Kratzen ist Krallenpflege UND Reviermarkierung an zentralen Durchgangsorten. Billige, wackelige Kratzbäume sind zu kurz zum Strecken und werden ignoriert.	스크래칭은 발톱 관리이자 동선 위의 영역 표시입니다. 낮고 흔들리는 스크래처는 기지개를 켤 수 없어 외면당합니다.
+ui	Krummbein (Crookshanks -- Harry Potter)	크룩생크 (해리 포터)
+ui	Kurz gewelltes Lockenfell	짧고 물결치는 곱슬털
+ui	Kurzanleitung	빠른 시작
+ui	Kurzhaar (Tiger, Schwarz-Weiß, Glückskatze, Rot)	단모 (고등어, 턱시도, 삼색, 치즈)
+ui	LEBENSGEFAHR	생명 위험
+ui	LEBENSGEFAHR (EXTREM TOXISCH)	생명 위험 (극독성)
+ui	LLM & Chat-Einstellungen...	LLM 및 채팅 설정...
+ui	LLM & Settings	LLM 및 설정
+ui	LMU Kleintiermedizinische Klinik	LMU 소동물 의학 클리닉
+ui	Langes seidiges Fell mit viel Unterwolle	풍성한 속털의 비단결 장모
+ui	Langeweile & Frust in reiner Wohnungshaltung	실내 생활의 지루함과 스트레스
+ui	Langhaar mit Halskrause & Luchspinseln	목 갈기와 스라소니 귀털이 있는 장모
+ui	Langhaar mit Kragen und Schneeschuh-Pfoten	목 장식털과 설피 발의 장모
+ui	Langsame Zusammenführung mit Gittertür (Geruchstausch, gemeinsames Füttern mit Abstand am Gitter, erst öffnen wenn beide entspannt sind). Ausreichend Klos, erhöhte Catwalks und getrennte Futterplätze schaffen.	방묘문을 이용한 단계적 합사(냄새 교환, 거리 두고 함께 급여, 둘 다 편안할 때 개방). 충분한 화장실, 수직 공간, 분리된 식사 공간 마련.
+ui	Lassie Katzenversicherung	Lassie 고양이 보험
+ui	Leichte Katzenhaar-Allergie	가벼운 고양이 알레르기 있음
+ui	Leise, treu, beobachtet gern, sanft im Umgang.	조용하고 충직하며 관찰을 즐기는 온순한 성격.
+ui	License: MIT OR Apache-2.0	라이선스: MIT OR Apache-2.0
+ui	Lilien (Lilium / Taglilie / Blumenvase)	백합류 (백합 / 원추리 / 꽃병 물)
+ui	Lilien, Paracetamol, Teebaumöl, Pflanzen & Lebensmittel sofort prüfen.	백합, 아세트아미노펜, 티트리 오일, 식물 및 식품 독성을 즉시 확인하세요.
+ui	Lokal - kein API-Key erforderlich.	로컬 - API 키 불필요.
+ui	Lösung & Management: {solution}	해결책 및 관리: {solution}
+ui	MITTEL	보통
+ui	MITTEL (Alltagskonflikt)	보통 (일상 갈등)
+ui	MITTEL BIS HOCH	보통~높음
+ui	Mag eher ruhige Haushalte ohne Trubel	조용하고 차분한 가정을 선호함
+ui	Maine Coon	메인쿤
+ui	Maine Coons brauchen XXL-Kratzbäume, riesige Katzentoiletten und regelmäßige HCM-Herzschall-Vorsorge beim Kardiologen.	메인쿤은 초대형 캣타워, 특대형 화장실, 정기적인 심장내과 HCM 초음파 검진이 필요합니다.
+ui	Maul vorsichtig ausspülen, bei Atemnot Tierarzt.	입을 부드럽게 헹구고 호흡 곤란 시 즉시 내원.
+ui	Max	최대화
+ui	Max. Fellpflege (1-5):	최대 털 관리 (1-5):
+ui	Maximale Tool-Runden (6) erreicht.	최대 도구 실행 횟수(6회)에 도달했습니다.
+ui	Medizin, Spitäler & Vers.	의료, 병원 및 보험
+ui	Medizin, Tierspitäler & Versicherung	의료, 동물병원 및 펫보험
+ui	Miau! Ich bin der KittyCraft-Berater (mit Katzen-Skill). Frag mich z.B.:\n- 'Welche Katze passt zu einer ruhigen Wohnung bei Senioren?'\n- 'Meine Katze hat an einer Lilie geknabbert - was tun?'\n- 'Wie funktioniert die 2-Katzen-Regel & die n+1 Klo-Regel?'	야옹! KittyCraft 고양이 어드바이저입니다(전문 스킬 탑재). 이렇게 물어보세요:\n- '어르신이 사는 조용한 아파트에 어울리는 품종은?'\n- '고양이가 백합을 갉아먹었는데 어떡하죠?'\n- '2마리 원칙과 n+1 화장실 공식은 어떻게 되나요?'
+ui	Mit Hund	강아지와 함께
+ui	Model:	모델:
+ui	Monstera / Dieffenbachia / Weihnachtsstern	몬스테라 / 디펜바키아 / 포인세티아
+ui	Mrs. Norris & Filmkater-Riesen (Maine Coon)	노리스 부인과 영화 속 대형묘 (메인쿤)
+ui	Myanmar / Großbritannien	미얀마 / 영국
+ui	Märchen & Shrek-Filme (ab 2004)	동화 및 슈렉 영화 (2004년~)
+ui	München	뮌헨
+ui	Neu: Tagebuch / Sitter	새로 만들기: 일기 / 펫시터
+ui	Neugierig, athletisch, klettert hoch, braucht viel Interaktion.	호기심 많고 운동 신경이 뛰어나며 높은 곳과 교감을 좋아함.
+ui	Neva Masquerade	네바 마스커레이드
+ui	Nieren-, Herz- & Gelenk-Vorsorge	신장·심장·관절 예방 관리
+ui	Nierendiät (CNI), Arthrose-Hilfen, Hyperthyreose & Demenz-Nachtlicht.	신장 처방식(CKD), 관절염 보조, 갑상선기능항진증 및 치매 수면등.
+ui	Nierenwerte (PKD/CNI) & HCM regelmäßig kontrollieren.	신장 수치(PKD/CKD)와 HCM을 정기적으로 점검.
+ui	Normal	보통
+ui	Norwegen	노르웨이
+ui	Norwegische Waldkatze	노르웨이 숲 고양이
+ui	Notdienst, Zahnheilkunde (FORL-Dentalröntgen), Orthopädie	응급 진료, 치과(FORL 치과 엑스레이), 정형외과
+ui	Notfall-Kliniken & Überweisungsspitäler	응급 동물병원 및 2차 진료 병원
+ui	Notizen:	메모:
+ui	Nur Zucht mit freier Nase wählen! PKD-Gentest zwingend.	코가 막히지 않은 돌페이스 혈통만 선택! PKD 유전자 검사 필수.
+ui	Nutzt gesicherten Garten oder Freigang optimal	안전한 정원이나 야외 환경을 잘 활용함
+ui	OFFLINE	오프라인
+ui	ONLINE ({count} Modelle)	온라인 ({count}개 모델)
+ui	OP & Krankenschutz	수술 및 질병 보장
+ui	OP & Vollversicherung	수술 및 종합 보험
+ui	Oft geringerer Fel-d1-Gehalt (trotzdem vorher testen!)	알레르겐 Fel-d1 수치가 낮은 편 (그래도 사전 확인 필수!)
+ui	Onkologie, Kardiologie, Intensivmedizin	종양내과, 심장내과, 중환자 치료
+ui	Orientalen und Siamkatzen reden tatsächlich fast ununterbrochen mit ihren Menschen -- extrem sozial, niemals allein halten!	오리엔탈과 샴 고양이는 실제로 보호자와 끊임없이 대화합니다 -- 매우 사교적이므로 혼자 두지 마세요!
+ui	Orientalisch Kurzhaar	오리엔탈 숏헤어
+ui	PRA, PK-Defizienz & Zahnfleisch-Entzündungen prüfen.	PRA, PK 결핍증 및 잇몸 염증 확인.
+ui	PRA-Test & Zähne; Paarhaltung dringend empfohlen.	PRA 검사 및 치아 관리; 2마리 양육 강력 권장.
+ui	PRA-b, PK-Defizienz & HCM testen; nicht für ruhige Kleinstwohnung.	PRA-b, PK 결핍증 및 HCM 검사; 조용한 좁은 집에는 부적합.
+ui	Paracetamol / Ibuprofen / Aspirin	아세트아미노펜 / 이부프로펜 / 아스피린
+ui	Patellaluxation & Harnsteine (FLUTD) im Blick behalten.	슬개골 탈구 및 요로결석(FLUTD) 주의.
+ui	Perser (mit Nase / Doll-Face)	페르시안 (돌페이스 / 코 있음)
+ui	Perserkatze (flaches Gesicht)	페르시안 고양이 (납작한 얼굴)
+ui	Port 1234 nicht aktiv ({err})	포트 1234 비활성 ({err})
+ui	Preset:	프리셋:
+ui	Presets:	프리셋:
+ui	Probleme (Unsauberkeit & Co.)	문제 행동 (배변 실수 등)
+ui	Project Files & Docs (Skills)...	프로젝트 문서 및 스킬...
+ui	Pure-Rust ArtCraft Workstation für Katzen- & Kitten-Beratung, Enzyklopädie (Kitten + Erwachsen), Gift-Lexikon, Recht/Impfungen, Senioren, Katzi-Tagebuch, Sitter-Kalender & Phototool.	순수 Rust ArtCraft 워크스테이션: 고양이·아기 고양이 상담, 백과사전(아기+성묘), 독성 사전, 법률/접종, 노령묘, 일기, 펫시터 일정 및 포토 툴.
+ui	Quit	종료
+ui	Ragdoll	랙돌
+ui	Realitäts-Check: {check}	현실 체크: {check}
+ui	Realitäts-Check: Übergewicht ist bei echten Katzen KEIN lustiger Charakterzug -- Adipositas führt zu Diabetes, Arthrose und Fettleber! Zwiebeln & Knoblauch in Lasagne sind zudem giftig.	현실 체크: 실제 고양이의 비만은 귀여운 개성이 아니라 당뇨·관절염·지방간의 원인입니다! 라자냐의 양파와 마늘도 독성입니다.
+ui	Rechner & Katzi-Phototool	계산기 & 고양이 포토 툴
+ui	Rechner & Phototool	계산기 & 포토
+ui	Recht & Impfungen	법률 및 예방접종
+ui	Recht, Kastration & Impfplan	법률, 중성화 및 예방접종
+ui	Rechtliches (Österreich / DACH)	법률 기본 (오스트리아 / DACH)
+ui	Redet viel, spielt begeistert, braucht kätzische Gesellschaft.	말이 많고 열정적으로 놀며 고양이 친구가 필요함.
+ui	Reset Layout	레이아웃 초기화
+ui	Reset Zoom 100% (Ctrl+0)	확대/축소 100% 초기화 (Ctrl+0)
+ui	Retry	다시 시도
+ui	Revier, Klos (n+1) & Sicherheit	영역, 화장실(n+1) 및 안전
+ui	Revieraggression & missglückte Zusammenführung	영역 공격성 및 합사 실패
+ui	Robust, anpassungsfähig, neugierig, sehr unterschiedliche Charaktere.	튼튼하고 적응력이 높으며 호기심 많고 개성이 다양함.
+ui	Rote Tabby / Abessinier-Typ	치즈 태비 / 아비시니안 계열
+ui	Ruhig	차분함
+ui	Ruhig, gelassen, freundlich, nicht aufdringlich - ideal für Wohnungen.	조용하고 느긋하며 다정하고 부담스럽지 않아 아파트에 이상적.
+ui	Ruhiges, angenehmes Temperament für Senioren	어르신께 잘 맞는 차분하고 온화한 성격
+ui	Russisch Blau	러시안 블루
+ui	Russisch Blau / Graue Hauskatze	러시안 블루 / 회색 집고양이
+ui	Russland	러시아
+ui	SEHR HOCH	매우 높음
+ui	SEHR HOCH (Lebensgefahr)	매우 높음 (생명 위험)
+ui	SEHR HOCH (häufigster Abgabegrund)	매우 높음 (파양 1위 원인)
+ui	SOFORT Tierarzt! Niemals Human-Schmerzmittel geben.	즉시 동물병원 내원! 사람 진통제는 절대 금지.
+ui	SOFORT Tierklinik/Notdienst! Jede Minute zählt.	즉시 응급 동물병원으로! 1분 1초가 급합니다.
+ui	Salem Saberhagen (Sabrina)	세일럼 세이버헤이건 (사브리나)
+ui	Sanft, ausgeglichen, verspielt, liebt Familienanschluss.	온순하고 균형 잡혔으며 가족과 어울리기를 좋아함.
+ui	Sanftmütig, extrem menschenbezogen, entspannt beim Hochheben.	매우 온순하고 사람을 따르며 안아 올리면 몸을 편안히 맡김.
+ui	Satinweiches Kurzhaar (Braun, Blau, Champagner)	새틴처럼 부드러운 단모 (브라운, 블루, 샴페인)
+ui	Scanne...	스캔 중...
+ui	Schleimhautreizung, Speicheln, Schluckbeschwerden.	점막 자극, 침 흘림, 삼킴 곤란.
+ui	Schokolade / Koffein	초콜릿 / 카페인
+ui	Schreib-Aktion bestätigen: {name}	쓰기 작업 확인: {name}
+ui	Schwarze Bombay / EKH (Foto: Oriental Shorthair)	블랙 봄베이 / 집고양이 (사진: 오리엔탈)
+ui	Schwarze Hauskatze (Foto: Burma)	검은 집고양이 (사진: 버미즈)
+ui	Schwarze Katzen haben es im Tierheim statistisch am schwersten ('Black Cat Syndrome') -- dabei sind sie genauso wunderbare, soziale Gefährten!	검은 고양이는 보호소에서 입양을 가장 오래 기다리지만('블랙 캣 신드롬') 똑같이 사랑스럽고 사교적인 반려묘입니다!
+ui	Schwertschwingender Charmeur mit dem legendären Kulleraugen-Blick, der jeden Gegner weichkocht.	검을 휘두르는 매력남. 전설의 초롱초롱한 눈빛으로 모든 상대를 녹여버림.
+ui	Score {score}	점수 {score}
+ui	Sehr aktiv & fordernd	매우 활발하고 많은 관심 필요
+ui	Sehr gut für reine Wohnungshaltung geeignet	완전 실내 사육에 매우 적합
+ui	Sehr robust (genetische Vielfalt); im Alter FORL und CNI beachten.	유전적 다양성으로 매우 튼튼함; 노령기 FORL과 CKD 주의.
+ui	Sehr ruhig, wohnungsliebend, braucht tägliches Kämmen.	매우 차분하고 실내 생활을 좋아하며 매일 빗질이 필요함.
+ui	Seidiges Halblanghaar (Colorpoint, Bicolour, Mitted)	비단결 세미롱헤어 (컬러포인트, 바이컬러, 미티드)
+ui	Seidiges Halblanghaar ohne Unterwolle	속털이 없는 비단결 세미롱헤어
+ui	Seit über 80 Jahren auf endloser, slapstick-reicher Jagd nach Maus Jerry -- gewann 7 Oscars.	80년 넘게 생쥐 제리를 쫓는 슬랩스틱 명작 -- 아카데미상 7회 수상.
+ui	Selbstbewusst, liebt Wasser & hohe Kratzbäume.	당당하고 물놀이와 높은 캣타워를 좋아함.
+ui	Senden	전송
+ui	Senioren	시니어
+ui	Senioren-Vorsorge ab 10 Jahren	10세부터의 노령묘 예방 관리
+ui	Seriöse Kitten-Aufzucht	책임감 있는 아기 고양이 육아
+ui	Seriöse Vereine (FIFe, TICA, KKÖ), Tierheime & Red-Flags gegen Vermehrer.	공인 협회(FIFe, TICA, KKÖ), 보호소 및 비윤리 번식장 주의 신호.
+ui	Siamkatze	샴
+ui	Sibirische Katze	시베리안
+ui	Silbrig schimmerndes Doppelfell (Blaugrau)	은빛 광택의 이중모 (블루그레이)
+ui	Single / Paar	1인 / 커플
+ui	Sitter-Termin gespeichert.	펫시터 일정이 저장되었습니다.
+ui	Sitter-Termin speichern	펫시터 일정 저장
+ui	Sitter:	펫시터:
+ui	Snowshoe-Mischling (Foto: Heilige Birma)	스노우슈 믹스 (사진: 버만)
+ui	Sofort Urinprobe beim Tierarzt! Dann: n+1 große offene Klos, feines geruchloses Bentonit-Streu, 2x täglich reinigen, betroffene Stellen mit Enzymreiniger (z.B. Biodor) entduften, Kastration bei unkastrierten Tieren.	즉시 병원에서 소변검사! 그다음: n+1개 대형 오픈 화장실, 무향 고운 벤토나이트 모래, 하루 2회 청소, 효소 탈취제로 냄새 제거, 미중성화 시 중성화.
+ui	Sofortmaßnahme: {action}	응급 조치: {action}
+ui	Sonnenfenster	햇살 창가
+ui	Speicheln, Taumeln, Zittern, Lebertoxizität.	침 흘림, 비틀거림, 떨림, 간 독성.
+ui	Sprache / Locale (7 Fleet Locales):	언어 / 로캘 (7개 언어):
+ui	Stabiler, deckenhoher Kratzbaum + hohe Sisal-Kratzbretter direkt an den bevorzugten Laufwegen (neben dem Sofa!). Niemals mit Wasser besprühen -- stattdessen freundlich umsetzen und am Kratzbaum loben.	천장 고정형 튼튼한 캣타워와 높은 사이잘 스크래처를 동선 옆(소파 바로 옆!)에 설치하세요. 물 뿌리기는 금지 -- 부드럽게 옮기고 칭찬하세요.
+ui	Stimmung:	기분:
+ui	Stubenreinheit, Kratzmöbel, Gittertür-Vergesellschaftung & Clickertraining.	배변 교육, 스크래처, 방묘문 합사 및 클리커 훈련.
+ui	Substanz / Pflanze:	물질 / 식물:
+ui	Suche lokale Modelle und Environment-Keys...	로컬 모델과 환경 키를 검색 중...
+ui	Suche:	검색:
+ui	Symptome: {symptoms}	증상: {symptoms}
+ui	Tagebuch-Eintrag	일기 항목
+ui	Tagebuch-Eintrag gespeichert.	일기가 저장되었습니다.
+ui	Talgpflege/Ohren reinigen, Sonnenschutz, HCM-Schall; NICHT frei von Allergenen!	피지·귀 관리, 자외선 차단, HCM 초음파; 알레르기 유발 물질이 없는 것은 아님!
+ui	Tastenkürzel	단축키
+ui	Teebaumöl & ätherische Öle (Diffuser)	티트리 오일 및 에센셜 오일 (디퓨저)
+ui	Test fehlgeschlagen: {err}	테스트 실패: {err}
+ui	Teste...	테스트 중...
+ui	Thailand	태국
+ui	Theme: Dark Mode	테마: 다크 모드
+ui	Theme: Light Mode	테마: 라이트 모드
+ui	Ticked Kurzhaar (Wildfarben, Sorrel, Blau)	틱드 단모 (루디, 소렐, 블루)
+ui	Tierarzt anrufen.	수의사에게 전화하세요.
+ui	Tierarzt kontaktieren, Menge & Zeitpunkt notieren.	수의사에게 연락하고 섭취량과 시간을 기록하세요.
+ui	Tierarzt kontaktieren.	수의사에게 연락하세요.
+ui	Tierarzt-Besuch dokumentieren	병원 방문 기록
+ui	Tierarzt-Besuch gespeichert.	병원 방문이 저장되었습니다.
+ui	Tierarzt-Besuch speichern	방문 기록 저장
+ui	Tierheim- & Schutzkatzen	보호소 및 구조묘
+ui	Tierklinik	동물병원
+ui	Tierklinik Hofheim	호프하임 동물병원
+ui	Tierklinik Rodaun	로다운 동물병원
+ui	Tierklinik Strebersdorf	슈트레버스도르프 동물병원
+ui	Tierschutz & Tierheime (Auswahl Österreich/DACH)	동물보호단체 및 보호소 (오스트리아 / DACH)
+ui	Titel:	제목:
+ui	Tom (Tom & Jerry)	톰 (톰과 제리)
+ui	Tool	도구
+ui	Tool-Calling im Chat aktivieren	채팅에서 도구 호출 활성화
+ui	Tools	도구
+ui	Typische Katzenkrankheiten	대표적인 고양이 질병
+ui	Typische Katzenkrankheiten, 24h Notfallkliniken, Versicherungen & Tierarzt-Log.	대표적인 고양이 질병, 24시간 응급병원, 펫보험 및 진료 기록.
+ui	Türkei	튀르키예
+ui	Türkisch Van	터키시 반
+ui	USA	미국
+ui	Universitätstierspital	대학 동물병원
+ui	Unkastrierte Freigänger streunen kilometerweit (Paarung/Kämpfe) und verursachen massives Tierheim-Elend. In Österreich gilt gesetzliche Kastrationspflicht für alle Freigängerkatzen!	중성화되지 않은 외출묘는 수 킬로미터를 배회하며 번식·싸움으로 유기묘 문제를 악화시킵니다. 오스트리아에서는 모든 외출묘의 중성화가 법적 의무입니다!
+ui	Unsauberkeit & Harnmarkieren (Pieseln aufs Bett/Sofa)	배변 실수 및 스프레이 (침대·소파 소변)
+ui	Unsauberkeit, Möbelkratzen, 3-Uhr-Zoomies, Revieraggression & Freigänger-Gefahren.	배변 실수, 가구 긁기, 새벽 우다다, 영역 공격성 및 외출 위험.
+ui	Urinieren auf weiche Flächen (Bett, Teppich, Wäsche) oder stehendes Markieren an Wände/Türen.	부드러운 곳(침대·카펫·빨래)에 배뇨하거나 벽·문에 서서 스프레이.
+ui	Verbindung testen	연결 테스트
+ui	Verhalten & 2-Katzen-Regel	행동 & 2마리 원칙
+ui	Verhalten, Erziehung & 2-Katzen-Regel	행동, 교육 및 2마리 원칙
+ui	Verschmust, anhänglich, verspielt, folgt auf Schritt und Tritt.	애교 많고 다정하며 보호자를 졸졸 따라다님.
+ui	Verschwindet langsam bis nur noch ihr breites Grinsen in der Luft hängt -- das perfekte Sinnbild für die geheimnisvolle Unabhängigkeit der Katze.	커다란 미소만 공중에 남기고 서서히 사라짐 -- 고양이의 신비로운 독립성의 상징.
+ui	Verspielt, sanfter Riese, gurrt oft statt zu miauen, apportiert gern.	장난기 많은 온순한 거인. 야옹 대신 트릴 소리를 내며 물어오기 놀이를 좋아함.
+ui	Vetmeduni Wien - Kleintierklinik	빈 수의과대학 소동물 클리닉
+ui	View	보기
+ui	View prompt	프롬프트 보기
+ui	Voll- oder OP-Schutz	종합 또는 수술 보장
+ui	Vom Benutzer abgelehnt.	사용자가 거부했습니다.
+ui	Von Garfield über Tom, Findus und Kater Mikesch bis Krummbein -- mit Realitäts-Check.	가필드, 톰, 핀두스, 미케슈부터 크룩생크까지 -- 현실 체크 포함.
+ui	Von:	시작일:
+ui	Vorsorgebudget, App-Prävention, schnelle digitale Abrechnung.	예방 케어 예산, 앱 예방 가이드, 빠른 디지털 청구.
+ui	WARNUNG bei Perserkatzen: Extrem flache Nasen ('Peke-Face') sind Qualzucht mit Atemnot und tränenden Augen! Nur seriöse Linien mit deutlicher Nase ('Perser mit Nase') oder Alternative wie Ragdoll/Birma wählen.	페르시안 주의: 극도로 납작한 코('피크페이스')는 호흡곤란과 눈물을 유발하는 비윤리 번식! 코가 있는 돌페이스 혈통이나 랙돌·버만을 선택하세요.
+ui	Warum es passiert:	발생 원인:
+ui	Weintrauben / Rosinen	포도 / 건포도
+ui	Wesen: {temperament}	성격: {temperament}
+ui	Wetterfestes Halblanghaar mit dichter Unterwolle	방수성이 좋은 빽빽한 속털의 세미롱헤어
+ui	Wie Siamkatze mit halblangem Fell: clever, sozial, kommunikativ.	세미롱 샴 고양이 같은 매력: 영리하고 사교적이며 소통을 즐김.
+ui	Wien (1210)	빈 (1210)
+ui	Wien (1230)	빈 (1230)
+ui	Willkommen bei KittyCraft	KittyCraft에 오신 것을 환영합니다
+ui	Window	창
+ui	Wohnung	실내
+ui	Wohnung, Haushalt, Allergiehinweis & Pflegeaufwand -> passende Rassen.	주거 환경, 가족 구성, 알레르기 및 털 관리 -> 맞춤 품종 추천.
+ui	Wolliges blaugraues Kurzhaar	양모 같은 블루그레이 단모
+ui	Würdevolles Altern	품격 있는 노년기
+ui	Zahnfleisch/FORL, Amyloidose, Strabismus; unbedingt zu zweit halten.	잇몸/FORL, 아밀로이드증, 사시 주의; 반드시 2마리 이상 함께 양육.
+ui	Zerstörung roter Blutkörperchen, Leberversagen, Atemnot (Glucuronidierungs-Defekt).	적혈구 파괴, 간부전, 호흡곤란 (글루쿠론산 포합 결핍).
+ui	Zoom In (Ctrl+= / Ctrl+Wheel)	확대 (Ctrl+= / Ctrl+휠)
+ui	Zoom Out (Ctrl+- / Ctrl+Wheel)	축소 (Ctrl+- / Ctrl+휠)
+ui	Zwiebel, Knoblauch, Schnittlauch	양파, 마늘, 차이브
+ui	Zähne/FORL & Herz; sehr kältebedürftig.	치아/FORL 및 심장 주의; 추위를 매우 많이 탐.
+ui	Züchter & Katzenschutz / Tierheim	브리더 및 고양이 보호소
+ui	Züchter & Tierschutz	브리더 & 보호소
+ui	[Tool {name} Ergebnis]: {out}	[도구 {name} 결과]: {out}
+ui	ab 1999 | Bücher & Filme von J.K. Rowling	1999년~ | J.K. 롤링 소설 및 영화
+ui	ab 2001 | Harry Potter & Kino	2001년~ | 해리 포터 영화
+ui	leer = Env-Key nutzen (falls gesetzt)	비워두기 = 환경 키 사용(설정 시)
+ui	seit 1940 | MGM-Zeichentrickklassiker	1940년~ | MGM 클래식 애니메이션
+ui	seit 1978 | Comic & Filme von Jim Davis	1978년~ | 짐 데이비스 만화 및 영화
+ui	seit 1984 | Kinderbücher & Filme von Sven Nordqvist	1984년~ | 스벤 노르드크비스트 동화 및 영화
+ui	~{tokens} tok / 16k	약 {tokens} tok / 16k
+ui	Äthiopien / Großbritannien	에티오피아 / 영국
+ui	Ölquelle entfernen, Raum lüften, Tierarzt kontaktieren.	오일 원인을 제거하고 환기한 뒤 수의사에게 연락하세요.
+ui	Österreichisches Tierschutzgesetz (TSchG), Balkonsicherung & Impfungen.	오스트리아 동물보호법, 발코니 안전망 및 예방접종.
+ui	Überweisungsklinik	2차 진료 클리닉

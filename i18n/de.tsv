@@ -11,43 +11,503 @@
 @id	kitty.calendar_add	Sitter-Termin hinzufügen
 @id	kitty.vet_visit_add	Tierarztbesuch eintragen
 @id	kitty.skill_read	Integrierte Skills lesen
+ui	- 12. Woche: Auffrischung RCP (+ bei Freigang FeLV / Leukose)	- 12. Woche: Auffrischung RCP (+ bei Freigang FeLV / Leukose)
+ui	- 16. Woche / 15 Monate: Grundimmunisierung abschließen; Tollwut bei Freigang/Reise.	- 16. Woche / 15 Monate: Grundimmunisierung abschließen; Tollwut bei Freigang/Reise.
+ui	- 2-Katzen-Regel: Kätzchen und junge Wohnungskatzen brauchen kätzische Gesellschaft (Ausnahme: ausdrückliche erwachsene Einzelkatzen aus dem Tierschutz).	- 2-Katzen-Regel: Kätzchen und junge Wohnungskatzen brauchen kätzische Gesellschaft (Ausnahme: ausdrückliche erwachsene Einzelkatzen aus dem Tierschutz).
 ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)
+ui	- Abgabe NICHT vor der 12.-14. Lebenswoche (voll geimpft, entwurmt, sozialisiert).	- Abgabe NICHT vor der 12.-14. Lebenswoche (voll geimpft, entwurmt, sozialisiert).
+ui	- Arthrose erkennen: Katze springt nicht mehr auf die Fensterbank -> Aufstiegshilfen / Rampen, flacher Klo-Einstieg, Wärmekissen.	- Arthrose erkennen: Katze springt nicht mehr auf die Fensterbank -> Aufstiegshilfen / Rampen, flacher Klo-Einstieg, Wärmekissen.
+ui	- Balkon- & Fenstersicherung: Kippfensterschutz & stabiles Katzennetz verhindern tödliche Stürze und Einklemmen.	- Balkon- & Fenstersicherung: Kippfensterschutz & stabiles Katzennetz verhindern tödliche Stürze und Einklemmen.
+ui	- CNI (Chronische Niereninsuffizienz): Viel trinken/urinieren, Gewichtsverlust.	- CNI (Chronische Niereninsuffizienz): Viel trinken/urinieren, Gewichtsverlust.
+ui	- CNI-Management: Hochwertiges Nierenfutter / Phosphatbinder, mehrere Trinkbrunnen.	- CNI-Management: Hochwertiges Nierenfutter / Phosphatbinder, mehrere Trinkbrunnen.
+ui	- Eltern nachweislich auf HCM (Herzultraschall) & PKD (Nieren) getestet.	- Eltern nachweislich auf HCM (Herzultraschall) & PKD (Nieren) getestet.
+ui	- FLUTD / Harnröhrenverschluss (Kater-Notfall!): Häufiges erfolgloses Pressen am Klo -> SOFORT Notdienst!	- FLUTD / Harnröhrenverschluss (Kater-Notfall!): Häufiges erfolgloses Pressen am Klo -> SOFORT Notdienst!
+ui	- FORL (Zahnresorption): Sehr schmerzhaft, äußerlich oft unsichtbar -> Dentalröntgen nötig!	- FORL (Zahnresorption): Sehr schmerzhaft, äußerlich oft unsichtbar -> Dentalröntgen nötig!
+ui	- HCM (Hypertrophe Kardiomyopathie): Herzwandverdickung, besonders bei BKH, Maine Coon, Ragdoll.	- HCM (Hypertrophe Kardiomyopathie): Herzwandverdickung, besonders bei BKH, Maine Coon, Ragdoll.
+ui	- Jährliches Geriatrie-Blutbild inkl. SDMA (Niere), T4 (Schilddrüse) & Blutdruck.	- Jährliches Geriatrie-Blutbild inkl. SDMA (Niere), T4 (Schilddrüse) & Blutdruck.
+ui	- Kastrationspflicht (AT): Alle Katzen mit regelmäßigem Zugang ins Freie müssen kastriert werden (Ausnahme bäuerliche Zucht nur unter strengen Auflagen).	- Kastrationspflicht (AT): Alle Katzen mit regelmäßigem Zugang ins Freie müssen kastriert werden (Ausnahme bäuerliche Zucht nur unter strengen Auflagen).
+ui	- Katzenklo-Formel (n + 1): Anzahl Katzen + 1 Klos, offen, feines Klumpstreu, räumlich getrennt von Futter & Wasser.	- Katzenklo-Formel (n + 1): Anzahl Katzen + 1 Klos, offen, feines Klumpstreu, räumlich getrennt von Futter & Wasser.
+ui	- Keine Abgabe von Wohnungs-Kitten in Einzelhaltung.	- Keine Abgabe von Wohnungs-Kitten in Einzelhaltung.
+ui	- Kratzen umlenken: Stabile hohe Kratzstämme an Laufwegen (nicht im Eck versteckt).	- Kratzen umlenken: Stabile hohe Kratzstämme an Laufwegen (nicht im Eck versteckt).
+ui	- Langsame Vergesellschaftung: Neue Katze zuerst in Ankunftszimmer, Geruchstausch, dann Gittertür mit Leckerlis.	- Langsame Vergesellschaftung: Neue Katze zuerst in Ankunftszimmer, Geruchstausch, dann Gittertür mit Leckerlis.
+ui	- Mikrochip & Heimtierausweis: Für EU-Reisen zwingend + Tollwutimpfung (mind. 21 Tage vor Abreise).	- Mikrochip & Heimtierausweis: Für EU-Reisen zwingend + Tollwutimpfung (mind. 21 Tage vor Abreise).
+ui	- Nächtliches Miauen (kognitive Dysfunktion): Kleines Nachtlicht, feste Rituale.	- Nächtliches Miauen (kognitive Dysfunktion): Kleines Nachtlicht, feste Rituale.
+ui	- Pfotenhilfe Lochen / Arche Noah Graz / Katzenhilfe lokal.	- Pfotenhilfe Lochen / Arche Noah Graz / Katzenhilfe lokal.
+ui	- TierQuarTier Wien (1220): Moderne Katzenabteilung, klare Vermittlungschecks.	- TierQuarTier Wien (1220): Moderne Katzenabteilung, klare Vermittlungschecks.
+ui	- Vereinszugehörigkeit (KKÖ / ÖVEK / FIFe / DEKZV / TICA) mit Stammbaum.	- Vereinszugehörigkeit (KKÖ / ÖVEK / FIFe / DEKZV / TICA) mit Stammbaum.
+ui	- Wiener Tierschutzverein (Tierschutzhaus Vösendorf): Kitten, Paar-Katzen & Senioren.	- Wiener Tierschutzverein (Tierschutzhaus Vösendorf): Kitten, Paar-Katzen & Senioren.
+ui	1) ZUERST IMMER MEDIZINISCH ABKLÄREN: Blasenentzündung (FLUTD), Harnsteine oder Schmerzen! 2) Zu wenig/falsche Klos (n+1 Regel!), Haubenklo, parfümiertes Streu, oder Stress/Revierkonflikt. Niemals 'Trotz'!	1) ZUERST IMMER MEDIZINISCH ABKLÄREN: Blasenentzündung (FLUTD), Harnsteine oder Schmerzen! 2) Zu wenig/falsche Klos (n+1 Regel!), Haubenklo, parfümiertes Streu, oder Stress/Revierkonflikt. Niemals 'Trotz'!
+ui	1. Berater & Match: Wohnung vs. Freigang, Haushalt, Allergiehinweis & Pflege -> Top-Katzenrassen.	1. Berater & Match: Wohnung vs. Freigang, Haushalt, Allergiehinweis & Pflege -> Top-Katzenrassen.
 ui	1. Lokale LLMs & Env-Keys	1. Lokale LLMs & Env-Keys
+ui	11 offizielle Craft-Skins, 7 Flotten-Sprachen (en/de/fr/es/ja/ko/zh), lokale LLM-Discovery (Ollama/LM Studio), BYOK & Agentic DE Coop.	11 offizielle Craft-Skins, 7 Flotten-Sprachen (en/de/fr/es/ja/ko/zh), lokale LLM-Discovery (Ollama/LM Studio), BYOK & Agentic DE Coop.
+ui	1865 (Lewis Carroll) & Disney (1951)	1865 (Lewis Carroll) & Disney (1951)
+ui	1962 | Buch von Otfried Preußler & Augsburger Puppenkiste	1962 | Buch von Otfried Preußler & Augsburger Puppenkiste
+ui	1996-2003 | Kult-Sitcom	1996-2003 | Kult-Sitcom
+ui	2-Katzen-Regel & Sozialverhalten	2-Katzen-Regel & Sozialverhalten
+ui	2-Katzen-Regel (passendes Alter & Geschlecht!), gesicherter Balkon (Katzennetz!), vertikale Catwalks, Fummelbretter, Clickertraining und tägliche aktive Spielrunden.	2-Katzen-Regel (passendes Alter & Geschlecht!), gesicherter Balkon (Katzennetz!), vertikale Catwalks, Fummelbretter, Clickertraining und tägliche aktive Spielrunden.
 ui	2. Aktiver Provider & BYOK	2. Aktiver Provider & BYOK
+ui	2. Enzyklopädie: 20 Katzenrassen mit Kitten- und Erwachsenen-Porträt.	2. Enzyklopädie: 20 Katzenrassen mit Kitten- und Erwachsenen-Porträt.
+ui	20 Rassen	20 Rassen
+ui	2012-2019 | Internet-Ikone & Memes	2012-2019 | Internet-Ikone & Memes
+ui	24h NOTFALL	24h NOTFALL
+ui	24h Notaufnahme, Kardiologie (HCM), Innere Medizin (CNI), Chirurgie	24h Notaufnahme, Kardiologie (HCM), Innere Medizin (CNI), Chirurgie
+ui	24h Notfall, Innere Medizin, Dermatologie	24h Notfall, Innere Medizin, Dermatologie
+ui	3-Uhr-Zoomies, Nachtaktivität & Dauer-Miauen	3-Uhr-Zoomies, Nachtaktivität & Dauer-Miauen
 ui	3. Coop mit Agentic DE (MCP)	3. Coop mit Agentic DE (MCP)
-ui	About KittyCraft	About KittyCraft
-ui	Allow once	Allow once
-ui	Bundled Skills	Bundled Skills
+ui	3. Züchter & Tierschutz: KKÖ/FIFe/TICA-Checks & Tierheime.	3. Züchter & Tierschutz: KKÖ/FIFe/TICA-Checks & Tierheime.
+ui	4. Verhalten & 2-Katzen-Regel: Klo-Formel (n+1), Kratzmöbel & Gittertür.	4. Verhalten & 2-Katzen-Regel: Klo-Formel (n+1), Kratzmöbel & Gittertür.
+ui	5. Medizin, Gift-Lexikon & Senioren: Lilien-Notfall, FORL, CNI, 24h-Kliniken & Versicherungen.	5. Medizin, Gift-Lexikon & Senioren: Lilien-Notfall, FORL, CNI, 24h-Kliniken & Versicherungen.
+ui	6. Katzi-Tagebuch, Sitter-Kalender, Rechner & Phototool.	6. Katzi-Tagebuch, Sitter-Kalender, Rechner & Phototool.
+ui	7. AI Katzi-Berater Chat (Ctrl+J): Fragen direkt mit gebündelten Skills klären.	7. AI Katzi-Berater Chat (Ctrl+J): Fragen direkt mit gebündelten Skills klären.
+ui	API Key (BYOK):	API Key (BYOK):
+ui	Abends vor dem Schlafen 15-20 Minuten intensiv jagen (Federangel), danach die Hauptmahlzeit ('Jagen -> Fressen -> Putzen -> Schlafen'). Nachts konsequent ignorieren oder zeitgesteuerten Futterautomat nutzen.	Abends vor dem Schlafen 15-20 Minuten intensiv jagen (Federangel), danach die Hauptmahlzeit ('Jagen -> Fressen -> Putzen -> Schlafen'). Nachts konsequent ignorieren oder zeitgesteuerten Futterautomat nutzen.
+ui	Abessinier	Abessinier
+ui	About KittyCraft	Über KittyCraft
+ui	Agria Tierversicherung	Agria Tierversicherung
+ui	Aktiv	Aktiv
+ui	Aktivität:	Aktivität:
+ui	Akutes Nierenversagen innerhalb 24-72h - schon Pollen oder Vasenwasser!	Akutes Nierenversagen innerhalb 24-72h - schon Pollen oder Vasenwasser!
+ui	Allianz / Helvetia PetCare	Allianz / Helvetia PetCare
+ui	Allow once	Einmal erlauben
+ui	Alte Katzen (Senioren 11+)	Alte Katzen (Senioren 11+)
+ui	Alte Katzen (Senioren)	Alte Katzen (Senioren)
+ui	Angriffe auf menschliche Knöchel/Hände, Herunterwerfen von Gegenständen, Kahllecken (Overgrooming) oder Apathie.	Angriffe auf menschliche Knöchel/Hände, Herunterwerfen von Gegenständen, Kahllecken (Overgrooming) oder Apathie.
+ui	Anzahl Katzen:	Anzahl Katzen:
+ui	Anzeichen:	Anzeichen:
+ui	Augen-Fokus	Augen-Fokus
+ui	Ausgeglichen, anhänglich, sozial - verträgt kaum Einzelhaltung.	Ausgeglichen, anhänglich, sozial - verträgt kaum Einzelhaltung.
+ui	Auto / Settings...	Auto / Einstellungen...
+ui	BKH-Katzen haben tatsächlich die runden 'Bäckchen', sind ruhig und souverän, wollen aber trotzdem Spielzeit und Artgenossen.	BKH-Katzen haben tatsächlich die runden 'Bäckchen', sind ruhig und souverän, wollen aber trotzdem Spielzeit und Artgenossen.
+ui	BYOK-Key eingetragen.	BYOK-Key eingetragen.
+ui	Balinese	Balinese
+ui	Barmenia Tierkrankenversicherung	Barmenia Tierkrankenversicherung
+ui	Base URL:	Base URL:
+ui	Bedarf: ~{kcal} kcal/Tag -> {wet} g Nassfutter ODER {dry} g Trockenfutter	Bedarf: ~{kcal} kcal/Tag -> {wet} g Nassfutter ODER {dry} g Trockenfutter
+ui	Befund:	Befund:
+ui	Bengal	Bengal
+ui	Berater & Match	Berater & Match
+ui	Bewährte Abdeckung bei stationären Klinikaufenthalten & Diagnostik.	Bewährte Abdeckung bei stationären Klinikaufenthalten & Diagnostik.
+ui	Beziehung:	Beziehung:
+ui	Bilder	Bilder
+ui	Bildpfad:	Bildpfad:
+ui	Bis:	Bis:
+ui	Britisch Kurzhaar (BKH)	Britisch Kurzhaar (BKH)
+ui	British Shorthair (BKH) Typ	British Shorthair (BKH) Typ
+ui	Bundled Skills	Integrierte Skills
+ui	Burma (Burmese)	Burma (Burmese)
+ui	CMS-Gentest, HCM & Ohrenpflege; kälteempfindlich.	CMS-Gentest, HCM & Ohrenpflege; kälteempfindlich.
+ui	Canadian Sphynx	Canadian Sphynx
+ui	Caption:	Bildunterschrift:
 ui	Chat (Ctrl+J)	Chat (Ctrl+J)
+ui	Chat Preprompt (Skills + Live Status)	Chat Preprompt (Skills + Live Status)
+ui	Chat-Transkripte lokal speichern (.jsonl)	Chat-Transkripte lokal speichern (.jsonl)
+ui	Chat: AN	Chat: AN
+ui	Chat: AUS	Chat: AUS
 ui	Checkliste seriöse Zucht	Checkliste seriöse Zucht
-ui	Command Palette... (Ctrl+K)	Command Palette... (Ctrl+K)
-ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - Reset Zoom (100%)
+ui	Clear	Leeren
+ui	Clown unter den Katzen, schläft gern unter der Decke.	Clown unter den Katzen, schläft gern unter der Decke.
+ui	Command Palette	Befehlspalette
+ui	Command Palette... (Ctrl+K)	Befehlspalette... (Ctrl+K)
+ui	Command: {cmd}	Befehl: {cmd}
+ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - Zoom zurücksetzen (100%)
 ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - Zoom auf 100% zurücksetzen
 ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - Katzi-Berater Chat Dock
+ui	Ctrl+J - Katzi-Berater Chat Dock ein-/ausblenden	Ctrl+J - Katzi-Berater Chat Dock ein-/ausblenden
 ui	Ctrl+K - Command Palette	Ctrl+K - Command Palette
+ui	Ctrl+Mausrad / Ctrl+= / Ctrl+- - UI Zoom rein/raus	Ctrl+Mausrad / Ctrl+= / Ctrl+- - UI Zoom rein/raus
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- - Zoom In / Out	Ctrl+Mausrad / Ctrl+= / Ctrl+- - Zoom rein/raus
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- / Klick = Reset 100%	Ctrl+Wheel / Ctrl+= / Ctrl+- / Klick = Reset 100%
+ui	Datei...	Datei...
+ui	Datum:	Datum:
+ui	Denke nach...	Denke nach...
+ui	Deny	Ablehnen
+ui	Der gestiefelte Kater (Puss in Boots)	Der gestiefelte Kater (Puss in Boots)
+ui	Der hyperaktive, sprechende kleine Kater in grüner Latzhose, der den alten Pettersson auf Trab hält und Pfannkuchentorte feiert.	Der hyperaktive, sprechende kleine Kater in grüner Latzhose, der den alten Pettersson auf Trab hält und Pfannkuchentorte feiert.
+ui	Der mutige, kluge Kater aus Holleschitz, der sprechen lernt, in Stiefeln in die Welt zieht und den Kindern im deutschsprachigen Raum ans Herz wuchs.	Der mutige, kluge Kater aus Holleschitz, der sprechen lernt, in Stiefeln in die Welt zieht und den Kindern im deutschsprachigen Raum ans Herz wuchs.
+ui	Der sarkastische, Lasagne-liebende Kater, der Montage hasst und seinen Besitzer Jon charmant im Griff hat.	Der sarkastische, Lasagne-liebende Kater, der Montage hasst und seinen Besitzer Jon charmant im Griff hat.
+ui	Devon Rex	Devon Rex
+ui	Dichtes Plüsch-Kurzhaar (Blue, Lilac, Silver Tabby)	Dichtes Plüsch-Kurzhaar (Blue, Lilac, Silver Tabby)
 ui	Die goldenen Regeln	Die goldenen Regeln
+ui	Du	Du
+ui	EUR:	EUR:
+ui	Echte Katzen haben enormen Jagdtrieb: Wohnungskatzen brauchen tägliche Jagdspiele mit Federangel + Futter-Beute am Ende, sonst jagen sie nachts menschliche Füße.	Echte Katzen haben enormen Jagdtrieb: Wohnungskatzen brauchen tägliche Jagdspiele mit Federangel + Futter-Beute am Ende, sonst jagen sie nachts menschliche Füße.
+ui	Edit	Bearbeiten
+ui	Ein in eine schwarze Katze verwandelter Hexenmeister mit Weltherrschaftsfantasien und spitzer Zunge.	Ein in eine schwarze Katze verwandelter Hexenmeister mit Weltherrschaftsfantasien und spitzer Zunge.
 ui	Einstellungen speichern	Einstellungen speichern
 ui	Einstellungen: Darstellung, Skins, Sprache & LLM	Einstellungen: Darstellung, Skins, Sprache & LLM
 ui	Eintrag speichern	Eintrag speichern
+ui	Einzelhaltung einer jungen Katze in einer reizarmen Wohnung ohne Kletter- und Jagdmöglichkeiten.	Einzelhaltung einer jungen Katze in einer reizarmen Wohnung ohne Kletter- und Jagdmöglichkeiten.
+ui	Empfohlene Katzenklos (n + 1): {count} Klos	Empfohlene Katzenklos (n + 1): {count} Klos
+ui	Energie, Zoomies & Auslastung	Energie, Zoomies & Auslastung
+ui	Energie: {energy}/5 | Stimmfreude: {vocal}/5	Energie: {energy}/5 | Stimmfreude: {vocal}/5
+ui	Eng anliegendes Point-Kurzhaar	Eng anliegendes Point-Kurzhaar
+ui	Entspricht ca. {years} Menschenjahren	Entspricht ca. {years} Menschenjahren
+ui	Env-Key automatisch erkannt (leer lassen ok).	Env-Key automatisch erkannt (leer lassen ok).
+ui	Environment API-Keys:	Environment API-Keys:
+ui	Enzyklopädie (20 Rassen)	Enzyklopädie (20 Rassen)
+ui	Erbrechen, Durchfall, Nierenrisiko.	Erbrechen, Durchfall, Nierenrisiko.
+ui	Erhöhter Fell-/Pflegeaufwand	Erhöhter Fell-/Pflegeaufwand
+ui	Erwachsen	Erwachsen
+ui	Europa / Österreich	Europa / Österreich
+ui	Europäisch Kurzhaar (Hauskatze)	Europäisch Kurzhaar (Hauskatze)
+ui	Exotic Shorthair / Rote Hauskatze (Foto: BKH)	Exotic Shorthair / Rote Hauskatze (Foto: BKH)
+ui	Extra System-Hinweis:	Extra System-Hinweis:
+ui	Extrem gesprächig, sozial, hasst Alleinsein, sehr anhänglich.	Extrem gesprächig, sozial, hasst Alleinsein, sehr anhänglich.
+ui	Extrem verschmust, sucht Wärme, verspielt und menschenfixiert.	Extrem verschmust, sucht Wärme, verspielt und menschenfixiert.
 ui	F1 - Handbuch & Kurzanleitung	F1 - Handbuch & Kurzanleitung
+ui	F1 - Handbuch & Kurzanleitung öffnen/schließen	F1 - Handbuch & Kurzanleitung öffnen/schließen
+ui	Familie mit Kindern	Familie mit Kindern
+ui	Fauchen, Jagen, Kämpfe mit Fellflug, Mobbing am Katzenklo ('Klomobbing') nach Einzug einer neuen Katze.	Fauchen, Jagen, Kämpfe mit Fellflug, Mobbing am Katzenklo ('Klomobbing') nach Einzug einer neuen Katze.
+ui	Fehler: {err}	Fehler: {err}
+ui	Fell: {coat} (Pflege {grooming}/5)	Fell: {coat} (Pflege {grooming}/5)
+ui	File	Datei
+ui	Findus (Pettersson & Findus)	Findus (Pettersson & Findus)
+ui	Foto gespeichert.	Foto gespeichert.
 ui	Foto-Metadaten speichern	Foto-Metadaten speichern
+ui	Frage zu Katze, Rasse, Lilien-Notfall, Klo-Regel...	Frage zu Katze, Rasse, Lilien-Notfall, Klo-Regel...
+ui	Frankreich	Frankreich
+ui	Frankreich / Myanmar	Frankreich / Myanmar
+ui	Freie Tierarztwahl, bis zu 100% GOT-Erstattung im Premium-Tarif.	Freie Tierarztwahl, bis zu 100% GOT-Erstattung im Premium-Tarif.
+ui	Freigang / Garten	Freigang / Garten
+ui	Freigang nur in sehr verkehrsarmer Lage, erst nach Kastration, Chip + TASSO/Animaldata-Registrierung, vollständiger Impfung (inkl. FeLV/Tollwut) -- oder sicher eingezäunter Garten / vernetzter Balkon! Kippfenster IMMER mit Kippfensterschutz sichern!	Freigang nur in sehr verkehrsarmer Lage, erst nach Kastration, Chip + TASSO/Animaldata-Registrierung, vollständiger Impfung (inkl. FeLV/Tollwut) -- oder sicher eingezäunter Garten / vernetzter Balkon! Kippfenster IMMER mit Kippfensterschutz sichern!
+ui	Freigänger-Gefahren, Straßenverkehr & Kastrationspflicht	Freigänger-Gefahren, Straßenverkehr & Kastrationspflicht
+ui	Freundlich, klettert hervorragend, liebt gesicherten Balkon/Garten.	Freundlich, klettert hervorragend, liebt gesicherten Balkon/Garten.
 ui	Futter-, Klo- & Altersrechner	Futter-, Klo- & Altersrechner
+ui	Futterration, Katzenklo-Formel (n+1), Menschenjahre & Foto-Archiv.	Futterration, Katzenklo-Formel (n+1), Menschenjahre & Foto-Archiv.
+ui	Für ungesicherten Freigang ungeeignet	Für ungesicherten Freigang ungeeignet
+ui	Fütterung & Hinweise:	Fütterung & Hinweise:
+ui	GSD-IV Gentest, HCM & PK-Defizienz beim Züchter abfragen.	GSD-IV Gentest, HCM & PK-Defizienz beim Züchter abfragen.
+ui	Garfield	Garfield
+ui	Gegenüber Hunden oft zurückhaltend	Gegenüber Hunden oft zurückhaltend
+ui	Gemini Modelle:	Gemini Modelle:
+ui	Genau so quirlig sind echte junge EKH-Kitten! Deshalb immer die 2-Katzen-Regel beachten -- ein einzelnes Kitten treibt Menschen allein in den Wahnsinn.	Genau so quirlig sind echte junge EKH-Kitten! Deshalb immer die 2-Katzen-Regel beachten -- ein einzelnes Kitten treibt Menschen allein in den Wahnsinn.
+ui	Generell sehr gesund; Fel-d1 Allergengehalt oft etwas niedriger.	Generell sehr gesund; Fel-d1 Allergengehalt oft etwas niedriger.
+ui	Gespeichert.	Gespeichert.
+ui	Gespielt von imposanten Maine-Coon-Katzen -- sanfte Riesen mit Luchs-Pinseln an den Ohren.	Gespielt von imposanten Maine-Coon-Katzen -- sanfte Riesen mit Luchs-Pinseln an den Ohren.
+ui	Gesundheit: {health}	Gesundheit: {health}
+ui	Gesundheitsgeprüfte Linien	Gesundheitsgeprüfte Linien
+ui	Getigerte Europäisch Kurzhaar (EKH)	Getigerte Europäisch Kurzhaar (EKH)
+ui	Gewicht (kg):	Gewicht (kg):
+ui	Gewicht, Stimmung, Pflege & Katzensitter-Betreuung lokal in SQLite speichern.	Gewicht, Stimmung, Pflege & Katzensitter-Betreuung lokal in SQLite speichern.
+ui	Gift-Lexikon & Notfall-Check	Gift-Lexikon & Notfall-Check
+ui	Gift-Lexikon (Lilien!)	Gift-Lexikon (Lilien!)
+ui	Glattes, sehr kurzes Fell in vielen Farben	Glattes, sehr kurzes Fell in vielen Farben
+ui	Glänzendes Rosetten- oder Marmor-Kurzhaar	Glänzendes Rosetten- oder Marmor-Kurzhaar
+ui	Grinsekatze (Cheshire Cat -- Alice im Wunderland)	Grinsekatze (Cheshire Cat -- Alice im Wunderland)
+ui	Großbritannien	Großbritannien
+ui	Grumpy Cat (Tardar Sauce)	Grumpy Cat (Tardar Sauce)
+ui	Grund:	Grund:
+ui	HCM & PKD testen lassen.	HCM & PKD testen lassen.
+ui	HCM & PKD testen lassen; oft verträglicher bei leichter Allergie.	HCM & PKD testen lassen; oft verträglicher bei leichter Allergie.
+ui	HCM & Taubheits-Check bei überwiegend weißen Linien.	HCM & Taubheits-Check bei überwiegend weißen Linien.
+ui	HCM, Hüftdysplasie (HD), SMA & PKD; braucht viel Platz & große Klos.	HCM, Hüftdysplasie (HD), SMA & PKD; braucht viel Platz & große Klos.
+ui	HCM-Gentest & Herzschall wichtig; reine Wohnungshaltung empfohlen.	HCM-Gentest & Herzschall wichtig; reine Wohnungshaltung empfohlen.
+ui	HCM-Schall & PKD-Test bei Zucht; neigt zu Übergewicht.	HCM-Schall & PKD-Test bei Zucht; neigt zu Übergewicht.
+ui	HOCH	HOCH
+ui	HOCH (Schlafmangel)	HOCH (Schlafmangel)
+ui	HOCH (Verletzungs- & Stressrisiko)	HOCH (Verletzungs- & Stressrisiko)
+ui	Haarlos mit feinem Pfirsichflaum	Haarlos mit feinem Pfirsichflaum
+ui	Halblanghaar mit blauen Augen (Point-Variante der Sibirischen)	Halblanghaar mit blauen Augen (Point-Variante der Sibirischen)
+ui	Halblanghaar ohne dichte Unterwolle, weiße Pfoten	Halblanghaar ohne dichte Unterwolle, weiße Pfoten
+ui	Haltung:	Haltung:
+ui	Handbuch & Kurzanleitung (F1)...	Handbuch & Kurzanleitung (F1)...
+ui	Haushalt:	Haushalt:
+ui	Heilige Birma	Heilige Birma
+ui	Help	Hilfe
+ui	Herkunft: {origin} | Gewicht: {weight} | Lebenserwartung: {lifespan} J.	Herkunft: {origin} | Gewicht: {weight} | Lebenserwartung: {lifespan} J.
+ui	Hermines eigensinniger, hochintelligenter Kater, der als Einziger sofort erkennt, dass Krätze kein normales Haustier ist.	Hermines eigensinniger, hochintelligenter Kater, der als Einziger sofort erkennt, dass Krätze kein normales Haustier ist.
+ui	Herzrasen, Unruhe, Erbrechen, Krämpfe (Theobromin).	Herzrasen, Unruhe, Erbrechen, Krämpfe (Theobromin).
+ui	Hinweis: Chat sendet App-Daten an {provider}.	Hinweis: Chat sendet App-Daten an {provider}.
+ui	Hochaktiv, sehr intelligent, fordert Beschäftigung & Kletterwände.	Hochaktiv, sehr intelligent, fordert Beschäftigung & Kletterwände.
+ui	Hofheim am Taunus	Hofheim am Taunus
+ui	Hohe Unfallrate an Straßen, Revierkämpfe (FIV/FeLV-Übertragung), Giftköder/Schneckenkorn, Kippfenster-Fallen.	Hohe Unfallrate an Straßen, Revierkämpfe (FIV/FeLV-Übertragung), Giftköder/Schneckenkorn, Kippfenster-Fallen.
+ui	Hoher Bewegungsdrang - Wohnung ohne Freigang/Catwalk kritisch	Hoher Bewegungsdrang - Wohnung ohne Freigang/Catwalk kritisch
+ui	Hypokaliämie-Test & Diabetes-Prävention (Gewicht).	Hypokaliämie-Test & Diabetes-Prävention (Gewicht).
+ui	Hämolyse (Blutarmut), blasse Schleimhäute, Schwäche.	Hämolyse (Blutarmut), blasse Schleimhäute, Schwäche.
+ui	Ihr 'Grumpy'-Gesicht entstand durch Kleinwuchs und Unterbiss -- niemals gezielt nach genetischen Fehlbildungen (Qualzucht!) suchen.	Ihr 'Grumpy'-Gesicht entstand durch Kleinwuchs und Unterbiss -- niemals gezielt nach genetischen Fehlbildungen (Qualzucht!) suchen.
+ui	Ihr permanent grimmiger Blick machte sie weltberühmt -- dabei war Tardar Sauce im echten Leben eine sanfte, freundliche Hauskatze.	Ihr permanent grimmiger Blick machte sie weltberühmt -- dabei war Tardar Sauce im echten Leben eine sanfte, freundliche Hauskatze.
+ui	Impfpass & Chip-Registrierung	Impfpass & Chip-Registrierung
 ui	Impfplan (Katze)	Impfplan (Katze)
+ui	Intelligent, leise, gegenüber Fremden scheu, bindet sich stark.	Intelligent, leise, gegenüber Fremden scheu, bindet sich stark.
+ui	Iran / Großbritannien	Iran / Großbritannien
+ui	Jetzt scannen	Jetzt scannen
+ui	Kanada	Kanada
+ui	Kartäuser (Chartreux)	Kartäuser (Chartreux)
+ui	Kaschmirartiges Halblanghaar (weiß mit Farbzeichnung)	Kaschmirartiges Halblanghaar (weiß mit Farbzeichnung)
+ui	Kater Mikesch	Kater Mikesch
+ui	Katze	Katze
+ui	Katze rast um 3 Uhr morgens über das Bett, kratzt an der Schlafzimmertür oder schreit nach Futter.	Katze rast um 3 Uhr morgens über das Bett, kratzt an der Schlafzimmertür oder schreit nach Futter.
+ui	Katze zerlegt die neue Couch-Ecke oder Türrahmen statt den kleinen wackeligen Kratzbaum.	Katze zerlegt die neue Couch-Ecke oder Türrahmen statt den kleinen wackeligen Kratzbaum.
+ui	Katzen in Medien & Film	Katzen in Medien & Film
+ui	Katzen in Medien, Film & Popkultur	Katzen in Medien, Film & Popkultur
+ui	Katzen sind Meister der Manipulation beim Betteln -- konsequente Futterzeiten statt Nachgeben halten sie gesund.	Katzen sind Meister der Manipulation beim Betteln -- konsequente Futterzeiten statt Nachgeben halten sie gesund.
+ui	Katzen sind dämmerungsaktiv und tagsüber in reiner Wohnungshaltung oft unausgelastet. Wer um 4 Uhr aufsteht und füttert, trainiert die Katze perfekt auf frühes Wecken!	Katzen sind dämmerungsaktiv und tagsüber in reiner Wohnungshaltung oft unausgelastet. Wer um 4 Uhr aufsteht und füttert, trainiert die Katze perfekt auf frühes Wecken!
+ui	Katzen sind territoriale Tiere -- einfach 'zusammensetzen und machen lassen' endet oft in monatelanger Feindschaft!	Katzen sind territoriale Tiere -- einfach 'zusammensetzen und machen lassen' endet oft in monatelanger Feindschaft!
+ui	Katzen- & Kitten-Berater	Katzen- & Kitten-Berater
+ui	Katzen-Berater & Match	Katzen-Berater & Match
+ui	Katzen-Enzyklopädie (20 Rassen)	Katzen-Enzyklopädie (20 Rassen)
+ui	Katzen-Probleme ohne Beschönigung	Katzen-Probleme ohne Beschönigung
 ui	Katzen-Versicherungen (OP & Voll)	Katzen-Versicherungen (OP & Voll)
+ui	Katzenjahre:	Katzenjahre:
+ui	Katzenmedizin, Ultraschall, Chirurgie	Katzenmedizin, Ultraschall, Chirurgie
+ui	Katzenname:	Katzenname:
+ui	Katzensitter-Kalender	Katzensitter-Kalender
 ui	Katzi-Berater Chat	Katzi-Berater Chat
+ui	Katzi-Phototool	Katzi-Phototool
+ui	Katzi-Tagebuch & Sitter	Katzi-Tagebuch & Sitter
+ui	Katzi-Tagebuch & Sitter-Kalender	Katzi-Tagebuch & Sitter-Kalender
+ui	Kein API-Key gefunden - bitte BYOK eingeben oder Env-Key setzen.	Kein API-Key gefunden - bitte BYOK eingeben oder Env-Key setzen.
+ui	Kein Höchstaufnahmealter, lebenslange Deckung, Zahn/FORL je nach Tarif.	Kein Höchstaufnahmealter, lebenslange Deckung, Zahn/FORL je nach Tarif.
+ui	Keyboard Shortcuts	Tastenkürzel
+ui	Keyboard Shortcuts...	Tastenkürzel...
+ui	Kinderfreundlich & geduldig	Kinderfreundlich & geduldig
+ui	Kitten	Kitten
+ui	Kitten- & Erwachsenen-Porträt, Charakter, Fellpflege & Erbkrankheiten.	Kitten- & Erwachsenen-Porträt, Charakter, Fellpflege & Erbkrankheiten.
+ui	Kitten-Pastell	Kitten-Pastell
+ui	KittyCraft Handbuch, Docs & Bundled Skills	KittyCraft Handbuch, Docs & Bundled Skills
+ui	KittyCraft bringt einen vollständigen stdio MCP-Server mit (Tools + Bundled Skills als MCP Resources). In Antigravity / Claude / Cursor ist kein separater API-Key nötig:	KittyCraft bringt einen vollständigen stdio MCP-Server mit (Tools + Bundled Skills als MCP Resources). In Antigravity / Claude / Cursor ist kein separater API-Key nötig:
+ui	Kletterfreudig, wasserliebend, sozial, verspielt bis ins Alter.	Kletterfreudig, wasserliebend, sozial, verspielt bis ins Alter.
+ui	Klicke ein Modell zum Auswählen:	Klicke ein Modell zum Auswählen:
+ui	Klinik:	Klinik:
+ui	Kommt bei langsamer Gewöhnung gut mit Hunden klar	Kommt bei langsamer Gewöhnung gut mit Hunden klar
+ui	Kranken- & OP-Schutz	Kranken- & OP-Schutz
+ui	Kratzbaum & Catwalks	Kratzbaum & Catwalks
+ui	Kratzen an Sofas, Tapeten & Türen	Kratzen an Sofas, Tapeten & Türen
+ui	Kratzen ist Krallenpflege UND Reviermarkierung an zentralen Durchgangsorten. Billige, wackelige Kratzbäume sind zu kurz zum Strecken und werden ignoriert.	Kratzen ist Krallenpflege UND Reviermarkierung an zentralen Durchgangsorten. Billige, wackelige Kratzbäume sind zu kurz zum Strecken und werden ignoriert.
+ui	Krummbein (Crookshanks -- Harry Potter)	Krummbein (Crookshanks -- Harry Potter)
+ui	Kurz gewelltes Lockenfell	Kurz gewelltes Lockenfell
+ui	Kurzanleitung	Kurzanleitung
+ui	Kurzhaar (Tiger, Schwarz-Weiß, Glückskatze, Rot)	Kurzhaar (Tiger, Schwarz-Weiß, Glückskatze, Rot)
+ui	LEBENSGEFAHR	LEBENSGEFAHR
+ui	LEBENSGEFAHR (EXTREM TOXISCH)	LEBENSGEFAHR (EXTREM TOXISCH)
+ui	LLM & Chat-Einstellungen...	LLM & Chat-Einstellungen...
 ui	LLM & Settings	LLM & Settings
+ui	LMU Kleintiermedizinische Klinik	LMU Kleintiermedizinische Klinik
+ui	Langes seidiges Fell mit viel Unterwolle	Langes seidiges Fell mit viel Unterwolle
+ui	Langeweile & Frust in reiner Wohnungshaltung	Langeweile & Frust in reiner Wohnungshaltung
+ui	Langhaar mit Halskrause & Luchspinseln	Langhaar mit Halskrause & Luchspinseln
+ui	Langhaar mit Kragen und Schneeschuh-Pfoten	Langhaar mit Kragen und Schneeschuh-Pfoten
+ui	Langsame Zusammenführung mit Gittertür (Geruchstausch, gemeinsames Füttern mit Abstand am Gitter, erst öffnen wenn beide entspannt sind). Ausreichend Klos, erhöhte Catwalks und getrennte Futterplätze schaffen.	Langsame Zusammenführung mit Gittertür (Geruchstausch, gemeinsames Füttern mit Abstand am Gitter, erst öffnen wenn beide entspannt sind). Ausreichend Klos, erhöhte Catwalks und getrennte Futterplätze schaffen.
+ui	Lassie Katzenversicherung	Lassie Katzenversicherung
 ui	Leichte Katzenhaar-Allergie	Leichte Katzenhaar-Allergie
-ui	License: MIT OR Apache-2.0	License: MIT OR Apache-2.0
+ui	Leise, treu, beobachtet gern, sanft im Umgang.	Leise, treu, beobachtet gern, sanft im Umgang.
+ui	License: MIT OR Apache-2.0	Lizenz: MIT OR Apache-2.0
+ui	Lilien (Lilium / Taglilie / Blumenvase)	Lilien (Lilium / Taglilie / Blumenvase)
+ui	Lilien, Paracetamol, Teebaumöl, Pflanzen & Lebensmittel sofort prüfen.	Lilien, Paracetamol, Teebaumöl, Pflanzen & Lebensmittel sofort prüfen.
+ui	Lokal - kein API-Key erforderlich.	Lokal - kein API-Key erforderlich.
+ui	Lösung & Management: {solution}	Lösung & Management: {solution}
+ui	MITTEL	MITTEL
+ui	MITTEL (Alltagskonflikt)	MITTEL (Alltagskonflikt)
+ui	MITTEL BIS HOCH	MITTEL BIS HOCH
+ui	Mag eher ruhige Haushalte ohne Trubel	Mag eher ruhige Haushalte ohne Trubel
+ui	Maine Coon	Maine Coon
+ui	Maine Coons brauchen XXL-Kratzbäume, riesige Katzentoiletten und regelmäßige HCM-Herzschall-Vorsorge beim Kardiologen.	Maine Coons brauchen XXL-Kratzbäume, riesige Katzentoiletten und regelmäßige HCM-Herzschall-Vorsorge beim Kardiologen.
+ui	Maul vorsichtig ausspülen, bei Atemnot Tierarzt.	Maul vorsichtig ausspülen, bei Atemnot Tierarzt.
+ui	Max	Max
+ui	Max. Fellpflege (1-5):	Max. Fellpflege (1-5):
+ui	Maximale Tool-Runden (6) erreicht.	Maximale Tool-Runden (6) erreicht.
+ui	Medizin, Spitäler & Vers.	Medizin, Spitäler & Vers.
+ui	Medizin, Tierspitäler & Versicherung	Medizin, Tierspitäler & Versicherung
+ui	Miau! Ich bin der KittyCraft-Berater (mit Katzen-Skill). Frag mich z.B.:\n- 'Welche Katze passt zu einer ruhigen Wohnung bei Senioren?'\n- 'Meine Katze hat an einer Lilie geknabbert - was tun?'\n- 'Wie funktioniert die 2-Katzen-Regel & die n+1 Klo-Regel?'	Miau! Ich bin der KittyCraft-Berater (mit Katzen-Skill). Frag mich z.B.:\n- 'Welche Katze passt zu einer ruhigen Wohnung bei Senioren?'\n- 'Meine Katze hat an einer Lilie geknabbert - was tun?'\n- 'Wie funktioniert die 2-Katzen-Regel & die n+1 Klo-Regel?'
 ui	Mit Hund	Mit Hund
+ui	Model:	Modell:
+ui	Monstera / Dieffenbachia / Weihnachtsstern	Monstera / Dieffenbachia / Weihnachtsstern
+ui	Mrs. Norris & Filmkater-Riesen (Maine Coon)	Mrs. Norris & Filmkater-Riesen (Maine Coon)
+ui	Myanmar / Großbritannien	Myanmar / Großbritannien
+ui	Märchen & Shrek-Filme (ab 2004)	Märchen & Shrek-Filme (ab 2004)
+ui	München	München
+ui	Neu: Tagebuch / Sitter	Neu: Tagebuch / Sitter
+ui	Neugierig, athletisch, klettert hoch, braucht viel Interaktion.	Neugierig, athletisch, klettert hoch, braucht viel Interaktion.
+ui	Neva Masquerade	Neva Masquerade
+ui	Nieren-, Herz- & Gelenk-Vorsorge	Nieren-, Herz- & Gelenk-Vorsorge
+ui	Nierendiät (CNI), Arthrose-Hilfen, Hyperthyreose & Demenz-Nachtlicht.	Nierendiät (CNI), Arthrose-Hilfen, Hyperthyreose & Demenz-Nachtlicht.
+ui	Nierenwerte (PKD/CNI) & HCM regelmäßig kontrollieren.	Nierenwerte (PKD/CNI) & HCM regelmäßig kontrollieren.
+ui	Normal	Normal
+ui	Norwegen	Norwegen
+ui	Norwegische Waldkatze	Norwegische Waldkatze
+ui	Notdienst, Zahnheilkunde (FORL-Dentalröntgen), Orthopädie	Notdienst, Zahnheilkunde (FORL-Dentalröntgen), Orthopädie
 ui	Notfall-Kliniken & Überweisungsspitäler	Notfall-Kliniken & Überweisungsspitäler
-ui	Reset Layout	Reset Layout
-ui	Reset Zoom 100% (Ctrl+0)	Reset Zoom 100% (Ctrl+0)
+ui	Notizen:	Notizen:
+ui	Nur Zucht mit freier Nase wählen! PKD-Gentest zwingend.	Nur Zucht mit freier Nase wählen! PKD-Gentest zwingend.
+ui	Nutzt gesicherten Garten oder Freigang optimal	Nutzt gesicherten Garten oder Freigang optimal
+ui	OFFLINE	OFFLINE
+ui	ONLINE ({count} Modelle)	ONLINE ({count} Modelle)
+ui	OP & Krankenschutz	OP & Krankenschutz
+ui	OP & Vollversicherung	OP & Vollversicherung
+ui	Oft geringerer Fel-d1-Gehalt (trotzdem vorher testen!)	Oft geringerer Fel-d1-Gehalt (trotzdem vorher testen!)
+ui	Onkologie, Kardiologie, Intensivmedizin	Onkologie, Kardiologie, Intensivmedizin
+ui	Orientalen und Siamkatzen reden tatsächlich fast ununterbrochen mit ihren Menschen -- extrem sozial, niemals allein halten!	Orientalen und Siamkatzen reden tatsächlich fast ununterbrochen mit ihren Menschen -- extrem sozial, niemals allein halten!
+ui	Orientalisch Kurzhaar	Orientalisch Kurzhaar
+ui	PRA, PK-Defizienz & Zahnfleisch-Entzündungen prüfen.	PRA, PK-Defizienz & Zahnfleisch-Entzündungen prüfen.
+ui	PRA-Test & Zähne; Paarhaltung dringend empfohlen.	PRA-Test & Zähne; Paarhaltung dringend empfohlen.
+ui	PRA-b, PK-Defizienz & HCM testen; nicht für ruhige Kleinstwohnung.	PRA-b, PK-Defizienz & HCM testen; nicht für ruhige Kleinstwohnung.
+ui	Paracetamol / Ibuprofen / Aspirin	Paracetamol / Ibuprofen / Aspirin
+ui	Patellaluxation & Harnsteine (FLUTD) im Blick behalten.	Patellaluxation & Harnsteine (FLUTD) im Blick behalten.
+ui	Perser (mit Nase / Doll-Face)	Perser (mit Nase / Doll-Face)
+ui	Perserkatze (flaches Gesicht)	Perserkatze (flaches Gesicht)
+ui	Port 1234 nicht aktiv ({err})	Port 1234 nicht aktiv ({err})
+ui	Preset:	Vorlage:
+ui	Presets:	Vorlagen:
+ui	Probleme (Unsauberkeit & Co.)	Probleme (Unsauberkeit & Co.)
+ui	Project Files & Docs (Skills)...	Projektdateien & Doku (Skills)...
+ui	Pure-Rust ArtCraft Workstation für Katzen- & Kitten-Beratung, Enzyklopädie (Kitten + Erwachsen), Gift-Lexikon, Recht/Impfungen, Senioren, Katzi-Tagebuch, Sitter-Kalender & Phototool.	Pure-Rust ArtCraft Workstation für Katzen- & Kitten-Beratung, Enzyklopädie (Kitten + Erwachsen), Gift-Lexikon, Recht/Impfungen, Senioren, Katzi-Tagebuch, Sitter-Kalender & Phototool.
+ui	Quit	Beenden
+ui	Ragdoll	Ragdoll
+ui	Realitäts-Check: {check}	Realitäts-Check: {check}
+ui	Realitäts-Check: Übergewicht ist bei echten Katzen KEIN lustiger Charakterzug -- Adipositas führt zu Diabetes, Arthrose und Fettleber! Zwiebeln & Knoblauch in Lasagne sind zudem giftig.	Realitäts-Check: Übergewicht ist bei echten Katzen KEIN lustiger Charakterzug -- Adipositas führt zu Diabetes, Arthrose und Fettleber! Zwiebeln & Knoblauch in Lasagne sind zudem giftig.
+ui	Rechner & Katzi-Phototool	Rechner & Katzi-Phototool
+ui	Rechner & Phototool	Rechner & Phototool
+ui	Recht & Impfungen	Recht & Impfungen
+ui	Recht, Kastration & Impfplan	Recht, Kastration & Impfplan
+ui	Rechtliches (Österreich / DACH)	Rechtliches (Österreich / DACH)
+ui	Redet viel, spielt begeistert, braucht kätzische Gesellschaft.	Redet viel, spielt begeistert, braucht kätzische Gesellschaft.
+ui	Reset Layout	Layout zurücksetzen
+ui	Reset Zoom 100% (Ctrl+0)	Zoom 100% zurücksetzen (Ctrl+0)
+ui	Retry	Wiederholen
+ui	Revier, Klos (n+1) & Sicherheit	Revier, Klos (n+1) & Sicherheit
+ui	Revieraggression & missglückte Zusammenführung	Revieraggression & missglückte Zusammenführung
+ui	Robust, anpassungsfähig, neugierig, sehr unterschiedliche Charaktere.	Robust, anpassungsfähig, neugierig, sehr unterschiedliche Charaktere.
+ui	Rote Tabby / Abessinier-Typ	Rote Tabby / Abessinier-Typ
+ui	Ruhig	Ruhig
+ui	Ruhig, gelassen, freundlich, nicht aufdringlich - ideal für Wohnungen.	Ruhig, gelassen, freundlich, nicht aufdringlich - ideal für Wohnungen.
+ui	Ruhiges, angenehmes Temperament für Senioren	Ruhiges, angenehmes Temperament für Senioren
+ui	Russisch Blau	Russisch Blau
+ui	Russisch Blau / Graue Hauskatze	Russisch Blau / Graue Hauskatze
+ui	Russland	Russland
+ui	SEHR HOCH	SEHR HOCH
+ui	SEHR HOCH (Lebensgefahr)	SEHR HOCH (Lebensgefahr)
+ui	SEHR HOCH (häufigster Abgabegrund)	SEHR HOCH (häufigster Abgabegrund)
+ui	SOFORT Tierarzt! Niemals Human-Schmerzmittel geben.	SOFORT Tierarzt! Niemals Human-Schmerzmittel geben.
+ui	SOFORT Tierklinik/Notdienst! Jede Minute zählt.	SOFORT Tierklinik/Notdienst! Jede Minute zählt.
+ui	Salem Saberhagen (Sabrina)	Salem Saberhagen (Sabrina)
+ui	Sanft, ausgeglichen, verspielt, liebt Familienanschluss.	Sanft, ausgeglichen, verspielt, liebt Familienanschluss.
+ui	Sanftmütig, extrem menschenbezogen, entspannt beim Hochheben.	Sanftmütig, extrem menschenbezogen, entspannt beim Hochheben.
+ui	Satinweiches Kurzhaar (Braun, Blau, Champagner)	Satinweiches Kurzhaar (Braun, Blau, Champagner)
+ui	Scanne...	Scanne...
+ui	Schleimhautreizung, Speicheln, Schluckbeschwerden.	Schleimhautreizung, Speicheln, Schluckbeschwerden.
+ui	Schokolade / Koffein	Schokolade / Koffein
+ui	Schreib-Aktion bestätigen: {name}	Schreib-Aktion bestätigen: {name}
+ui	Schwarze Bombay / EKH (Foto: Oriental Shorthair)	Schwarze Bombay / EKH (Foto: Oriental Shorthair)
+ui	Schwarze Hauskatze (Foto: Burma)	Schwarze Hauskatze (Foto: Burma)
+ui	Schwarze Katzen haben es im Tierheim statistisch am schwersten ('Black Cat Syndrome') -- dabei sind sie genauso wunderbare, soziale Gefährten!	Schwarze Katzen haben es im Tierheim statistisch am schwersten ('Black Cat Syndrome') -- dabei sind sie genauso wunderbare, soziale Gefährten!
+ui	Schwertschwingender Charmeur mit dem legendären Kulleraugen-Blick, der jeden Gegner weichkocht.	Schwertschwingender Charmeur mit dem legendären Kulleraugen-Blick, der jeden Gegner weichkocht.
+ui	Score {score}	Punkte {score}
+ui	Sehr aktiv & fordernd	Sehr aktiv & fordernd
+ui	Sehr gut für reine Wohnungshaltung geeignet	Sehr gut für reine Wohnungshaltung geeignet
+ui	Sehr robust (genetische Vielfalt); im Alter FORL und CNI beachten.	Sehr robust (genetische Vielfalt); im Alter FORL und CNI beachten.
+ui	Sehr ruhig, wohnungsliebend, braucht tägliches Kämmen.	Sehr ruhig, wohnungsliebend, braucht tägliches Kämmen.
+ui	Seidiges Halblanghaar (Colorpoint, Bicolour, Mitted)	Seidiges Halblanghaar (Colorpoint, Bicolour, Mitted)
+ui	Seidiges Halblanghaar ohne Unterwolle	Seidiges Halblanghaar ohne Unterwolle
+ui	Seit über 80 Jahren auf endloser, slapstick-reicher Jagd nach Maus Jerry -- gewann 7 Oscars.	Seit über 80 Jahren auf endloser, slapstick-reicher Jagd nach Maus Jerry -- gewann 7 Oscars.
+ui	Selbstbewusst, liebt Wasser & hohe Kratzbäume.	Selbstbewusst, liebt Wasser & hohe Kratzbäume.
+ui	Senden	Senden
+ui	Senioren	Senioren
 ui	Senioren-Vorsorge ab 10 Jahren	Senioren-Vorsorge ab 10 Jahren
+ui	Seriöse Kitten-Aufzucht	Seriöse Kitten-Aufzucht
+ui	Seriöse Vereine (FIFe, TICA, KKÖ), Tierheime & Red-Flags gegen Vermehrer.	Seriöse Vereine (FIFe, TICA, KKÖ), Tierheime & Red-Flags gegen Vermehrer.
+ui	Siamkatze	Siamkatze
+ui	Sibirische Katze	Sibirische Katze
+ui	Silbrig schimmerndes Doppelfell (Blaugrau)	Silbrig schimmerndes Doppelfell (Blaugrau)
+ui	Single / Paar	Single / Paar
+ui	Sitter-Termin gespeichert.	Sitter-Termin gespeichert.
 ui	Sitter-Termin speichern	Sitter-Termin speichern
-ui	Sonnenfenster Warm	Sonnenfenster Warm
+ui	Sitter:	Sitter:
+ui	Snowshoe-Mischling (Foto: Heilige Birma)	Snowshoe-Mischling (Foto: Heilige Birma)
+ui	Sofort Urinprobe beim Tierarzt! Dann: n+1 große offene Klos, feines geruchloses Bentonit-Streu, 2x täglich reinigen, betroffene Stellen mit Enzymreiniger (z.B. Biodor) entduften, Kastration bei unkastrierten Tieren.	Sofort Urinprobe beim Tierarzt! Dann: n+1 große offene Klos, feines geruchloses Bentonit-Streu, 2x täglich reinigen, betroffene Stellen mit Enzymreiniger (z.B. Biodor) entduften, Kastration bei unkastrierten Tieren.
+ui	Sofortmaßnahme: {action}	Sofortmaßnahme: {action}
+ui	Sonnenfenster	Sonnenfenster
+ui	Speicheln, Taumeln, Zittern, Lebertoxizität.	Speicheln, Taumeln, Zittern, Lebertoxizität.
+ui	Sprache / Locale (7 Fleet Locales):	Sprache / Locale (7 Fleet Locales):
+ui	Stabiler, deckenhoher Kratzbaum + hohe Sisal-Kratzbretter direkt an den bevorzugten Laufwegen (neben dem Sofa!). Niemals mit Wasser besprühen -- stattdessen freundlich umsetzen und am Kratzbaum loben.	Stabiler, deckenhoher Kratzbaum + hohe Sisal-Kratzbretter direkt an den bevorzugten Laufwegen (neben dem Sofa!). Niemals mit Wasser besprühen -- stattdessen freundlich umsetzen und am Kratzbaum loben.
+ui	Stimmung:	Stimmung:
+ui	Stubenreinheit, Kratzmöbel, Gittertür-Vergesellschaftung & Clickertraining.	Stubenreinheit, Kratzmöbel, Gittertür-Vergesellschaftung & Clickertraining.
+ui	Substanz / Pflanze:	Substanz / Pflanze:
+ui	Suche lokale Modelle und Environment-Keys...	Suche lokale Modelle und Environment-Keys...
+ui	Suche:	Suche:
+ui	Symptome: {symptoms}	Symptome: {symptoms}
+ui	Tagebuch-Eintrag	Tagebuch-Eintrag
+ui	Tagebuch-Eintrag gespeichert.	Tagebuch-Eintrag gespeichert.
+ui	Talgpflege/Ohren reinigen, Sonnenschutz, HCM-Schall; NICHT frei von Allergenen!	Talgpflege/Ohren reinigen, Sonnenschutz, HCM-Schall; NICHT frei von Allergenen!
+ui	Tastenkürzel	Tastenkürzel
+ui	Teebaumöl & ätherische Öle (Diffuser)	Teebaumöl & ätherische Öle (Diffuser)
+ui	Test fehlgeschlagen: {err}	Test fehlgeschlagen: {err}
+ui	Teste...	Teste...
+ui	Thailand	Thailand
+ui	Theme: Dark Mode	Design: Dunkelmodus
+ui	Theme: Light Mode	Design: Hellmodus
+ui	Ticked Kurzhaar (Wildfarben, Sorrel, Blau)	Ticked Kurzhaar (Wildfarben, Sorrel, Blau)
+ui	Tierarzt anrufen.	Tierarzt anrufen.
+ui	Tierarzt kontaktieren, Menge & Zeitpunkt notieren.	Tierarzt kontaktieren, Menge & Zeitpunkt notieren.
+ui	Tierarzt kontaktieren.	Tierarzt kontaktieren.
 ui	Tierarzt-Besuch dokumentieren	Tierarzt-Besuch dokumentieren
+ui	Tierarzt-Besuch gespeichert.	Tierarzt-Besuch gespeichert.
 ui	Tierarzt-Besuch speichern	Tierarzt-Besuch speichern
+ui	Tierheim- & Schutzkatzen	Tierheim- & Schutzkatzen
+ui	Tierklinik	Tierklinik
+ui	Tierklinik Hofheim	Tierklinik Hofheim
+ui	Tierklinik Rodaun	Tierklinik Rodaun
+ui	Tierklinik Strebersdorf	Tierklinik Strebersdorf
+ui	Tierschutz & Tierheime (Auswahl Österreich/DACH)	Tierschutz & Tierheime (Auswahl Österreich/DACH)
+ui	Titel:	Titel:
+ui	Tom (Tom & Jerry)	Tom (Tom & Jerry)
+ui	Tool	Tool
 ui	Tool-Calling im Chat aktivieren	Tool-Calling im Chat aktivieren
+ui	Tools	Tools
 ui	Typische Katzenkrankheiten	Typische Katzenkrankheiten
-ui	View prompt	View prompt
+ui	Typische Katzenkrankheiten, 24h Notfallkliniken, Versicherungen & Tierarzt-Log.	Typische Katzenkrankheiten, 24h Notfallkliniken, Versicherungen & Tierarzt-Log.
+ui	Türkei	Türkei
+ui	Türkisch Van	Türkisch Van
+ui	USA	USA
+ui	Universitätstierspital	Universitätstierspital
+ui	Unkastrierte Freigänger streunen kilometerweit (Paarung/Kämpfe) und verursachen massives Tierheim-Elend. In Österreich gilt gesetzliche Kastrationspflicht für alle Freigängerkatzen!	Unkastrierte Freigänger streunen kilometerweit (Paarung/Kämpfe) und verursachen massives Tierheim-Elend. In Österreich gilt gesetzliche Kastrationspflicht für alle Freigängerkatzen!
+ui	Unsauberkeit & Harnmarkieren (Pieseln aufs Bett/Sofa)	Unsauberkeit & Harnmarkieren (Pieseln aufs Bett/Sofa)
+ui	Unsauberkeit, Möbelkratzen, 3-Uhr-Zoomies, Revieraggression & Freigänger-Gefahren.	Unsauberkeit, Möbelkratzen, 3-Uhr-Zoomies, Revieraggression & Freigänger-Gefahren.
+ui	Urinieren auf weiche Flächen (Bett, Teppich, Wäsche) oder stehendes Markieren an Wände/Türen.	Urinieren auf weiche Flächen (Bett, Teppich, Wäsche) oder stehendes Markieren an Wände/Türen.
+ui	Verbindung testen	Verbindung testen
+ui	Verhalten & 2-Katzen-Regel	Verhalten & 2-Katzen-Regel
+ui	Verhalten, Erziehung & 2-Katzen-Regel	Verhalten, Erziehung & 2-Katzen-Regel
+ui	Verschmust, anhänglich, verspielt, folgt auf Schritt und Tritt.	Verschmust, anhänglich, verspielt, folgt auf Schritt und Tritt.
+ui	Verschwindet langsam bis nur noch ihr breites Grinsen in der Luft hängt -- das perfekte Sinnbild für die geheimnisvolle Unabhängigkeit der Katze.	Verschwindet langsam bis nur noch ihr breites Grinsen in der Luft hängt -- das perfekte Sinnbild für die geheimnisvolle Unabhängigkeit der Katze.
+ui	Verspielt, sanfter Riese, gurrt oft statt zu miauen, apportiert gern.	Verspielt, sanfter Riese, gurrt oft statt zu miauen, apportiert gern.
+ui	Vetmeduni Wien - Kleintierklinik	Vetmeduni Wien - Kleintierklinik
+ui	View	Ansicht
+ui	View prompt	Prompt anzeigen
+ui	Voll- oder OP-Schutz	Voll- oder OP-Schutz
+ui	Vom Benutzer abgelehnt.	Vom Benutzer abgelehnt.
+ui	Von Garfield über Tom, Findus und Kater Mikesch bis Krummbein -- mit Realitäts-Check.	Von Garfield über Tom, Findus und Kater Mikesch bis Krummbein -- mit Realitäts-Check.
+ui	Von:	Von:
+ui	Vorsorgebudget, App-Prävention, schnelle digitale Abrechnung.	Vorsorgebudget, App-Prävention, schnelle digitale Abrechnung.
+ui	WARNUNG bei Perserkatzen: Extrem flache Nasen ('Peke-Face') sind Qualzucht mit Atemnot und tränenden Augen! Nur seriöse Linien mit deutlicher Nase ('Perser mit Nase') oder Alternative wie Ragdoll/Birma wählen.	WARNUNG bei Perserkatzen: Extrem flache Nasen ('Peke-Face') sind Qualzucht mit Atemnot und tränenden Augen! Nur seriöse Linien mit deutlicher Nase ('Perser mit Nase') oder Alternative wie Ragdoll/Birma wählen.
+ui	Warum es passiert:	Warum es passiert:
+ui	Weintrauben / Rosinen	Weintrauben / Rosinen
+ui	Wesen: {temperament}	Wesen: {temperament}
+ui	Wetterfestes Halblanghaar mit dichter Unterwolle	Wetterfestes Halblanghaar mit dichter Unterwolle
+ui	Wie Siamkatze mit halblangem Fell: clever, sozial, kommunikativ.	Wie Siamkatze mit halblangem Fell: clever, sozial, kommunikativ.
+ui	Wien (1210)	Wien (1210)
+ui	Wien (1230)	Wien (1230)
 ui	Willkommen bei KittyCraft	Willkommen bei KittyCraft
+ui	Window	Fenster
+ui	Wohnung	Wohnung
+ui	Wohnung, Haushalt, Allergiehinweis & Pflegeaufwand -> passende Rassen.	Wohnung, Haushalt, Allergiehinweis & Pflegeaufwand -> passende Rassen.
+ui	Wolliges blaugraues Kurzhaar	Wolliges blaugraues Kurzhaar
+ui	Würdevolles Altern	Würdevolles Altern
+ui	Zahnfleisch/FORL, Amyloidose, Strabismus; unbedingt zu zweit halten.	Zahnfleisch/FORL, Amyloidose, Strabismus; unbedingt zu zweit halten.
+ui	Zerstörung roter Blutkörperchen, Leberversagen, Atemnot (Glucuronidierungs-Defekt).	Zerstörung roter Blutkörperchen, Leberversagen, Atemnot (Glucuronidierungs-Defekt).
+ui	Zoom In (Ctrl+= / Ctrl+Wheel)	Vergrößern (Ctrl+= / Ctrl+Mausrad)
+ui	Zoom Out (Ctrl+- / Ctrl+Wheel)	Verkleinern (Ctrl+- / Ctrl+Mausrad)
+ui	Zwiebel, Knoblauch, Schnittlauch	Zwiebel, Knoblauch, Schnittlauch
+ui	Zähne/FORL & Herz; sehr kältebedürftig.	Zähne/FORL & Herz; sehr kältebedürftig.
+ui	Züchter & Katzenschutz / Tierheim	Züchter & Katzenschutz / Tierheim
+ui	Züchter & Tierschutz	Züchter & Tierschutz
+ui	[Tool {name} Ergebnis]: {out}	[Tool {name} Ergebnis]: {out}
+ui	ab 1999 | Bücher & Filme von J.K. Rowling	ab 1999 | Bücher & Filme von J.K. Rowling
+ui	ab 2001 | Harry Potter & Kino	ab 2001 | Harry Potter & Kino
+ui	leer = Env-Key nutzen (falls gesetzt)	leer = Env-Key nutzen (falls gesetzt)
+ui	seit 1940 | MGM-Zeichentrickklassiker	seit 1940 | MGM-Zeichentrickklassiker
+ui	seit 1978 | Comic & Filme von Jim Davis	seit 1978 | Comic & Filme von Jim Davis
+ui	seit 1984 | Kinderbücher & Filme von Sven Nordqvist	seit 1984 | Kinderbücher & Filme von Sven Nordqvist
+ui	~{tokens} tok / 16k	~{tokens} tok / 16k
+ui	Äthiopien / Großbritannien	Äthiopien / Großbritannien
+ui	Ölquelle entfernen, Raum lüften, Tierarzt kontaktieren.	Ölquelle entfernen, Raum lüften, Tierarzt kontaktieren.
+ui	Österreichisches Tierschutzgesetz (TSchG), Balkonsicherung & Impfungen.	Österreichisches Tierschutzgesetz (TSchG), Balkonsicherung & Impfungen.
+ui	Überweisungsklinik	Überweisungsklinik

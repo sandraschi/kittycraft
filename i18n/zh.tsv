@@ -1,53 +1,513 @@
 @id	language.name	中文
-@id	kitty.status	Show KittyCraft Status
-@id	kitty.breeds_list	List Cat Breeds
-@id	kitty.match_breeds	Match Cat Breeds
-@id	kitty.toxic_check	Check Cat Toxicity
-@id	kitty.food_calc	Calculate Cat Food Ration
-@id	kitty.hospitals_and_insurance	Vet Hospitals and Insurance
-@id	kitty.diary_list	List Cat Diary Entries
-@id	kitty.diary_add	Add Cat Diary Entry
-@id	kitty.calendar_list	List Sitter Calendar
-@id	kitty.calendar_add	Add Sitter Event
-@id	kitty.vet_visit_add	Record Vet Visit
-@id	kitty.skill_read	Read Bundled Skills
-ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)
-ui	1. Lokale LLMs & Env-Keys	1. Lokale LLMs & Env-Keys
-ui	2. Aktiver Provider & BYOK	2. Aktiver Provider & BYOK
-ui	3. Coop mit Agentic DE (MCP)	3. Coop mit Agentic DE (MCP)
-ui	About KittyCraft	About KittyCraft
-ui	Allow once	Allow once
-ui	Bundled Skills	Bundled Skills
-ui	Chat (Ctrl+J)	Chat (Ctrl+J)
-ui	Checkliste seriöse Zucht	Checkliste seriöse Zucht
-ui	Command Palette... (Ctrl+K)	Command Palette... (Ctrl+K)
-ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - Reset Zoom (100%)
-ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - Zoom auf 100% zurücksetzen
-ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - Katzi-Berater Chat Dock
-ui	Ctrl+K - Command Palette	Ctrl+K - Command Palette
-ui	Die goldenen Regeln	Die goldenen Regeln
-ui	Einstellungen speichern	Einstellungen speichern
-ui	Einstellungen: Darstellung, Skins, Sprache & LLM	Einstellungen: Darstellung, Skins, Sprache & LLM
-ui	Eintrag speichern	Eintrag speichern
-ui	F1 - Handbuch & Kurzanleitung	F1 - Handbuch & Kurzanleitung
-ui	Foto-Metadaten speichern	Foto-Metadaten speichern
-ui	Futter-, Klo- & Altersrechner	Futter-, Klo- & Altersrechner
-ui	Impfplan (Katze)	Impfplan (Katze)
-ui	Katzen-Versicherungen (OP & Voll)	Katzen-Versicherungen (OP & Voll)
-ui	Katzi-Berater Chat	Katzi-Berater Chat
-ui	LLM & Settings	LLM & Settings
-ui	Leichte Katzenhaar-Allergie	Leichte Katzenhaar-Allergie
-ui	License: MIT OR Apache-2.0	License: MIT OR Apache-2.0
-ui	Mit Hund	Mit Hund
-ui	Notfall-Kliniken & Überweisungsspitäler	Notfall-Kliniken & Überweisungsspitäler
-ui	Reset Layout	Reset Layout
-ui	Reset Zoom 100% (Ctrl+0)	Reset Zoom 100% (Ctrl+0)
-ui	Senioren-Vorsorge ab 10 Jahren	Senioren-Vorsorge ab 10 Jahren
-ui	Sitter-Termin speichern	Sitter-Termin speichern
-ui	Sonnenfenster Warm	Sonnenfenster Warm
-ui	Tierarzt-Besuch dokumentieren	Tierarzt-Besuch dokumentieren
-ui	Tierarzt-Besuch speichern	Tierarzt-Besuch speichern
-ui	Tool-Calling im Chat aktivieren	Tool-Calling im Chat aktivieren
-ui	Typische Katzenkrankheiten	Typische Katzenkrankheiten
-ui	View prompt	View prompt
-ui	Willkommen bei KittyCraft	Willkommen bei KittyCraft
+@id	kitty.status	显示 KittyCraft 状态
+@id	kitty.breeds_list	列出猫咪品种
+@id	kitty.match_breeds	匹配猫咪品种
+@id	kitty.toxic_check	检查猫咪有毒物质
+@id	kitty.food_calc	计算猫咪食量
+@id	kitty.hospitals_and_insurance	动物医院与宠物保险
+@id	kitty.diary_list	列出猫咪日记
+@id	kitty.diary_add	添加猫咪日记
+@id	kitty.calendar_list	列出喂猫日程
+@id	kitty.calendar_add	添加喂猫日程
+@id	kitty.vet_visit_add	记录兽医就诊
+@id	kitty.skill_read	阅读内置技能
+ui	- 12. Woche: Auffrischung RCP (+ bei Freigang FeLV / Leukose)	- 第12周：猫三联(RCP)加强针（散养猫加种猫白血病FeLV）
+ui	- 16. Woche / 15 Monate: Grundimmunisierung abschließen; Tollwut bei Freigang/Reise.	- 第16周/15个月：完成基础免疫；外出或旅行需接种狂犬疫苗。
+ui	- 2-Katzen-Regel: Kätzchen und junge Wohnungskatzen brauchen kätzische Gesellschaft (Ausnahme: ausdrückliche erwachsene Einzelkatzen aus dem Tierschutz).	- 双猫法则：幼猫和年轻室内猫需要同类陪伴（救助机构明确标注独居的成年猫除外）。
+ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- 第8周：猫鼻支与猫瘟疫苗(RCP 猫三联)
+ui	- Abgabe NICHT vor der 12.-14. Lebenswoche (voll geimpft, entwurmt, sozialisiert).	- 满12至14周龄前不得交付（须已完成免疫、驱虫与社会化）。
+ui	- Arthrose erkennen: Katze springt nicht mehr auf die Fensterbank -> Aufstiegshilfen / Rampen, flacher Klo-Einstieg, Wärmekissen.	- 识别关节炎：猫咪不再跳上窗台 -> 准备台阶/坡道、低入口猫砂盆、保暖垫。
+ui	- Balkon- & Fenstersicherung: Kippfensterschutz & stabiles Katzennetz verhindern tödliche Stürze und Einklemmen.	- 阳台与窗户防护：内倒窗防护网和牢固防猫网可防止致命坠落和卡伤。
+ui	- CNI (Chronische Niereninsuffizienz): Viel trinken/urinieren, Gewichtsverlust.	- 慢性肾病(CKD)：多饮多尿、体重下降。
+ui	- CNI-Management: Hochwertiges Nierenfutter / Phosphatbinder, mehrere Trinkbrunnen.	- 肾病管理：优质肾脏处方粮/磷结合剂、多处放置流动饮水机。
+ui	- Eltern nachweislich auf HCM (Herzultraschall) & PKD (Nieren) getestet.	- 父母猫有可查证的HCM(心脏超声)与PKD(多囊肾)检测报告。
+ui	- FLUTD / Harnröhrenverschluss (Kater-Notfall!): Häufiges erfolgloses Pressen am Klo -> SOFORT Notdienst!	- 下泌尿道疾病/尿道阻塞（公猫急症！）：频繁进猫砂盆却尿不出 -> 立即急诊！
+ui	- FORL (Zahnresorption): Sehr schmerzhaft, äußerlich oft unsichtbar -> Dentalröntgen nötig!	- 牙吸收(FORL)：极度疼痛，外表常难以察觉 -> 必须拍牙科X光！
+ui	- HCM (Hypertrophe Kardiomyopathie): Herzwandverdickung, besonders bei BKH, Maine Coon, Ragdoll.	- 肥厚型心肌病(HCM)：心肌增厚，常见于英短、缅因、布偶。
+ui	- Jährliches Geriatrie-Blutbild inkl. SDMA (Niere), T4 (Schilddrüse) & Blutdruck.	- 每年一次老年猫体检血检，包含SDMA(肾脏)、T4(甲状腺)和血压。
+ui	- Kastrationspflicht (AT): Alle Katzen mit regelmäßigem Zugang ins Freie müssen kastriert werden (Ausnahme bäuerliche Zucht nur unter strengen Auflagen).	- 强制绝育(奥地利)：所有定期外出的猫必须绝育（仅极少数严格农场例外）。
+ui	- Katzenklo-Formel (n + 1): Anzahl Katzen + 1 Klos, offen, feines Klumpstreu, räumlich getrennt von Futter & Wasser.	- 猫砂盆公式(n + 1)：猫数加1个开放式大盆，细颗粒结团砂，远离食盆和水盆。
+ui	- Keine Abgabe von Wohnungs-Kitten in Einzelhaltung.	- 不向单猫室内家庭单独交付幼猫。
+ui	- Kratzen umlenken: Stabile hohe Kratzstämme an Laufwegen (nicht im Eck versteckt).	- 引导抓挠：在猫咪常走动线上放置稳固高大的猫抓柱（别藏在角落）。
+ui	- Langsame Vergesellschaftung: Neue Katze zuerst in Ankunftszimmer, Geruchstausch, dann Gittertür mit Leckerlis.	- 渐进式合笼：新猫先住隔离房，交换气味后再隔着网格门喂零食熟悉。
+ui	- Mikrochip & Heimtierausweis: Für EU-Reisen zwingend + Tollwutimpfung (mind. 21 Tage vor Abreise).	- 芯片与欧盟宠物护照：欧盟境内旅行必备，并提前至少21天接种狂犬疫苗。
+ui	- Nächtliches Miauen (kognitive Dysfunktion): Kleines Nachtlicht, feste Rituale.	- 夜间嚎叫（认知功能退化）：点一盏小夜灯，保持固定作息。
+ui	- Pfotenhilfe Lochen / Arche Noah Graz / Katzenhilfe lokal.	- Pfotenhilfe Lochen / Arche Noah Graz / 本地猫咪救助组织。
+ui	- TierQuarTier Wien (1220): Moderne Katzenabteilung, klare Vermittlungschecks.	- 维也纳 TierQuarTier (1220)：现代化猫舍，严谨的领养评估。
+ui	- Vereinszugehörigkeit (KKÖ / ÖVEK / FIFe / DEKZV / TICA) mit Stammbaum.	- 加入正规协会(KKÖ / ÖVEK / FIFe / DEKZV / TICA)并附血统证书。
+ui	- Wiener Tierschutzverein (Tierschutzhaus Vösendorf): Kitten, Paar-Katzen & Senioren.	- 维也纳动物保护协会（Vösendorf收容所）：幼猫、成对猫与老年猫。
+ui	1) ZUERST IMMER MEDIZINISCH ABKLÄREN: Blasenentzündung (FLUTD), Harnsteine oder Schmerzen! 2) Zu wenig/falsche Klos (n+1 Regel!), Haubenklo, parfümiertes Streu, oder Stress/Revierkonflikt. Niemals 'Trotz'!	1) 务必先就医排除膀胱炎(FLUTD)、尿结石或疼痛！2) 猫砂盆不足(n+1法则)、封闭式猫砂盆、香味猫砂或压力/领地冲突。绝不是报复！
+ui	1. Berater & Match: Wohnung vs. Freigang, Haushalt, Allergiehinweis & Pflege -> Top-Katzenrassen.	1. 顾问与匹配：室内/散养、家庭成员、过敏提示与护理难度 -> 推荐猫咪品种。
+ui	1. Lokale LLMs & Env-Keys	1. 本地大语言模型与环境变量密钥
+ui	11 offizielle Craft-Skins, 7 Flotten-Sprachen (en/de/fr/es/ja/ko/zh), lokale LLM-Discovery (Ollama/LM Studio), BYOK & Agentic DE Coop.	11款官方Craft皮肤、7种语言(en/de/fr/es/ja/ko/zh)、本地LLM发现(Ollama/LM Studio)、BYOK与Agentic DE协作。
+ui	1865 (Lewis Carroll) & Disney (1951)	1865年（刘易斯·卡罗尔）与迪士尼（1951年）
+ui	1962 | Buch von Otfried Preußler & Augsburger Puppenkiste	1962年 | 奥特弗里德·普鲁士勒原著与奥格斯堡木偶剧团
+ui	1996-2003 | Kult-Sitcom	1996-2003年 | 经典情景喜剧
+ui	2-Katzen-Regel & Sozialverhalten	双猫法则与社交行为
+ui	2-Katzen-Regel (passendes Alter & Geschlecht!), gesicherter Balkon (Katzennetz!), vertikale Catwalks, Fummelbretter, Clickertraining und tägliche aktive Spielrunden.	双猫法则（年龄性别匹配）、封网阳台、墙面猫步道、益智漏食板、响片训练与每日互动玩耍。
+ui	2. Aktiver Provider & BYOK	2. 当前服务商与 BYOK
+ui	2. Enzyklopädie: 20 Katzenrassen mit Kitten- und Erwachsenen-Porträt.	2. 品种百科：20种猫咪的幼猫与成猫双图鉴。
+ui	20 Rassen	20个品种
+ui	2012-2019 | Internet-Ikone & Memes	2012-2019年 | 网络红猫与表情包
+ui	24h NOTFALL	24小时急诊
+ui	24h Notaufnahme, Kardiologie (HCM), Innere Medizin (CNI), Chirurgie	24小时急诊、心脏科(HCM)、内科(CKD)、外科
+ui	24h Notfall, Innere Medizin, Dermatologie	24小时急诊、内科、皮肤科
+ui	3-Uhr-Zoomies, Nachtaktivität & Dauer-Miauen	凌晨3点跑酷、夜间活跃与不停叫唤
+ui	3. Coop mit Agentic DE (MCP)	3. 与 Agentic DE 协作 (MCP)
+ui	3. Züchter & Tierschutz: KKÖ/FIFe/TICA-Checks & Tierheime.	3. 繁育与救助：KKÖ/FIFe/TICA核查清单与收容所。
+ui	4. Verhalten & 2-Katzen-Regel: Klo-Formel (n+1), Kratzmöbel & Gittertür.	4. 行为与双猫法则：猫砂盆公式(n+1)、猫抓柱与隔离门。
+ui	5. Medizin, Gift-Lexikon & Senioren: Lilien-Notfall, FORL, CNI, 24h-Kliniken & Versicherungen.	5. 医疗、毒物词典与老年猫：百合急救、FORL、CKD、24h医院与保险。
+ui	6. Katzi-Tagebuch, Sitter-Kalender, Rechner & Phototool.	6. 猫咪日记、喂猫日程、计算器与照片工具。
+ui	7. AI Katzi-Berater Chat (Ctrl+J): Fragen direkt mit gebündelten Skills klären.	7. AI猫咪顾问聊天(Ctrl+J)：使用内置专业技能直接提问。
+ui	API Key (BYOK):	API 密钥 (BYOK):
+ui	Abends vor dem Schlafen 15-20 Minuten intensiv jagen (Federangel), danach die Hauptmahlzeit ('Jagen -> Fressen -> Putzen -> Schlafen'). Nachts konsequent ignorieren oder zeitgesteuerten Futterautomat nutzen.	睡前用逗猫棒高强度玩耍15-20分钟，随后喂主餐（狩猎->进食->理毛->睡觉）。夜间坚持不理睬或使用定时喂食器。
+ui	Abessinier	阿比西尼亚猫
+ui	About KittyCraft	关于 KittyCraft
+ui	Agria Tierversicherung	Agria 宠物保险
+ui	Aktiv	活跃
+ui	Aktivität:	活动量:
+ui	Akutes Nierenversagen innerhalb 24-72h - schon Pollen oder Vasenwasser!	24-72小时内急性肾衰竭 - 哪怕花粉或花瓶水都致命！
+ui	Allianz / Helvetia PetCare	Allianz / Helvetia PetCare
+ui	Allow once	允许一次
+ui	Alte Katzen (Senioren 11+)	老年猫（11岁以上）
+ui	Alte Katzen (Senioren)	老年猫护理
+ui	Angriffe auf menschliche Knöchel/Hände, Herunterwerfen von Gegenständen, Kahllecken (Overgrooming) oder Apathie.	扑咬脚踝或手部、推倒物品、过度舔毛致秃或精神萎靡。
+ui	Anzahl Katzen:	猫咪数量:
+ui	Anzeichen:	表现症状:
+ui	Augen-Fokus	眼部对焦
+ui	Ausgeglichen, anhänglich, sozial - verträgt kaum Einzelhaltung.	性格平和、粘人社交 - 很难适应独居。
+ui	Auto / Settings...	自动 / 设置...
+ui	BKH-Katzen haben tatsächlich die runden 'Bäckchen', sind ruhig und souverän, wollen aber trotzdem Spielzeit und Artgenossen.	英国短毛猫确实有圆润的包子脸和沉稳气质，但同样需要玩耍和同类陪伴。
+ui	BYOK-Key eingetragen.	已输入 BYOK 密钥。
+ui	Balinese	巴厘猫
+ui	Barmenia Tierkrankenversicherung	Barmenia 宠物医疗保险
+ui	Base URL:	基础 URL:
+ui	Bedarf: ~{kcal} kcal/Tag -> {wet} g Nassfutter ODER {dry} g Trockenfutter	每日需求：约 {kcal} kcal/天 -> 湿粮 {wet} g 或 干粮 {dry} g
+ui	Befund:	诊断结果:
+ui	Bengal	孟加拉豹猫
+ui	Berater & Match	顾问与品种匹配
+ui	Bewährte Abdeckung bei stationären Klinikaufenthalten & Diagnostik.	住院治疗与诊断检查保障成熟可靠。
+ui	Beziehung:	关系:
+ui	Bilder	图片
+ui	Bildpfad:	图片路径:
+ui	Bis:	结束日期:
+ui	Britisch Kurzhaar (BKH)	英国短毛猫 (英短)
+ui	British Shorthair (BKH) Typ	英国短毛猫类型
+ui	Bundled Skills	内置技能
+ui	Burma (Burmese)	缅甸猫
+ui	CMS-Gentest, HCM & Ohrenpflege; kälteempfindlich.	CMS基因检测、HCM与耳部护理；怕冷。
+ui	Canadian Sphynx	加拿大无毛猫 (斯芬克斯)
+ui	Caption:	图片说明:
+ui	Chat (Ctrl+J)	聊天 (Ctrl+J)
+ui	Chat Preprompt (Skills + Live Status)	聊天系统提示词 (技能 + 实时状态)
+ui	Chat-Transkripte lokal speichern (.jsonl)	本地保存聊天记录 (.jsonl)
+ui	Chat: AN	聊天: 开
+ui	Chat: AUS	聊天: 关
+ui	Checkliste seriöse Zucht	正规繁育核查清单
+ui	Clear	清空
+ui	Clown unter den Katzen, schläft gern unter der Decke.	猫界开心果，特别喜欢钻被窝睡觉。
+ui	Command Palette	命令面板
+ui	Command Palette... (Ctrl+K)	命令面板... (Ctrl+K)
+ui	Command: {cmd}	命令: {cmd}
+ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - 重置缩放 (100%)
+ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - 将界面缩放重置为 100%
+ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - 猫咪顾问聊天侧栏
+ui	Ctrl+J - Katzi-Berater Chat Dock ein-/ausblenden	Ctrl+J - 显示/隐藏猫咪顾问聊天
+ui	Ctrl+K - Command Palette	Ctrl+K - 命令面板
+ui	Ctrl+Mausrad / Ctrl+= / Ctrl+- - UI Zoom rein/raus	Ctrl+滚轮 / Ctrl+= / Ctrl+- - 放大/缩小界面
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- - Zoom In / Out	Ctrl+滚轮 / Ctrl+= / Ctrl+- - 放大 / 缩小
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- / Klick = Reset 100%	Ctrl+滚轮 / Ctrl+= / Ctrl+- / 点击 = 重置 100%
+ui	Datei...	文件...
+ui	Datum:	日期:
+ui	Denke nach...	思考中...
+ui	Deny	拒绝
+ui	Der gestiefelte Kater (Puss in Boots)	穿靴子的猫
+ui	Der hyperaktive, sprechende kleine Kater in grüner Latzhose, der den alten Pettersson auf Trab hält und Pfannkuchentorte feiert.	穿绿色背带裤、精力充沛又爱说话的小猫，总让彼得森大叔忙个不停，最爱煎饼蛋糕。
+ui	Der mutige, kluge Kater aus Holleschitz, der sprechen lernt, in Stiefeln in die Welt zieht und den Kindern im deutschsprachigen Raum ans Herz wuchs.	学会说话、穿着靴子闯世界的勇敢聪明小猫米克什，深受德语区孩子喜爱。
+ui	Der sarkastische, Lasagne-liebende Kater, der Montage hasst und seinen Besitzer Jon charmant im Griff hat.	讨厌星期一、酷爱千层面的毒舌橘猫，轻轻松松把主人乔恩拿捏在手心。
+ui	Devon Rex	德文卷毛猫
+ui	Dichtes Plüsch-Kurzhaar (Blue, Lilac, Silver Tabby)	浓密毛绒短毛（蓝猫、丁香、银渐层/银虎斑）
+ui	Die goldenen Regeln	养猫黄金法则
+ui	Du	你
+ui	EUR:	欧元:
+ui	Echte Katzen haben enormen Jagdtrieb: Wohnungskatzen brauchen tägliche Jagdspiele mit Federangel + Futter-Beute am Ende, sonst jagen sie nachts menschliche Füße.	真实猫咪有强烈的狩猎本能：室内猫每天需要逗猫棒狩猎游戏加食物奖励，否则半夜会扑咬人的脚。
+ui	Edit	编辑
+ui	Ein in eine schwarze Katze verwandelter Hexenmeister mit Weltherrschaftsfantasien und spitzer Zunge.	被变成黑猫的男巫，整天幻想统治世界且言辞犀利。
+ui	Einstellungen speichern	保存设置
+ui	Einstellungen: Darstellung, Skins, Sprache & LLM	设置：外观、皮肤、语言与大语言模型
+ui	Eintrag speichern	保存日记
+ui	Einzelhaltung einer jungen Katze in einer reizarmen Wohnung ohne Kletter- und Jagdmöglichkeiten.	在缺乏攀爬和狩猎刺激的公寓里单独饲养年轻猫咪。
+ui	Empfohlene Katzenklos (n + 1): {count} Klos	建议猫砂盆数量 (n + 1): {count} 个
+ui	Energie, Zoomies & Auslastung	精力、跑酷与环境丰容
+ui	Energie: {energy}/5 | Stimmfreude: {vocal}/5	精力: {energy}/5 | 爱叫程度: {vocal}/5
+ui	Eng anliegendes Point-Kurzhaar	紧贴身体的重点色短毛
+ui	Entspricht ca. {years} Menschenjahren	约相当于人类 {years} 岁
+ui	Env-Key automatisch erkannt (leer lassen ok).	已自动检测到环境变量密钥（可留空）。
+ui	Environment API-Keys:	环境变量 API 密钥:
+ui	Enzyklopädie (20 Rassen)	品种百科 (20种)
+ui	Erbrechen, Durchfall, Nierenrisiko.	呕吐、腹泻、肾损伤风险。
+ui	Erhöhter Fell-/Pflegeaufwand	被毛打理工作量较高
+ui	Erwachsen	成猫
+ui	Europa / Österreich	欧洲 / 奥地利
+ui	Europäisch Kurzhaar (Hauskatze)	欧洲短毛猫 (家猫)
+ui	Exotic Shorthair / Rote Hauskatze (Foto: BKH)	异国短毛猫 / 橘猫 (配图: 英短)
+ui	Extra System-Hinweis:	额外系统提示:
+ui	Extrem gesprächig, sozial, hasst Alleinsein, sehr anhänglich.	极其爱说话、社交性强、讨厌独处、非常粘人。
+ui	Extrem verschmust, sucht Wärme, verspielt und menschenfixiert.	极度粘人、喜暖、爱玩且非常依赖主人。
+ui	F1 - Handbuch & Kurzanleitung	F1 - 手册与快速入门
+ui	F1 - Handbuch & Kurzanleitung öffnen/schließen	F1 - 打开/关闭手册与快速入门
+ui	Familie mit Kindern	有孩子的家庭
+ui	Fauchen, Jagen, Kämpfe mit Fellflug, Mobbing am Katzenklo ('Klomobbing') nach Einzug einer neuen Katze.	新猫进门后哈气、追逐、打架掉毛或在猫砂盆处伏击欺负。
+ui	Fehler: {err}	错误: {err}
+ui	Fell: {coat} (Pflege {grooming}/5)	被毛: {coat} (护理 {grooming}/5)
+ui	File	文件
+ui	Findus (Pettersson & Findus)	芬达斯 (彼得森与芬达斯)
+ui	Foto gespeichert.	照片已保存。
+ui	Foto-Metadaten speichern	保存照片信息
+ui	Frage zu Katze, Rasse, Lilien-Notfall, Klo-Regel...	咨询猫咪、品种、百合急救、猫砂盆法则...
+ui	Frankreich	法国
+ui	Frankreich / Myanmar	法国 / 缅甸
+ui	Freie Tierarztwahl, bis zu 100% GOT-Erstattung im Premium-Tarif.	自由选择兽医，高级方案最高按收费标准100%报销。
+ui	Freigang / Garten	散养 / 花园
+ui	Freigang nur in sehr verkehrsarmer Lage, erst nach Kastration, Chip + TASSO/Animaldata-Registrierung, vollständiger Impfung (inkl. FeLV/Tollwut) -- oder sicher eingezäunter Garten / vernetzter Balkon! Kippfenster IMMER mit Kippfensterschutz sichern!	仅在极低车流区域，且完成绝育、芯片登记与全套疫苗(含FeLV/狂犬)后才考虑外出 -- 或改用封闭花园/封网阳台！内倒窗务必装防护！
+ui	Freigänger-Gefahren, Straßenverkehr & Kastrationspflicht	散养风险、交通隐患与强制绝育
+ui	Freundlich, klettert hervorragend, liebt gesicherten Balkon/Garten.	性格友善、攀爬高手，喜爱安全封闭的阳台或花园。
+ui	Futter-, Klo- & Altersrechner	食量、猫砂盆与年龄计算器
+ui	Futterration, Katzenklo-Formel (n+1), Menschenjahre & Foto-Archiv.	每日食量、猫砂盆公式(n+1)、人类年龄换算与照片档案。
+ui	Für ungesicherten Freigang ungeeignet	不适合无防护自由散养
+ui	Fütterung & Hinweise:	喂养与注意事项:
+ui	GSD-IV Gentest, HCM & PK-Defizienz beim Züchter abfragen.	向繁育者确认GSD-IV基因检测、HCM与PK缺乏症筛查。
+ui	Garfield	加菲猫
+ui	Gegenüber Hunden oft zurückhaltend	面对狗狗往往比较谨慎
+ui	Gemini Modelle:	Gemini 模型:
+ui	Genau so quirlig sind echte junge EKH-Kitten! Deshalb immer die 2-Katzen-Regel beachten -- ein einzelnes Kitten treibt Menschen allein in den Wahnsinn.	真实的幼猫同样精力旺盛！请遵守双猫法则 -- 独自一只小猫会把铲屎官折腾崩溃。
+ui	Generell sehr gesund; Fel-d1 Allergengehalt oft etwas niedriger.	整体非常健康；致敏原Fel-d1分泌往往略低。
+ui	Gespeichert.	已保存。
+ui	Gespielt von imposanten Maine-Coon-Katzen -- sanfte Riesen mit Luchs-Pinseln an den Ohren.	由威风凛凛的缅因猫出演 -- 带猞猁耳簇的温柔巨人。
+ui	Gesundheit: {health}	健康提示: {health}
+ui	Gesundheitsgeprüfte Linien	健康筛查血统
+ui	Getigerte Europäisch Kurzhaar (EKH)	狸花欧洲短毛猫
+ui	Gewicht (kg):	体重 (kg):
+ui	Gewicht, Stimmung, Pflege & Katzensitter-Betreuung lokal in SQLite speichern.	在本地 SQLite 中记录体重、情绪、护理与喂猫人日程。
+ui	Gift-Lexikon & Notfall-Check	毒物词典与急救查询
+ui	Gift-Lexikon (Lilien!)	毒物词典 (警惕百合!)
+ui	Glattes, sehr kurzes Fell in vielen Farben	顺滑极短的被毛，花色丰富
+ui	Glänzendes Rosetten- oder Marmor-Kurzhaar	带有光泽玫瑰斑或大理石纹的短毛
+ui	Grinsekatze (Cheshire Cat -- Alice im Wunderland)	柴郡猫 (爱丽丝梦游仙境)
+ui	Großbritannien	英国
+ui	Grumpy Cat (Tardar Sauce)	不爽猫 (塔达酱)
+ui	Grund:	就诊原因:
+ui	HCM & PKD testen lassen.	建议检测 HCM 与 PKD。
+ui	HCM & PKD testen lassen; oft verträglicher bei leichter Allergie.	建议检测 HCM 与 PKD；轻度过敏者往往耐受性更好。
+ui	HCM & Taubheits-Check bei überwiegend weißen Linien.	大面积白毛血统需做 HCM 与听力筛查。
+ui	HCM, Hüftdysplasie (HD), SMA & PKD; braucht viel Platz & große Klos.	关注 HCM、髋关节发育不良(HD)、SMA 与 PKD；需要大空间和超大猫砂盆。
+ui	HCM-Gentest & Herzschall wichtig; reine Wohnungshaltung empfohlen.	HCM 基因检测与心脏超声很重要；建议纯室内饲养。
+ui	HCM-Schall & PKD-Test bei Zucht; neigt zu Übergewicht.	繁育需做 HCM 超声与 PKD 检测；容易发胖。
+ui	HOCH	高
+ui	HOCH (Schlafmangel)	高 (睡眠不足)
+ui	HOCH (Verletzungs- & Stressrisiko)	高 (受伤与应激风险)
+ui	Haarlos mit feinem Pfirsichflaum	无毛，皮肤覆有细腻桃绒
+ui	Halblanghaar mit blauen Augen (Point-Variante der Sibirischen)	蓝眼半长毛（西伯利亚猫的重点色变种）
+ui	Halblanghaar ohne dichte Unterwolle, weiße Pfoten	无浓密底绒的半长毛，带白手套爪
+ui	Haltung:	饲养环境:
+ui	Handbuch & Kurzanleitung (F1)...	手册与快速入门 (F1)...
+ui	Haushalt:	家庭结构:
+ui	Heilige Birma	伯曼猫
+ui	Help	帮助
+ui	Herkunft: {origin} | Gewicht: {weight} | Lebenserwartung: {lifespan} J.	原产: {origin} | 体重: {weight} | 寿命: {lifespan} 年
+ui	Hermines eigensinniger, hochintelligenter Kater, der als Einziger sofort erkennt, dass Krätze kein normales Haustier ist.	赫敏那只固执又聪明的橘猫，唯独它一眼识破斑斑不是普通老鼠。
+ui	Herzrasen, Unruhe, Erbrechen, Krämpfe (Theobromin).	心动过速、焦躁、呕吐、抽搐（可可碱中毒）。
+ui	Hinweis: Chat sendet App-Daten an {provider}.	提示：聊天会将应用数据发送至 {provider}。
+ui	Hochaktiv, sehr intelligent, fordert Beschäftigung & Kletterwände.	极度活跃聪明，需要丰富的互动与攀爬墙。
+ui	Hofheim am Taunus	陶努斯山区霍夫海姆
+ui	Hohe Unfallrate an Straßen, Revierkämpfe (FIV/FeLV-Übertragung), Giftköder/Schneckenkorn, Kippfenster-Fallen.	高发交通事故、领地打斗（传播FIV/FeLV）、毒饵/杀螺剂、内倒窗夹伤陷阱。
+ui	Hoher Bewegungsdrang - Wohnung ohne Freigang/Catwalk kritisch	运动需求极高 - 无户外或墙面猫步道的公寓较难满足
+ui	Hypokaliämie-Test & Diabetes-Prävention (Gewicht).	低钾血症筛查与糖尿病预防（控制体重）。
+ui	Hämolyse (Blutarmut), blasse Schleimhäute, Schwäche.	溶血性贫血、牙龈苍白、虚弱无力。
+ui	Ihr 'Grumpy'-Gesicht entstand durch Kleinwuchs und Unterbiss -- niemals gezielt nach genetischen Fehlbildungen (Qualzucht!) suchen.	她的“不爽脸”源于侏儒症和地包天 -- 切勿刻意追求遗传畸形繁育！
+ui	Ihr permanent grimmiger Blick machte sie weltberühmt -- dabei war Tardar Sauce im echten Leben eine sanfte, freundliche Hauskatze.	天生严肃的表情让她风靡全球 -- 现实中塔达酱其实非常温柔亲人。
+ui	Impfpass & Chip-Registrierung	免疫证与芯片登记
+ui	Impfplan (Katze)	猫咪疫苗计划
+ui	Intelligent, leise, gegenüber Fremden scheu, bindet sich stark.	聪明安静，对陌生人害羞，与主人感情极深。
+ui	Iran / Großbritannien	伊朗 / 英国
+ui	Jetzt scannen	立即扫描
+ui	Kanada	加拿大
+ui	Kartäuser (Chartreux)	沙特尔猫
+ui	Kaschmirartiges Halblanghaar (weiß mit Farbzeichnung)	羊绒般半长毛（白底配局部色斑）
+ui	Kater Mikesch	公猫米克什
+ui	Katze	猫咪
+ui	Katze rast um 3 Uhr morgens über das Bett, kratzt an der Schlafzimmertür oder schreit nach Futter.	凌晨3点在床上狂奔、挠卧室门或大声讨食。
+ui	Katze zerlegt die neue Couch-Ecke oder Türrahmen statt den kleinen wackeligen Kratzbaum.	无视小而晃动的猫抓柱，专挠新沙发角或门框。
+ui	Katzen in Medien & Film	影视与流行文化中的猫
+ui	Katzen in Medien, Film & Popkultur	影视、文学与流行文化中的名猫
+ui	Katzen sind Meister der Manipulation beim Betteln -- konsequente Futterzeiten statt Nachgeben halten sie gesund.	猫咪是讨食操控大师 -- 坚持定时定量而非妥协才能保护它们的健康。
+ui	Katzen sind dämmerungsaktiv und tagsüber in reiner Wohnungshaltung oft unausgelastet. Wer um 4 Uhr aufsteht und füttert, trainiert die Katze perfekt auf frühes Wecken!	猫咪是晨昏活跃动物，白天室内常精力过剩。凌晨4点起床喂食只会训练它天天早起叫你！
+ui	Katzen sind territoriale Tiere -- einfach 'zusammensetzen und machen lassen' endet oft in monatelanger Feindschaft!	猫是领地动物 -- 直接丢在一起“让它们自己磨合”常会导致数月敌对！
+ui	Katzen- & Kitten-Berater	猫咪与幼猫顾问
+ui	Katzen-Berater & Match	猫咪顾问与品种匹配
+ui	Katzen-Enzyklopädie (20 Rassen)	猫咪品种百科 (20种)
+ui	Katzen-Probleme ohne Beschönigung	养猫常见难题直击
+ui	Katzen-Versicherungen (OP & Voll)	猫咪保险 (手术与全险)
+ui	Katzenjahre:	猫咪年龄:
+ui	Katzenmedizin, Ultraschall, Chirurgie	猫科医疗、超声检查、外科
+ui	Katzenname:	猫咪名字:
+ui	Katzensitter-Kalender	喂猫人日程表
+ui	Katzi-Berater Chat	猫咪顾问聊天
+ui	Katzi-Phototool	猫咪照片工具
+ui	Katzi-Tagebuch & Sitter	日记与喂猫人
+ui	Katzi-Tagebuch & Sitter-Kalender	猫咪日记与喂猫日程
+ui	Kein API-Key gefunden - bitte BYOK eingeben oder Env-Key setzen.	未检测到 API 密钥 - 请输入 BYOK 或设置环境变量。
+ui	Kein Höchstaufnahmealter, lebenslange Deckung, Zahn/FORL je nach Tarif.	无投保年龄上限，终身保障，视方案包含牙科/FORL。
+ui	Keyboard Shortcuts	快捷键
+ui	Keyboard Shortcuts...	快捷键...
+ui	Kinderfreundlich & geduldig	对孩子友好且有耐心
+ui	Kitten	幼猫
+ui	Kitten- & Erwachsenen-Porträt, Charakter, Fellpflege & Erbkrankheiten.	幼猫与成猫双图、性格、护理与遗传病说明。
+ui	Kitten-Pastell	幼猫粉彩
+ui	KittyCraft Handbuch, Docs & Bundled Skills	KittyCraft 手册、文档与内置技能
+ui	KittyCraft bringt einen vollständigen stdio MCP-Server mit (Tools + Bundled Skills als MCP Resources). In Antigravity / Claude / Cursor ist kein separater API-Key nötig:	KittyCraft 内置完整的 stdio MCP 服务器（工具 + 内置技能资源）。在 Antigravity / Claude / Cursor 中无需单独 API 密钥：
+ui	Kletterfreudig, wasserliebend, sozial, verspielt bis ins Alter.	爱攀爬、喜水、亲人，老了依然爱玩。
+ui	Klicke ein Modell zum Auswählen:	点击选择一个模型:
+ui	Klinik:	诊所/医院:
+ui	Kommt bei langsamer Gewöhnung gut mit Hunden klar	循序渐进适应后可与狗狗和睦相处
+ui	Kranken- & OP-Schutz	医疗与手术保障
+ui	Kratzbaum & Catwalks	猫爬架与猫步道
+ui	Kratzen an Sofas, Tapeten & Türen	抓挠沙发、壁纸与门框
+ui	Kratzen ist Krallenpflege UND Reviermarkierung an zentralen Durchgangsorten. Billige, wackelige Kratzbäume sind zu kurz zum Strecken und werden ignoriert.	抓挠既是磨爪也是在必经之路标记领地。矮小摇晃的猫抓柱无法舒展身体，会被无视。
+ui	Krummbein (Crookshanks -- Harry Potter)	克鲁克山 (哈利·波特)
+ui	Kurz gewelltes Lockenfell	短而波浪状的卷毛
+ui	Kurzanleitung	快速入门
+ui	Kurzhaar (Tiger, Schwarz-Weiß, Glückskatze, Rot)	短毛（狸花、奶牛、三花、橘猫）
+ui	LEBENSGEFAHR	危及生命
+ui	LEBENSGEFAHR (EXTREM TOXISCH)	危及生命 (剧毒)
+ui	LLM & Chat-Einstellungen...	LLM 与聊天设置...
+ui	LLM & Settings	LLM 与设置
+ui	LMU Kleintiermedizinische Klinik	慕尼黑大学小动物医疗诊所
+ui	Langes seidiges Fell mit viel Unterwolle	丝滑长毛配浓密底绒
+ui	Langeweile & Frust in reiner Wohnungshaltung	纯室内饲养的无聊与挫败感
+ui	Langhaar mit Halskrause & Luchspinseln	带围脖毛与猞猁耳簇的长毛
+ui	Langhaar mit Kragen und Schneeschuh-Pfoten	带颈毛与雪鞋脚掌的长毛
+ui	Langsame Zusammenführung mit Gittertür (Geruchstausch, gemeinsames Füttern mit Abstand am Gitter, erst öffnen wenn beide entspannt sind). Ausreichend Klos, erhöhte Catwalks und getrennte Futterplätze schaffen.	使用网格隔离门渐进合笼（交换气味、隔门保持距离同时进食，双方放松后再开门）。备足猫砂盆、高处步道和独立食盆。
+ui	Lassie Katzenversicherung	Lassie 猫咪保险
+ui	Leichte Katzenhaar-Allergie	轻度猫毛过敏
+ui	Leise, treu, beobachtet gern, sanft im Umgang.	安静忠诚、爱观察、性格温和。
+ui	License: MIT OR Apache-2.0	许可证: MIT OR Apache-2.0
+ui	Lilien (Lilium / Taglilie / Blumenvase)	百合花（百合 / 萱草 / 花瓶水）
+ui	Lilien, Paracetamol, Teebaumöl, Pflanzen & Lebensmittel sofort prüfen.	立即查询百合、对乙酰氨基酚、茶树精油、植物与食物毒性。
+ui	Lokal - kein API-Key erforderlich.	本地模型 - 无需 API 密钥。
+ui	Lösung & Management: {solution}	解决方案与管理: {solution}
+ui	MITTEL	中等
+ui	MITTEL (Alltagskonflikt)	中等 (日常摩擦)
+ui	MITTEL BIS HOCH	中至高
+ui	Mag eher ruhige Haushalte ohne Trubel	偏爱安静少喧闹的家庭
+ui	Maine Coon	缅因猫
+ui	Maine Coons brauchen XXL-Kratzbäume, riesige Katzentoiletten und regelmäßige HCM-Herzschall-Vorsorge beim Kardiologen.	缅因猫需要超大号猫爬架、巨型猫砂盆，以及定期心内科 HCM 心脏超声检查。
+ui	Maul vorsichtig ausspülen, bei Atemnot Tierarzt.	轻柔冲洗口腔，若呼吸困难立即就医。
+ui	Max	最大化
+ui	Max. Fellpflege (1-5):	最大梳理难度 (1-5):
+ui	Maximale Tool-Runden (6) erreicht.	已达到最大工具调用轮次 (6)。
+ui	Medizin, Spitäler & Vers.	医疗、医院与保险
+ui	Medizin, Tierspitäler & Versicherung	医疗、动物医院与宠物保险
+ui	Miau! Ich bin der KittyCraft-Berater (mit Katzen-Skill). Frag mich z.B.:\n- 'Welche Katze passt zu einer ruhigen Wohnung bei Senioren?'\n- 'Meine Katze hat an einer Lilie geknabbert - was tun?'\n- 'Wie funktioniert die 2-Katzen-Regel & die n+1 Klo-Regel?'	喵！我是 KittyCraft 猫咪顾问（内置专业技能）。你可以问我：\n- '适合老人安静公寓的猫咪品种有哪些？'\n- '猫咪啃了百合花怎么办？'\n- '双猫法则和 n+1 猫砂盆法则是什么？'
+ui	Mit Hund	家中有狗
+ui	Model:	模型:
+ui	Monstera / Dieffenbachia / Weihnachtsstern	龟背竹 / 花叶万年青 / 一品红
+ui	Mrs. Norris & Filmkater-Riesen (Maine Coon)	洛丽丝夫人与银幕巨猫 (缅因猫)
+ui	Myanmar / Großbritannien	缅甸 / 英国
+ui	Märchen & Shrek-Filme (ab 2004)	童话与怪物史莱克电影 (2004年起)
+ui	München	慕尼黑
+ui	Neu: Tagebuch / Sitter	新建: 日记 / 喂猫日程
+ui	Neugierig, athletisch, klettert hoch, braucht viel Interaktion.	好奇心强、身手矫健、爱登高，需要大量互动。
+ui	Neva Masquerade	涅瓦河假面猫
+ui	Nieren-, Herz- & Gelenk-Vorsorge	肾脏、心脏与关节预防护理
+ui	Nierendiät (CNI), Arthrose-Hilfen, Hyperthyreose & Demenz-Nachtlicht.	肾脏处方粮(CKD)、关节炎辅助、甲亢护理与老年小夜灯。
+ui	Nierenwerte (PKD/CNI) & HCM regelmäßig kontrollieren.	定期监测肾脏指标(PKD/CKD)与 HCM。
+ui	Normal	普通
+ui	Norwegen	挪威
+ui	Norwegische Waldkatze	挪威森林猫
+ui	Notdienst, Zahnheilkunde (FORL-Dentalröntgen), Orthopädie	急诊、牙科(FORL牙科X光)、骨科
+ui	Notfall-Kliniken & Überweisungsspitäler	急诊动物医院与转诊中心
+ui	Notizen:	备注:
+ui	Nur Zucht mit freier Nase wählen! PKD-Gentest zwingend.	仅选择鼻梁正常的娃娃脸品系！必须做 PKD 基因检测。
+ui	Nutzt gesicherten Garten oder Freigang optimal	非常适合安全花园或户外活动
+ui	OFFLINE	离线
+ui	ONLINE ({count} Modelle)	在线 ({count} 个模型)
+ui	OP & Krankenschutz	手术与疾病保障
+ui	OP & Vollversicherung	手术与全面医疗险
+ui	Oft geringerer Fel-d1-Gehalt (trotzdem vorher testen!)	致敏原 Fel-d1 通常较低（但仍需提前接触测试！）
+ui	Onkologie, Kardiologie, Intensivmedizin	肿瘤科、心脏科、重症监护
+ui	Orientalen und Siamkatzen reden tatsächlich fast ununterbrochen mit ihren Menschen -- extrem sozial, niemals allein halten!	东方短毛猫和暹罗猫真的几乎不停和主人聊天 -- 极度喜群居，切勿单养！
+ui	Orientalisch Kurzhaar	东方短毛猫
+ui	PRA, PK-Defizienz & Zahnfleisch-Entzündungen prüfen.	检查 PRA、PK 缺乏症与牙龈炎。
+ui	PRA-Test & Zähne; Paarhaltung dringend empfohlen.	PRA 检测与牙齿护理；强烈建议成对饲养。
+ui	PRA-b, PK-Defizienz & HCM testen; nicht für ruhige Kleinstwohnung.	检测 PRA-b、PK 缺乏症与 HCM；不适合安静小公寓。
+ui	Paracetamol / Ibuprofen / Aspirin	对乙酰氨基酚 / 布洛芬 / 阿司匹林
+ui	Patellaluxation & Harnsteine (FLUTD) im Blick behalten.	关注髌骨脱位与尿结石(FLUTD)。
+ui	Perser (mit Nase / Doll-Face)	波斯猫（娃娃脸 / 正常鼻梁）
+ui	Perserkatze (flaches Gesicht)	波斯猫（扁平脸）
+ui	Port 1234 nicht aktiv ({err})	端口 1234 未激活 ({err})
+ui	Preset:	预设:
+ui	Presets:	预设:
+ui	Probleme (Unsauberkeit & Co.)	行为问题 (乱尿等)
+ui	Project Files & Docs (Skills)...	项目文档与技能...
+ui	Pure-Rust ArtCraft Workstation für Katzen- & Kitten-Beratung, Enzyklopädie (Kitten + Erwachsen), Gift-Lexikon, Recht/Impfungen, Senioren, Katzi-Tagebuch, Sitter-Kalender & Phototool.	纯 Rust ArtCraft 猫咪工作站：猫咪与幼猫顾问、品种百科（幼猫+成猫）、毒物词典、法规/疫苗、老年猫、猫咪日记、喂猫日程与照片工具。
+ui	Quit	退出
+ui	Ragdoll	布偶猫
+ui	Realitäts-Check: {check}	现实核查: {check}
+ui	Realitäts-Check: Übergewicht ist bei echten Katzen KEIN lustiger Charakterzug -- Adipositas führt zu Diabetes, Arthrose und Fettleber! Zwiebeln & Knoblauch in Lasagne sind zudem giftig.	现实核查：真实猫咪肥胖绝不可爱 -- 肥胖会导致糖尿病、关节炎和脂肪肝！千层面里的洋葱和大蒜也有毒。
+ui	Rechner & Katzi-Phototool	计算器与猫咪照片工具
+ui	Rechner & Phototool	计算器与照片
+ui	Recht & Impfungen	法规与疫苗
+ui	Recht, Kastration & Impfplan	法规、绝育与疫苗计划
+ui	Rechtliches (Österreich / DACH)	法规基础 (奥地利 / 德语区)
+ui	Redet viel, spielt begeistert, braucht kätzische Gesellschaft.	爱叫、玩性大，需要猫咪伙伴。
+ui	Reset Layout	重置布局
+ui	Reset Zoom 100% (Ctrl+0)	重置缩放 100% (Ctrl+0)
+ui	Retry	重试
+ui	Revier, Klos (n+1) & Sicherheit	领地、猫砂盆(n+1)与安全
+ui	Revieraggression & missglückte Zusammenführung	领地攻击与合笼失败
+ui	Robust, anpassungsfähig, neugierig, sehr unterschiedliche Charaktere.	体质强健、适应力强、好奇心旺，性格各异。
+ui	Rote Tabby / Abessinier-Typ	橘虎斑 / 阿比西尼亚型
+ui	Ruhig	文静
+ui	Ruhig, gelassen, freundlich, nicht aufdringlich - ideal für Wohnungen.	文静淡定、友善不粘腻 - 非常适合公寓。
+ui	Ruhiges, angenehmes Temperament für Senioren	性情温和安静，非常适合老年家庭
+ui	Russisch Blau	俄罗斯蓝猫
+ui	Russisch Blau / Graue Hauskatze	俄罗斯蓝猫 / 灰色家猫
+ui	Russland	俄罗斯
+ui	SEHR HOCH	极高
+ui	SEHR HOCH (Lebensgefahr)	极高 (危及生命)
+ui	SEHR HOCH (häufigster Abgabegrund)	极高 (最常见弃养原因)
+ui	SOFORT Tierarzt! Niemals Human-Schmerzmittel geben.	立即就医！绝对不可喂人用止痛药。
+ui	SOFORT Tierklinik/Notdienst! Jede Minute zählt.	立即送往急诊动物医院！分秒必争。
+ui	Salem Saberhagen (Sabrina)	塞勒姆 (小女巫萨布丽娜)
+ui	Sanft, ausgeglichen, verspielt, liebt Familienanschluss.	温和平衡、爱玩，喜欢陪伴家人。
+ui	Sanftmütig, extrem menschenbezogen, entspannt beim Hochheben.	温顺亲人，抱起时全身放松如布偶。
+ui	Satinweiches Kurzhaar (Braun, Blau, Champagner)	缎面般柔滑短毛（棕、蓝、香槟色）
+ui	Scanne...	扫描中...
+ui	Schleimhautreizung, Speicheln, Schluckbeschwerden.	黏膜刺激、流口水、吞咽困难。
+ui	Schokolade / Koffein	巧克力 / 咖啡因
+ui	Schreib-Aktion bestätigen: {name}	确认写入操作: {name}
+ui	Schwarze Bombay / EKH (Foto: Oriental Shorthair)	黑色孟买猫 / 家猫 (配图: 东短)
+ui	Schwarze Hauskatze (Foto: Burma)	黑色家猫 (配图: 缅甸猫)
+ui	Schwarze Katzen haben es im Tierheim statistisch am schwersten ('Black Cat Syndrome') -- dabei sind sie genauso wunderbare, soziale Gefährten!	黑猫在收容所里等待领养时间往往最长（“黑猫综合征”）-- 其实它们同样是极棒的亲人伙伴！
+ui	Schwertschwingender Charmeur mit dem legendären Kulleraugen-Blick, der jeden Gegner weichkocht.	挥剑的迷人剑客，标志性的无辜大眼睛能瞬间融化一切对手。
+ui	Score {score}	匹配分 {score}
+ui	Sehr aktiv & fordernd	非常活跃且需要大量陪伴
+ui	Sehr gut für reine Wohnungshaltung geeignet	非常适合纯室内公寓饲养
+ui	Sehr robust (genetische Vielfalt); im Alter FORL und CNI beachten.	基因多样体质极强；老年期注意 FORL 和 CKD。
+ui	Sehr ruhig, wohnungsliebend, braucht tägliches Kämmen.	非常文静、喜室内，需要每日梳毛。
+ui	Seidiges Halblanghaar (Colorpoint, Bicolour, Mitted)	丝滑半长毛（重点色、双色、手套色）
+ui	Seidiges Halblanghaar ohne Unterwolle	无底绒的丝滑半长毛
+ui	Seit über 80 Jahren auf endloser, slapstick-reicher Jagd nach Maus Jerry -- gewann 7 Oscars.	80多年来永无止境地追逐杰瑞鼠的喜剧经典 -- 曾获7座奥斯卡奖。
+ui	Selbstbewusst, liebt Wasser & hohe Kratzbäume.	自信独立，喜欢玩水和高大猫爬架。
+ui	Senden	发送
+ui	Senioren	老年家庭
+ui	Senioren-Vorsorge ab 10 Jahren	10岁起老年猫预防护理
+ui	Seriöse Kitten-Aufzucht	负责任的幼猫培育
+ui	Seriöse Vereine (FIFe, TICA, KKÖ), Tierheime & Red-Flags gegen Vermehrer.	正规猫协(FIFe, TICA, KKÖ)、收容所与识别后院繁育警示。
+ui	Siamkatze	暹罗猫
+ui	Sibirische Katze	西伯利亚猫
+ui	Silbrig schimmerndes Doppelfell (Blaugrau)	泛银光的双层蓝灰色被毛
+ui	Single / Paar	单身 / 伴侣
+ui	Sitter-Termin gespeichert.	喂猫日程已保存。
+ui	Sitter-Termin speichern	保存喂猫日程
+ui	Sitter:	喂猫人:
+ui	Snowshoe-Mischling (Foto: Heilige Birma)	雪鞋混血猫 (配图: 伯曼猫)
+ui	Sofort Urinprobe beim Tierarzt! Dann: n+1 große offene Klos, feines geruchloses Bentonit-Streu, 2x täglich reinigen, betroffene Stellen mit Enzymreiniger (z.B. Biodor) entduften, Kastration bei unkastrierten Tieren.	立即带尿样就医检查！随后：n+1个大号开放猫砂盆、无香细膨润土砂、每日铲屎2次、用生物酶除味剂彻底去味，未绝育者及时绝育。
+ui	Sofortmaßnahme: {action}	急救措施: {action}
+ui	Sonnenfenster	暖阳窗台
+ui	Speicheln, Taumeln, Zittern, Lebertoxizität.	流涎、步态不稳、颤抖、肝毒性。
+ui	Sprache / Locale (7 Fleet Locales):	语言 / 区域 (7种语言):
+ui	Stabiler, deckenhoher Kratzbaum + hohe Sisal-Kratzbretter direkt an den bevorzugten Laufwegen (neben dem Sofa!). Niemals mit Wasser besprühen -- stattdessen freundlich umsetzen und am Kratzbaum loben.	在常走动线上（如沙发旁！）放置通顶稳固猫爬架和高剑麻抓板。切勿喷水惩罚 -- 轻柔抱至抓柱旁并给予表扬。
+ui	Stimmung:	心情:
+ui	Stubenreinheit, Kratzmöbel, Gittertür-Vergesellschaftung & Clickertraining.	如厕训练、猫抓家具、隔离门合笼与响片训练。
+ui	Substanz / Pflanze:	物质 / 植物:
+ui	Suche lokale Modelle und Environment-Keys...	正在扫描本地模型与环境变量密钥...
+ui	Suche:	搜索:
+ui	Symptome: {symptoms}	症状: {symptoms}
+ui	Tagebuch-Eintrag	日记条目
+ui	Tagebuch-Eintrag gespeichert.	日记已保存。
+ui	Talgpflege/Ohren reinigen, Sonnenschutz, HCM-Schall; NICHT frei von Allergenen!	皮脂与耳部清洁、防晒、HCM 超声；并非无致敏原！
+ui	Tastenkürzel	快捷键
+ui	Teebaumöl & ätherische Öle (Diffuser)	茶树精油与香薰精油 (扩香仪)
+ui	Test fehlgeschlagen: {err}	测试失败: {err}
+ui	Teste...	测试中...
+ui	Thailand	泰国
+ui	Theme: Dark Mode	主题: 深色模式
+ui	Theme: Light Mode	主题: 浅色模式
+ui	Ticked Kurzhaar (Wildfarben, Sorrel, Blau)	渐变色短毛（野生红、肉桂、蓝色）
+ui	Tierarzt anrufen.	请致电兽医。
+ui	Tierarzt kontaktieren, Menge & Zeitpunkt notieren.	联系兽医，记录误食量与时间。
+ui	Tierarzt kontaktieren.	请联系兽医。
+ui	Tierarzt-Besuch dokumentieren	记录兽医就诊
+ui	Tierarzt-Besuch gespeichert.	就诊记录已保存。
+ui	Tierarzt-Besuch speichern	保存就诊记录
+ui	Tierheim- & Schutzkatzen	收容所与救助猫
+ui	Tierklinik	动物诊所
+ui	Tierklinik Hofheim	霍夫海姆动物医院
+ui	Tierklinik Rodaun	罗道恩动物诊所
+ui	Tierklinik Strebersdorf	施特雷伯斯多夫动物医院
+ui	Tierschutz & Tierheime (Auswahl Österreich/DACH)	动物保护与收容所 (奥地利 / 德语区精选)
+ui	Titel:	标题:
+ui	Tom (Tom & Jerry)	汤姆 (猫和老鼠)
+ui	Tool	工具
+ui	Tool-Calling im Chat aktivieren	在聊天中启用工具调用
+ui	Tools	工具
+ui	Typische Katzenkrankheiten	常见猫咪疾病
+ui	Typische Katzenkrankheiten, 24h Notfallkliniken, Versicherungen & Tierarzt-Log.	常见猫咪疾病、24小时急诊医院、保险与就诊记录。
+ui	Türkei	土耳其
+ui	Türkisch Van	土耳其梵猫
+ui	USA	美国
+ui	Universitätstierspital	大学动物医院
+ui	Unkastrierte Freigänger streunen kilometerweit (Paarung/Kämpfe) und verursachen massives Tierheim-Elend. In Österreich gilt gesetzliche Kastrationspflicht für alle Freigängerkatzen!	未绝育的散养猫会游荡数公里（交配/打斗）并加剧流浪猫问题。奥地利法律强制要求所有散养猫绝育！
+ui	Unsauberkeit & Harnmarkieren (Pieseln aufs Bett/Sofa)	乱尿与喷尿标记 (尿在床/沙发上)
+ui	Unsauberkeit, Möbelkratzen, 3-Uhr-Zoomies, Revieraggression & Freigänger-Gefahren.	乱尿、抓家具、凌晨跑酷、领地攻击与散养危险。
+ui	Urinieren auf weiche Flächen (Bett, Teppich, Wäsche) oder stehendes Markieren an Wände/Türen.	在柔软表面（床、地毯、衣物）排尿或站立向墙面/门喷尿。
+ui	Verbindung testen	测试连接
+ui	Verhalten & 2-Katzen-Regel	行为与双猫法则
+ui	Verhalten, Erziehung & 2-Katzen-Regel	行为、训练与双猫法则
+ui	Verschmust, anhänglich, verspielt, folgt auf Schritt und Tritt.	极爱撒娇、粘人爱玩，寸步不离跟着主人。
+ui	Verschwindet langsam bis nur noch ihr breites Grinsen in der Luft hängt -- das perfekte Sinnbild für die geheimnisvolle Unabhängigkeit der Katze.	慢慢隐身直到空中只剩咧嘴大笑 -- 完美象征猫咪神秘的独立性格。
+ui	Verspielt, sanfter Riese, gurrt oft statt zu miauen, apportiert gern.	爱玩的温柔巨人，常发出颤音而非喵叫，喜欢捡球游戏。
+ui	Vetmeduni Wien - Kleintierklinik	维也纳兽医大学小动物医院
+ui	View	视图
+ui	View prompt	查看提示词
+ui	Voll- oder OP-Schutz	全额或手术保障
+ui	Vom Benutzer abgelehnt.	用户已拒绝。
+ui	Von Garfield über Tom, Findus und Kater Mikesch bis Krummbein -- mit Realitäts-Check.	从加菲猫、汤姆、芬达斯、米克什到克鲁克山 -- 附现实核查。
+ui	Von:	开始日期:
+ui	Vorsorgebudget, App-Prävention, schnelle digitale Abrechnung.	预防护理额度、App预防指导、快速线上理赔。
+ui	WARNUNG bei Perserkatzen: Extrem flache Nasen ('Peke-Face') sind Qualzucht mit Atemnot und tränenden Augen! Nur seriöse Linien mit deutlicher Nase ('Perser mit Nase') oder Alternative wie Ragdoll/Birma wählen.	波斯猫警示：极度扁平鼻（京巴脸）属于折磨性繁育，易导致呼吸困难与泪痕！请仅选择鼻梁清晰的娃娃脸品系，或改选布偶/伯曼。
+ui	Warum es passiert:	原因解析:
+ui	Weintrauben / Rosinen	葡萄 / 葡萄干
+ui	Wesen: {temperament}	性格: {temperament}
+ui	Wetterfestes Halblanghaar mit dichter Unterwolle	防风防水的浓密底绒半长毛
+ui	Wie Siamkatze mit halblangem Fell: clever, sozial, kommunikativ.	如同半长毛版暹罗猫：聪明、社交性强、爱交流。
+ui	Wien (1210)	维也纳 (1210)
+ui	Wien (1230)	维也纳 (1230)
+ui	Willkommen bei KittyCraft	欢迎使用 KittyCraft
+ui	Window	窗口
+ui	Wohnung	室内公寓
+ui	Wohnung, Haushalt, Allergiehinweis & Pflegeaufwand -> passende Rassen.	居住环境、家庭结构、过敏提示与护理程度 -> 匹配品种。
+ui	Wolliges blaugraues Kurzhaar	羊毛质感蓝灰色短毛
+ui	Würdevolles Altern	优雅老去
+ui	Zahnfleisch/FORL, Amyloidose, Strabismus; unbedingt zu zweit halten.	关注牙龈/FORL、淀粉样变性与斜视；务必成对饲养。
+ui	Zerstörung roter Blutkörperchen, Leberversagen, Atemnot (Glucuronidierungs-Defekt).	破坏红细胞、肝衰竭、呼吸困难（缺乏葡萄糖醛酸化酶）。
+ui	Zoom In (Ctrl+= / Ctrl+Wheel)	放大 (Ctrl+= / Ctrl+滚轮)
+ui	Zoom Out (Ctrl+- / Ctrl+Wheel)	缩小 (Ctrl+- / Ctrl+滚轮)
+ui	Zwiebel, Knoblauch, Schnittlauch	洋葱、大蒜、细香葱
+ui	Zähne/FORL & Herz; sehr kältebedürftig.	注意牙齿/FORL与心脏；非常怕冷。
+ui	Züchter & Katzenschutz / Tierheim	繁育者与猫咪救助/收容所
+ui	Züchter & Tierschutz	繁育与救助
+ui	[Tool {name} Ergebnis]: {out}	[工具 {name} 结果]: {out}
+ui	ab 1999 | Bücher & Filme von J.K. Rowling	1999年起 | J.K.罗琳原著与电影
+ui	ab 2001 | Harry Potter & Kino	2001年起 | 哈利·波特电影
+ui	leer = Env-Key nutzen (falls gesetzt)	留空 = 使用环境变量密钥（若已设置）
+ui	seit 1940 | MGM-Zeichentrickklassiker	1940年起 | 米高梅经典动画
+ui	seit 1978 | Comic & Filme von Jim Davis	1978年起 | 吉姆·戴维斯漫画与电影
+ui	seit 1984 | Kinderbücher & Filme von Sven Nordqvist	1984年起 | 斯文·诺德奎斯特绘本与电影
+ui	~{tokens} tok / 16k	约 {tokens} tok / 16k
+ui	Äthiopien / Großbritannien	埃塞俄比亚 / 英国
+ui	Ölquelle entfernen, Raum lüften, Tierarzt kontaktieren.	移除精油源、开窗通风并联系兽医。
+ui	Österreichisches Tierschutzgesetz (TSchG), Balkonsicherung & Impfungen.	奥地利动物保护法、阳台安全防护与疫苗。
+ui	Überweisungsklinik	转诊动物医院

@@ -1,53 +1,513 @@
 @id	language.name	Español
-@id	kitty.status	Show KittyCraft Status
-@id	kitty.breeds_list	List Cat Breeds
-@id	kitty.match_breeds	Match Cat Breeds
-@id	kitty.toxic_check	Check Cat Toxicity
-@id	kitty.food_calc	Calculate Cat Food Ration
-@id	kitty.hospitals_and_insurance	Vet Hospitals and Insurance
-@id	kitty.diary_list	List Cat Diary Entries
-@id	kitty.diary_add	Add Cat Diary Entry
-@id	kitty.calendar_list	List Sitter Calendar
-@id	kitty.calendar_add	Add Sitter Event
-@id	kitty.vet_visit_add	Record Vet Visit
-@id	kitty.skill_read	Read Bundled Skills
-ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)
-ui	1. Lokale LLMs & Env-Keys	1. Lokale LLMs & Env-Keys
-ui	2. Aktiver Provider & BYOK	2. Aktiver Provider & BYOK
-ui	3. Coop mit Agentic DE (MCP)	3. Coop mit Agentic DE (MCP)
-ui	About KittyCraft	About KittyCraft
-ui	Allow once	Allow once
-ui	Bundled Skills	Bundled Skills
+@id	kitty.status	Mostrar estado de KittyCraft
+@id	kitty.breeds_list	Listar razas de gatos
+@id	kitty.match_breeds	Encontrar raza de gato
+@id	kitty.toxic_check	Comprobar toxicidad felina
+@id	kitty.food_calc	Calcular ración de comida
+@id	kitty.hospitals_and_insurance	Clínicas veterinarias y seguros
+@id	kitty.diary_list	Listar entradas del diario felino
+@id	kitty.diary_add	Añadir entrada al diario
+@id	kitty.calendar_list	Listar calendario de cuidadores
+@id	kitty.calendar_add	Añadir evento de cuidador
+@id	kitty.vet_visit_add	Registrar visita veterinaria
+@id	kitty.skill_read	Leer habilidades integradas
+ui	- 12. Woche: Auffrischung RCP (+ bei Freigang FeLV / Leukose)	- Semana 12: refuerzo RCP (+ FeLV / leucemia felina si sale al exterior)
+ui	- 16. Woche / 15 Monate: Grundimmunisierung abschließen; Tollwut bei Freigang/Reise.	- Semana 16 / 15 meses: completar primovacunación; rabia si sale o viaja.
+ui	- 2-Katzen-Regel: Kätzchen und junge Wohnungskatzen brauchen kätzische Gesellschaft (Ausnahme: ausdrückliche erwachsene Einzelkatzen aus dem Tierschutz).	- Regla de los 2 gatos: los gatitos y gatos jóvenes de interior necesitan compañía felina (excepción: gatos adultos solitarios de refugio).
+ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- Semana 8: gripe felina y panleucopenia (RCP)
+ui	- Abgabe NICHT vor der 12.-14. Lebenswoche (voll geimpft, entwurmt, sozialisiert).	- Entrega NUNCA antes de las 12-14 semanas (vacunado, desparasitado, socializado).
+ui	- Arthrose erkennen: Katze springt nicht mehr auf die Fensterbank -> Aufstiegshilfen / Rampen, flacher Klo-Einstieg, Wärmekissen.	- Detectar artrosis: el gato ya no salta al alféizar -> rampas/escalones, arenero bajo, manta térmica.
+ui	- Balkon- & Fenstersicherung: Kippfensterschutz & stabiles Katzennetz verhindern tödliche Stürze und Einklemmen.	- Seguridad en balcones y ventanas: protectores abatibles y red resistente evitan caídas mortales y atrapamientos.
+ui	- CNI (Chronische Niereninsuffizienz): Viel trinken/urinieren, Gewichtsverlust.	- ERC (Enfermedad Renal Crónica): beber y orinar mucho, pérdida de peso.
+ui	- CNI-Management: Hochwertiges Nierenfutter / Phosphatbinder, mehrere Trinkbrunnen.	- Manejo de ERC: dieta renal de calidad / quelantes de fósforo, varias fuentes de agua.
+ui	- Eltern nachweislich auf HCM (Herzultraschall) & PKD (Nieren) getestet.	- Padres con pruebas acreditadas de MCH (ecocardiograma) y PKD (riñones).
+ui	- FLUTD / Harnröhrenverschluss (Kater-Notfall!): Häufiges erfolgloses Pressen am Klo -> SOFORT Notdienst!	- FLUTD / obstrucción uretral (urgencia en machos): esfuerzos repetidos sin orinar -> URGENCIAS YA!
+ui	- FORL (Zahnresorption): Sehr schmerzhaft, äußerlich oft unsichtbar -> Dentalröntgen nötig!	- FORL (reabsorción dental): muy dolorosa, a menudo invisible por fuera -> radiografía dental obligatoria.
+ui	- HCM (Hypertrophe Kardiomyopathie): Herzwandverdickung, besonders bei BKH, Maine Coon, Ragdoll.	- MCH (Miocardiopatía Hipertrófica): engrosamiento del músculo cardíaco, común en BSH, Maine Coon, Ragdoll.
+ui	- Jährliches Geriatrie-Blutbild inkl. SDMA (Niere), T4 (Schilddrüse) & Blutdruck.	- Analítica geriátrica anual con SDMA (riñón), T4 (tiroides) y presión arterial.
+ui	- Kastrationspflicht (AT): Alle Katzen mit regelmäßigem Zugang ins Freie müssen kastriert werden (Ausnahme bäuerliche Zucht nur unter strengen Auflagen).	- Esterilización obligatoria (AT): todo gato con acceso regular al exterior debe esterilizarse (salvo estrictas excepciones rurales).
+ui	- Katzenklo-Formel (n + 1): Anzahl Katzen + 1 Klos, offen, feines Klumpstreu, räumlich getrennt von Futter & Wasser.	- Fórmula del arenero (n + 1): número de gatos + 1 areneros, abiertos, arena aglomerante fina, lejos de comida y agua.
+ui	- Keine Abgabe von Wohnungs-Kitten in Einzelhaltung.	- No entregar gatitos de interior para vivir solos.
+ui	- Kratzen umlenken: Stabile hohe Kratzstämme an Laufwegen (nicht im Eck versteckt).	- Redirigir el rascado: rascadores altos y firmes en zonas de paso (no escondidos en un rincón).
+ui	- Langsame Vergesellschaftung: Neue Katze zuerst in Ankunftszimmer, Geruchstausch, dann Gittertür mit Leckerlis.	- Presentación gradual: habitación base primero, intercambio de olores y luego puerta de rejilla con premios.
+ui	- Mikrochip & Heimtierausweis: Für EU-Reisen zwingend + Tollwutimpfung (mind. 21 Tage vor Abreise).	- Microchip y pasaporte europeo: obligatorios para viajar por la UE + vacuna antirrábica (21 días antes).
+ui	- Nächtliches Miauen (kognitive Dysfunktion): Kleines Nachtlicht, feste Rituale.	- Maullidos nocturnos (disfunción cognitiva): luz nocturna tenue, rutinas fijas.
+ui	- Pfotenhilfe Lochen / Arche Noah Graz / Katzenhilfe lokal.	- Pfotenhilfe Lochen / Arche Noah Graz / protectoras felinas locales.
+ui	- TierQuarTier Wien (1220): Moderne Katzenabteilung, klare Vermittlungschecks.	- TierQuarTier Viena (1220): zona felina moderna, controles claros de adopción.
+ui	- Vereinszugehörigkeit (KKÖ / ÖVEK / FIFe / DEKZV / TICA) mit Stammbaum.	- Afiliación a asociación oficial (KKÖ / ÖVEK / FIFe / DEKZV / TICA) con pedigrí.
+ui	- Wiener Tierschutzverein (Tierschutzhaus Vösendorf): Kitten, Paar-Katzen & Senioren.	- Sociedad Protectora de Viena (refugio Vösendorf): gatitos, parejas y seniors.
+ui	1) ZUERST IMMER MEDIZINISCH ABKLÄREN: Blasenentzündung (FLUTD), Harnsteine oder Schmerzen! 2) Zu wenig/falsche Klos (n+1 Regel!), Haubenklo, parfümiertes Streu, oder Stress/Revierkonflikt. Niemals 'Trotz'!	1) DESCARTAR SIEMPRE CAUSA MÉDICA PRIMERO: cistitis (FLUTD), cálculos o dolor. 2) Pocos areneros (regla n+1), arenero cubierto, arena perfumada o estrés territorial. Nunca es despecho!
+ui	1. Berater & Match: Wohnung vs. Freigang, Haushalt, Allergiehinweis & Pflege -> Top-Katzenrassen.	1. Asesor y Match: interior o exterior, hogar, alergias y cuidados -> mejores razas.
+ui	1. Lokale LLMs & Env-Keys	1. LLMs locales y claves de entorno
+ui	11 offizielle Craft-Skins, 7 Flotten-Sprachen (en/de/fr/es/ja/ko/zh), lokale LLM-Discovery (Ollama/LM Studio), BYOK & Agentic DE Coop.	11 temas Craft oficiales, 7 idiomas (en/de/fr/es/ja/ko/zh), detección local de LLM (Ollama/LM Studio), BYOK y cooperación Agentic DE.
+ui	1865 (Lewis Carroll) & Disney (1951)	1865 (Lewis Carroll) y Disney (1951)
+ui	1962 | Buch von Otfried Preußler & Augsburger Puppenkiste	1962 | Libro de Otfried Preussler y Augsburger Puppenkiste
+ui	1996-2003 | Kult-Sitcom	1996-2003 | Comedia de culto
+ui	2-Katzen-Regel & Sozialverhalten	Regla de los 2 gatos y sociabilidad
+ui	2-Katzen-Regel (passendes Alter & Geschlecht!), gesicherter Balkon (Katzennetz!), vertikale Catwalks, Fummelbretter, Clickertraining und tägliche aktive Spielrunden.	Regla de los 2 gatos (edad y sexo compatibles), balcón con red, pasarelas en altura, comederos interactivos, clicker y juego activo diario.
+ui	2. Aktiver Provider & BYOK	2. Proveedor activo y BYOK
+ui	2. Enzyklopädie: 20 Katzenrassen mit Kitten- und Erwachsenen-Porträt.	2. Enciclopedia: 20 razas de gatos con retrato de gatito y adulto.
+ui	20 Rassen	20 razas
+ui	2012-2019 | Internet-Ikone & Memes	2012-2019 | Icono de Internet y memes
+ui	24h NOTFALL	URGENCIAS 24h
+ui	24h Notaufnahme, Kardiologie (HCM), Innere Medizin (CNI), Chirurgie	Urgencias 24h, cardiología (MCH), medicina interna (ERC), cirugía
+ui	24h Notfall, Innere Medizin, Dermatologie	Urgencias 24h, medicina interna, dermatología
+ui	3-Uhr-Zoomies, Nachtaktivität & Dauer-Miauen	Carreras a las 3 AM, actividad nocturna y maullidos constantes
+ui	3. Coop mit Agentic DE (MCP)	3. Cooperación con Agentic DE (MCP)
+ui	3. Züchter & Tierschutz: KKÖ/FIFe/TICA-Checks & Tierheime.	3. Criadores y Refugios: controles KKÖ/FIFe/TICA y protectoras.
+ui	4. Verhalten & 2-Katzen-Regel: Klo-Formel (n+1), Kratzmöbel & Gittertür.	4. Conducta y Regla de los 2 gatos: areneros (n+1), rascadores y puerta de rejilla.
+ui	5. Medizin, Gift-Lexikon & Senioren: Lilien-Notfall, FORL, CNI, 24h-Kliniken & Versicherungen.	5. Salud, Tóxicos y Seniors: emergencia por lirios, FORL, ERC, clínicas 24h y seguros.
+ui	6. Katzi-Tagebuch, Sitter-Kalender, Rechner & Phototool.	6. Diario felino, calendario de cuidadores, calculadoras y herramienta de fotos.
+ui	7. AI Katzi-Berater Chat (Ctrl+J): Fragen direkt mit gebündelten Skills klären.	7. Chat Asesor IA (Ctrl+J): resuelve dudas con las habilidades integradas.
+ui	API Key (BYOK):	Clave API (BYOK):
+ui	Abends vor dem Schlafen 15-20 Minuten intensiv jagen (Federangel), danach die Hauptmahlzeit ('Jagen -> Fressen -> Putzen -> Schlafen'). Nachts konsequent ignorieren oder zeitgesteuerten Futterautomat nutzen.	Juega intensamente 15-20 min antes de dormir (caña con plumas) y sirve luego la cena ('Cazar -> Comer -> Acicalar -> Dormir'). Ignora demandas nocturnas o usa comedero programable.
+ui	Abessinier	Abisinio
+ui	About KittyCraft	Acerca de KittyCraft
+ui	Agria Tierversicherung	Seguro para mascotas Agria
+ui	Aktiv	Activo
+ui	Aktivität:	Actividad:
+ui	Akutes Nierenversagen innerhalb 24-72h - schon Pollen oder Vasenwasser!	Fallo renal agudo en 24-72h - incluso el polen o el agua del florero!
+ui	Allianz / Helvetia PetCare	Allianz / Helvetia PetCare
+ui	Allow once	Permitir una vez
+ui	Alte Katzen (Senioren 11+)	Gatos mayores (Seniors 11+)
+ui	Alte Katzen (Senioren)	Gatos mayores
+ui	Angriffe auf menschliche Knöchel/Hände, Herunterwerfen von Gegenständen, Kahllecken (Overgrooming) oder Apathie.	Ataques a tobillos/manos, tirar objetos, lamido excesivo con calvas o apatía.
+ui	Anzahl Katzen:	Número de gatos:
+ui	Anzeichen:	Señales:
+ui	Augen-Fokus	Enfoque Ojos
+ui	Ausgeglichen, anhänglich, sozial - verträgt kaum Einzelhaltung.	Equilibrado, cariñoso, sociable - tolera mal vivir solo.
+ui	Auto / Settings...	Auto / Ajustes...
+ui	BKH-Katzen haben tatsächlich die runden 'Bäckchen', sind ruhig und souverän, wollen aber trotzdem Spielzeit und Artgenossen.	Los British Shorthair sí tienen mejillas redondas y porte sereno, pero igual necesitan juego y compañía felina.
+ui	BYOK-Key eingetragen.	Clave BYOK introducida.
+ui	Balinese	Balinés
+ui	Barmenia Tierkrankenversicherung	Seguro de salud animal Barmenia
+ui	Base URL:	URL base:
+ui	Bedarf: ~{kcal} kcal/Tag -> {wet} g Nassfutter ODER {dry} g Trockenfutter	Necesidad: ~{kcal} kcal/día -> {wet} g comida húmeda O {dry} g pienso seco
+ui	Befund:	Diagnóstico:
+ui	Bengal	Bengalí
+ui	Berater & Match	Asesor y Match
+ui	Bewährte Abdeckung bei stationären Klinikaufenthalten & Diagnostik.	Cobertura fiable para hospitalización clínica y diagnóstico.
+ui	Beziehung:	Relación:
+ui	Bilder	Imágenes
+ui	Bildpfad:	Ruta de imagen:
+ui	Bis:	Hasta:
+ui	Britisch Kurzhaar (BKH)	British Shorthair (BSH)
+ui	British Shorthair (BKH) Typ	Tipo British Shorthair (BSH)
+ui	Bundled Skills	Habilidades integradas
+ui	Burma (Burmese)	Burmés
+ui	CMS-Gentest, HCM & Ohrenpflege; kälteempfindlich.	Test genético CMS, MCH y limpieza de oídos; sensible al frío.
+ui	Canadian Sphynx	Sphynx canadiense
+ui	Caption:	Pie de foto:
 ui	Chat (Ctrl+J)	Chat (Ctrl+J)
-ui	Checkliste seriöse Zucht	Checkliste seriöse Zucht
-ui	Command Palette... (Ctrl+K)	Command Palette... (Ctrl+K)
-ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - Reset Zoom (100%)
-ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - Zoom auf 100% zurücksetzen
-ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - Katzi-Berater Chat Dock
-ui	Ctrl+K - Command Palette	Ctrl+K - Command Palette
-ui	Die goldenen Regeln	Die goldenen Regeln
-ui	Einstellungen speichern	Einstellungen speichern
-ui	Einstellungen: Darstellung, Skins, Sprache & LLM	Einstellungen: Darstellung, Skins, Sprache & LLM
-ui	Eintrag speichern	Eintrag speichern
-ui	F1 - Handbuch & Kurzanleitung	F1 - Handbuch & Kurzanleitung
-ui	Foto-Metadaten speichern	Foto-Metadaten speichern
-ui	Futter-, Klo- & Altersrechner	Futter-, Klo- & Altersrechner
-ui	Impfplan (Katze)	Impfplan (Katze)
-ui	Katzen-Versicherungen (OP & Voll)	Katzen-Versicherungen (OP & Voll)
-ui	Katzi-Berater Chat	Katzi-Berater Chat
-ui	LLM & Settings	LLM & Settings
-ui	Leichte Katzenhaar-Allergie	Leichte Katzenhaar-Allergie
-ui	License: MIT OR Apache-2.0	License: MIT OR Apache-2.0
-ui	Mit Hund	Mit Hund
-ui	Notfall-Kliniken & Überweisungsspitäler	Notfall-Kliniken & Überweisungsspitäler
-ui	Reset Layout	Reset Layout
-ui	Reset Zoom 100% (Ctrl+0)	Reset Zoom 100% (Ctrl+0)
-ui	Senioren-Vorsorge ab 10 Jahren	Senioren-Vorsorge ab 10 Jahren
-ui	Sitter-Termin speichern	Sitter-Termin speichern
-ui	Sonnenfenster Warm	Sonnenfenster Warm
-ui	Tierarzt-Besuch dokumentieren	Tierarzt-Besuch dokumentieren
-ui	Tierarzt-Besuch speichern	Tierarzt-Besuch speichern
-ui	Tool-Calling im Chat aktivieren	Tool-Calling im Chat aktivieren
-ui	Typische Katzenkrankheiten	Typische Katzenkrankheiten
-ui	View prompt	View prompt
-ui	Willkommen bei KittyCraft	Willkommen bei KittyCraft
+ui	Chat Preprompt (Skills + Live Status)	Preprompt del Chat (Habilidades + Estado)
+ui	Chat-Transkripte lokal speichern (.jsonl)	Guardar transcripciones localmente (.jsonl)
+ui	Chat: AN	Chat: SÍ
+ui	Chat: AUS	Chat: NO
+ui	Checkliste seriöse Zucht	Lista de control criador responsable
+ui	Clear	Limpiar
+ui	Clown unter den Katzen, schläft gern unter der Decke.	El payaso de los gatos, adora dormir bajo la manta.
+ui	Command Palette	Paleta de comandos
+ui	Command Palette... (Ctrl+K)	Paleta de comandos... (Ctrl+K)
+ui	Command: {cmd}	Comando: {cmd}
+ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - Restablecer zoom (100%)
+ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - Restablecer zoom al 100%
+ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - Panel de Chat Asesor felino
+ui	Ctrl+J - Katzi-Berater Chat Dock ein-/ausblenden	Ctrl+J - Mostrar/ocultar Chat Asesor
+ui	Ctrl+K - Command Palette	Ctrl+K - Paleta de comandos
+ui	Ctrl+Mausrad / Ctrl+= / Ctrl+- - UI Zoom rein/raus	Ctrl+Rueda / Ctrl+= / Ctrl+- - Acercar/alejar interfaz
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- - Zoom In / Out	Ctrl+Rueda / Ctrl+= / Ctrl+- - Acercar / Alejar
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- / Klick = Reset 100%	Ctrl+Rueda / Ctrl+= / Ctrl+- / Clic = Restablecer 100%
+ui	Datei...	Archivo...
+ui	Datum:	Fecha:
+ui	Denke nach...	Pensando...
+ui	Deny	Rechazar
+ui	Der gestiefelte Kater (Puss in Boots)	El Gato con Botas
+ui	Der hyperaktive, sprechende kleine Kater in grüner Latzhose, der den alten Pettersson auf Trab hält und Pfannkuchentorte feiert.	El pequeño gato parlanchín e hiperactivo con peto verde que mantiene ocupado al viejo Pettson.
+ui	Der mutige, kluge Kater aus Holleschitz, der sprechen lernt, in Stiefeln in die Welt zieht und den Kindern im deutschsprachigen Raum ans Herz wuchs.	El gato valiente e ingenioso de Holleschitz que aprende a hablar, sale al mundo con botas y conquistó a generaciones de niños.
+ui	Der sarkastische, Lasagne-liebende Kater, der Montage hasst und seinen Besitzer Jon charmant im Griff hat.	El gato atigrado sarcástico amante de la lasaña que odia los lunes y maneja a su dueño Jon a su antojo.
+ui	Devon Rex	Devon Rex
+ui	Dichtes Plüsch-Kurzhaar (Blue, Lilac, Silver Tabby)	Pelo corto denso y afelpado (Azul, Lila, Silver Tabby)
+ui	Die goldenen Regeln	Las reglas de oro
+ui	Du	Tú
+ui	EUR:	EUR:
+ui	Echte Katzen haben enormen Jagdtrieb: Wohnungskatzen brauchen tägliche Jagdspiele mit Federangel + Futter-Beute am Ende, sonst jagen sie nachts menschliche Füße.	Los gatos reales tienen un fuerte instinto cazador: en interior necesitan juegos diarios con caña y premio de comida, o cazarán tus pies de noche.
+ui	Edit	Editar
+ui	Ein in eine schwarze Katze verwandelter Hexenmeister mit Weltherrschaftsfantasien und spitzer Zunge.	Un brujo convertido en gato negro con planes de dominación mundial y lengua afilada.
+ui	Einstellungen speichern	Guardar ajustes
+ui	Einstellungen: Darstellung, Skins, Sprache & LLM	Ajustes: Apariencia, Temas, Idioma y LLM
+ui	Eintrag speichern	Guardar entrada
+ui	Einzelhaltung einer jungen Katze in einer reizarmen Wohnung ohne Kletter- und Jagdmöglichkeiten.	Tener a un gato joven solo en un piso poco estimulante sin zonas de trepado ni caza.
+ui	Empfohlene Katzenklos (n + 1): {count} Klos	Areneros recomendados (n + 1): {count} areneros
+ui	Energie, Zoomies & Auslastung	Energía, carreras y enriquecimiento
+ui	Energie: {energy}/5 | Stimmfreude: {vocal}/5	Energía: {energy}/5 | Vocalización: {vocal}/5
+ui	Eng anliegendes Point-Kurzhaar	Pelo corto ceñido tipo colourpoint
+ui	Entspricht ca. {years} Menschenjahren	Equivale aprox. a {years} años humanos
+ui	Env-Key automatisch erkannt (leer lassen ok).	Clave de entorno detectada automáticamente (puede quedar vacía).
+ui	Environment API-Keys:	Claves API de entorno:
+ui	Enzyklopädie (20 Rassen)	Enciclopedia (20 razas)
+ui	Erbrechen, Durchfall, Nierenrisiko.	Vómitos, diarrea, riesgo renal.
+ui	Erhöhter Fell-/Pflegeaufwand	Mayor necesidad de cepillado y cuidados
+ui	Erwachsen	Adulto
+ui	Europa / Österreich	Europa / Austria
+ui	Europäisch Kurzhaar (Hauskatze)	Europeo de pelo corto (Gato común)
+ui	Exotic Shorthair / Rote Hauskatze (Foto: BKH)	Exotic Shorthair / Gato naranja (Foto: BSH)
+ui	Extra System-Hinweis:	Instrucción adicional del sistema:
+ui	Extrem gesprächig, sozial, hasst Alleinsein, sehr anhänglich.	Muy hablador, sociable, odia la soledad, extremadamente apegado.
+ui	Extrem verschmust, sucht Wärme, verspielt und menschenfixiert.	Muy mimoso, busca calor, juguetón y volcado en las personas.
+ui	F1 - Handbuch & Kurzanleitung	F1 - Manual y guía rápida
+ui	F1 - Handbuch & Kurzanleitung öffnen/schließen	F1 - Abrir/cerrar manual y guía rápida
+ui	Familie mit Kindern	Familia con niños
+ui	Fauchen, Jagen, Kämpfe mit Fellflug, Mobbing am Katzenklo ('Klomobbing') nach Einzug einer neuen Katze.	Bufidos, persecuciones, peleas y acoso en el arenero tras llegar un gato nuevo.
+ui	Fehler: {err}	Error: {err}
+ui	Fell: {coat} (Pflege {grooming}/5)	Pelaje: {coat} (Cuidado {grooming}/5)
+ui	File	Archivo
+ui	Findus (Pettersson & Findus)	Findus (Pettson y Findus)
+ui	Foto gespeichert.	Foto guardada.
+ui	Foto-Metadaten speichern	Guardar metadatos de foto
+ui	Frage zu Katze, Rasse, Lilien-Notfall, Klo-Regel...	Pregunta sobre gatos, razas, lirios, areneros...
+ui	Frankreich	Francia
+ui	Frankreich / Myanmar	Francia / Birmania
+ui	Freie Tierarztwahl, bis zu 100% GOT-Erstattung im Premium-Tarif.	Libre elección de veterinario, hasta 100% de reembolso en tarifa premium.
+ui	Freigang / Garten	Exterior / Jardín
+ui	Freigang nur in sehr verkehrsarmer Lage, erst nach Kastration, Chip + TASSO/Animaldata-Registrierung, vollständiger Impfung (inkl. FeLV/Tollwut) -- oder sicher eingezäunter Garten / vernetzter Balkon! Kippfenster IMMER mit Kippfensterschutz sichern!	Solo salidas en zonas casi sin tráfico, tras esterilizar, chip registrado y vacunas completas (FeLV/rabia) -- o jardín vallado / balcón con red! Protege SIEMPRE las ventanas abatibles!
+ui	Freigänger-Gefahren, Straßenverkehr & Kastrationspflicht	Peligros en exterior, tráfico y esterilización obligatoria
+ui	Freundlich, klettert hervorragend, liebt gesicherten Balkon/Garten.	Amigable, gran trepador, adora balcones o jardines protegidos.
+ui	Futter-, Klo- & Altersrechner	Calculadoras de comida, arenero y edad
+ui	Futterration, Katzenklo-Formel (n+1), Menschenjahre & Foto-Archiv.	Ración diaria, fórmula del arenero (n+1), años humanos y archivo fotográfico.
+ui	Für ungesicherten Freigang ungeeignet	No apto para salidas sin supervisión
+ui	Fütterung & Hinweise:	Alimentación y notas:
+ui	GSD-IV Gentest, HCM & PK-Defizienz beim Züchter abfragen.	Solicitar al criador pruebas GSD-IV, MCH y deficiencia PK.
+ui	Garfield	Garfield
+ui	Gegenüber Hunden oft zurückhaltend	Suele mostrarse reservado con perros
+ui	Gemini Modelle:	Modelos Gemini:
+ui	Genau so quirlig sind echte junge EKH-Kitten! Deshalb immer die 2-Katzen-Regel beachten -- ein einzelnes Kitten treibt Menschen allein in den Wahnsinn.	Los gatitos comunes reales son igual de inquietos! Respeta la regla de los 2 gatos -- un gatito solo vuelve loco a cualquiera.
+ui	Generell sehr gesund; Fel-d1 Allergengehalt oft etwas niedriger.	En general muy sano; nivel del alérgeno Fel-d1 a menudo algo menor.
+ui	Gespeichert.	Guardado.
+ui	Gespielt von imposanten Maine-Coon-Katzen -- sanfte Riesen mit Luchs-Pinseln an den Ohren.	Interpretada por imponentes Maine Coon -- gigantes dóciles con mechones de lince.
+ui	Gesundheit: {health}	Salud: {health}
+ui	Gesundheitsgeprüfte Linien	Líneas con control sanitario
+ui	Getigerte Europäisch Kurzhaar (EKH)	Europeo atigrado de pelo corto
+ui	Gewicht (kg):	Peso (kg):
+ui	Gewicht, Stimmung, Pflege & Katzensitter-Betreuung lokal in SQLite speichern.	Guarda peso, ánimo, cuidados y calendario de cuidadores localmente en SQLite.
+ui	Gift-Lexikon & Notfall-Check	Guía de tóxicos y emergencias
+ui	Gift-Lexikon (Lilien!)	Tóxicos (Lirios!)
+ui	Glattes, sehr kurzes Fell in vielen Farben	Pelo muy corto y liso en muchos colores
+ui	Glänzendes Rosetten- oder Marmor-Kurzhaar	Pelo corto brillante con rosetas o marmolado
+ui	Grinsekatze (Cheshire Cat -- Alice im Wunderland)	Gato de Cheshire (Alicia en el País de las Maravillas)
+ui	Großbritannien	Reino Unido
+ui	Grumpy Cat (Tardar Sauce)	Grumpy Cat (Tardar Sauce)
+ui	Grund:	Motivo:
+ui	HCM & PKD testen lassen.	Realizar pruebas de MCH y PKD.
+ui	HCM & PKD testen lassen; oft verträglicher bei leichter Allergie.	Hacer pruebas MCH y PKD; suele tolerarse mejor con alergia leve.
+ui	HCM & Taubheits-Check bei überwiegend weißen Linien.	Control de MCH y sordera en líneas predominantemente blancas.
+ui	HCM, Hüftdysplasie (HD), SMA & PKD; braucht viel Platz & große Klos.	MCH, displasia de cadera, SMA y PKD; necesita mucho espacio y areneros XXL.
+ui	HCM-Gentest & Herzschall wichtig; reine Wohnungshaltung empfohlen.	Test genético MCH y ecocardiograma clave; se recomienda vida en interior.
+ui	HCM-Schall & PKD-Test bei Zucht; neigt zu Übergewicht.	Eco MCH y test PKD en cría; tendencia al sobrepeso.
+ui	HOCH	ALTO
+ui	HOCH (Schlafmangel)	ALTO (Falta de sueño)
+ui	HOCH (Verletzungs- & Stressrisiko)	ALTO (Riesgo de lesiones y estrés)
+ui	Haarlos mit feinem Pfirsichflaum	Sin pelo, con fina pelusa aterciopelada
+ui	Halblanghaar mit blauen Augen (Point-Variante der Sibirischen)	Semilargo de ojos azules (variedad point del Siberiano)
+ui	Halblanghaar ohne dichte Unterwolle, weiße Pfoten	Pelo semilargo sin subpelo denso, guantes blancos
+ui	Haltung:	Entorno:
+ui	Handbuch & Kurzanleitung (F1)...	Manual y guía rápida (F1)...
+ui	Haushalt:	Hogar:
+ui	Heilige Birma	Sagrado de Birmania
+ui	Help	Ayuda
+ui	Herkunft: {origin} | Gewicht: {weight} | Lebenserwartung: {lifespan} J.	Origen: {origin} | Peso: {weight} | Esperanza de vida: {lifespan} años
+ui	Hermines eigensinniger, hochintelligenter Kater, der als Einziger sofort erkennt, dass Krätze kein normales Haustier ist.	El gato pelirrojo testarudo y brillante de Hermione, único en notar enseguida que Scabbers no es una mascota normal.
+ui	Herzrasen, Unruhe, Erbrechen, Krämpfe (Theobromin).	Taquicardia, agitación, vómitos, convulsiones (teobromina).
+ui	Hinweis: Chat sendet App-Daten an {provider}.	Aviso: el chat envía datos de la app a {provider}.
+ui	Hochaktiv, sehr intelligent, fordert Beschäftigung & Kletterwände.	Muy activo, muy inteligente, exige retos y paredes para trepar.
+ui	Hofheim am Taunus	Hofheim am Taunus
+ui	Hohe Unfallrate an Straßen, Revierkämpfe (FIV/FeLV-Übertragung), Giftköder/Schneckenkorn, Kippfenster-Fallen.	Alta siniestralidad vial, peleas territoriales (FIV/FeLV), cebos tóxicos/molusquicidas y trampas en ventanas abatibles.
+ui	Hoher Bewegungsdrang - Wohnung ohne Freigang/Catwalk kritisch	Gran necesidad de ejercicio - piso sin exterior ni circuitos es difícil
+ui	Hypokaliämie-Test & Diabetes-Prävention (Gewicht).	Test de hipopotasemia y prevención de diabetes (peso).
+ui	Hämolyse (Blutarmut), blasse Schleimhäute, Schwäche.	Hemólisis (anemia), encías pálidas, debilidad.
+ui	Ihr 'Grumpy'-Gesicht entstand durch Kleinwuchs und Unterbiss -- niemals gezielt nach genetischen Fehlbildungen (Qualzucht!) suchen.	Su gesto gruñón se debía a enanismo y prognatismo -- nunca busques malformaciones genéticas!
+ui	Ihr permanent grimmiger Blick machte sie weltberühmt -- dabei war Tardar Sauce im echten Leben eine sanfte, freundliche Hauskatze.	Su mirada malhumorada la hizo famosa -- pero en la vida real Tardar Sauce era una gata dulce y cariñosa.
+ui	Impfpass & Chip-Registrierung	Cartilla de vacunas y microchip
+ui	Impfplan (Katze)	Calendario de vacunación (Gato)
+ui	Intelligent, leise, gegenüber Fremden scheu, bindet sich stark.	Inteligente, silencioso, tímido con extraños, vínculo muy fuerte.
+ui	Iran / Großbritannien	Irán / Reino Unido
+ui	Jetzt scannen	Escanear ahora
+ui	Kanada	Canadá
+ui	Kartäuser (Chartreux)	Cartujo (Chartreux)
+ui	Kaschmirartiges Halblanghaar (weiß mit Farbzeichnung)	Pelo semilargo tipo cachemira (blanco con manchas)
+ui	Kater Mikesch	El gato Mikesch
+ui	Katze	Gato
+ui	Katze rast um 3 Uhr morgens über das Bett, kratzt an der Schlafzimmertür oder schreit nach Futter.	El gato corre sobre la cama a las 3 AM, rasca la puerta del dormitorio o maúlla pidiendo comida.
+ui	Katze zerlegt die neue Couch-Ecke oder Türrahmen statt den kleinen wackeligen Kratzbaum.	El gato destroza la esquina del sofá o los marcos en vez de usar el rascador pequeño e inestable.
+ui	Katzen in Medien & Film	Gatos en medios y cine
+ui	Katzen in Medien, Film & Popkultur	Gatos en medios, cine y cultura pop
+ui	Katzen sind Meister der Manipulation beim Betteln -- konsequente Futterzeiten statt Nachgeben halten sie gesund.	Los gatos son expertos manipuladores al pedir comida -- horarios fijos en lugar de ceder los mantienen sanos.
+ui	Katzen sind dämmerungsaktiv und tagsüber in reiner Wohnungshaltung oft unausgelastet. Wer um 4 Uhr aufsteht und füttert, trainiert die Katze perfekt auf frühes Wecken!	Los gatos son crepusculares y de día suelen aburrirse en casa. Levantarse a las 4 AM a darles de comer los entrena para despertarte cada día!
+ui	Katzen sind territoriale Tiere -- einfach 'zusammensetzen und machen lassen' endet oft in monatelanger Feindschaft!	Los gatos son territoriales -- juntarlos sin presentación suele acabar en meses de hostilidad!
+ui	Katzen- & Kitten-Berater	Asesor de gatos y gatitos
+ui	Katzen-Berater & Match	Asesor Felino y Match
+ui	Katzen-Enzyklopädie (20 Rassen)	Enciclopedia felina (20 razas)
+ui	Katzen-Probleme ohne Beschönigung	Problemas felinos sin rodeos
+ui	Katzen-Versicherungen (OP & Voll)	Seguros felinos (Cirugía y Completo)
+ui	Katzenjahre:	Años del gato:
+ui	Katzenmedizin, Ultraschall, Chirurgie	Medicina felina, ecografía, cirugía
+ui	Katzenname:	Nombre del gato:
+ui	Katzensitter-Kalender	Calendario de cuidadores
+ui	Katzi-Berater Chat	Chat Asesor felino
+ui	Katzi-Phototool	Herramienta de Fotos
+ui	Katzi-Tagebuch & Sitter	Diario y Cuidadores
+ui	Katzi-Tagebuch & Sitter-Kalender	Diario felino y Calendario de cuidadores
+ui	Kein API-Key gefunden - bitte BYOK eingeben oder Env-Key setzen.	No se encontró clave API - introduce BYOK o configura variable de entorno.
+ui	Kein Höchstaufnahmealter, lebenslange Deckung, Zahn/FORL je nach Tarif.	Sin edad máxima de ingreso, cobertura vitalicia, dental/FORL según plan.
+ui	Keyboard Shortcuts	Atajos de teclado
+ui	Keyboard Shortcuts...	Atajos de teclado...
+ui	Kinderfreundlich & geduldig	Amigable y paciente con niños
+ui	Kitten	Gatito
+ui	Kitten- & Erwachsenen-Porträt, Charakter, Fellpflege & Erbkrankheiten.	Retratos de gatito y adulto, carácter, pelaje y enfermedades hereditarias.
+ui	Kitten-Pastell	Pastel Gatito
+ui	KittyCraft Handbuch, Docs & Bundled Skills	Manual KittyCraft, Docs y Habilidades
+ui	KittyCraft bringt einen vollständigen stdio MCP-Server mit (Tools + Bundled Skills als MCP Resources). In Antigravity / Claude / Cursor ist kein separater API-Key nötig:	KittyCraft incluye un servidor MCP stdio completo (herramientas y habilidades como recursos MCP). En Antigravity / Claude / Cursor no hace falta clave API aparte:
+ui	Kletterfreudig, wasserliebend, sozial, verspielt bis ins Alter.	Gran trepador, le gusta el agua, sociable y juguetón hasta mayor.
+ui	Klicke ein Modell zum Auswählen:	Haz clic en un modelo para seleccionarlo:
+ui	Klinik:	Clínica:
+ui	Kommt bei langsamer Gewöhnung gut mit Hunden klar	Se lleva bien con perros tras una adaptación gradual
+ui	Kranken- & OP-Schutz	Salud y cirugía
+ui	Kratzbaum & Catwalks	Árbol rascador y pasarelas
+ui	Kratzen an Sofas, Tapeten & Türen	Arañar sofás, paredes y puertas
+ui	Kratzen ist Krallenpflege UND Reviermarkierung an zentralen Durchgangsorten. Billige, wackelige Kratzbäume sind zu kurz zum Strecken und werden ignoriert.	Rascar cuida las uñas Y marca territorio en zonas de paso. Los rascadores bajos e inestables son ignorados.
+ui	Krummbein (Crookshanks -- Harry Potter)	Crookshanks (Harry Potter)
+ui	Kurz gewelltes Lockenfell	Pelo corto ondulado y rizado
+ui	Kurzanleitung	Guía rápida
+ui	Kurzhaar (Tiger, Schwarz-Weiß, Glückskatze, Rot)	Pelo corto (Atigrado, Bicolor, Tricolor, Naranja)
+ui	LEBENSGEFAHR	PELIGRO MORTAL
+ui	LEBENSGEFAHR (EXTREM TOXISCH)	PELIGRO MORTAL (EXTREMADAMENTE TÓXICO)
+ui	LLM & Chat-Einstellungen...	Ajustes de LLM y Chat...
+ui	LLM & Settings	LLM y Ajustes
+ui	LMU Kleintiermedizinische Klinik	Clínica de Pequeños Animales LMU
+ui	Langes seidiges Fell mit viel Unterwolle	Pelo largo sedoso con subpelo denso
+ui	Langeweile & Frust in reiner Wohnungshaltung	Aburrimiento y frustración en pisos
+ui	Langhaar mit Halskrause & Luchspinseln	Pelo largo con gorguera y pinceles de lince
+ui	Langhaar mit Kragen und Schneeschuh-Pfoten	Pelo largo con collarín y patas nevadas
+ui	Langsame Zusammenführung mit Gittertür (Geruchstausch, gemeinsames Füttern mit Abstand am Gitter, erst öffnen wenn beide entspannt sind). Ausreichend Klos, erhöhte Catwalks und getrennte Futterplätze schaffen.	Presentación lenta con puerta de rejilla (intercambio de olores, comidas a distancia, abrir solo cuando ambos estén tranquilos). Añade areneros, alturas y comederos separados.
+ui	Lassie Katzenversicherung	Seguro felino Lassie
+ui	Leichte Katzenhaar-Allergie	Alergia leve a gatos
+ui	Leise, treu, beobachtet gern, sanft im Umgang.	Tranquilo, fiel, observador y de trato suave.
+ui	License: MIT OR Apache-2.0	Licencia: MIT OR Apache-2.0
+ui	Lilien (Lilium / Taglilie / Blumenvase)	Lirios (Lilium / Azucena / Agua de florero)
+ui	Lilien, Paracetamol, Teebaumöl, Pflanzen & Lebensmittel sofort prüfen.	Consulta al instante lirios, paracetamol, aceite de árbol de té, plantas y alimentos.
+ui	Lokal - kein API-Key erforderlich.	Local - no requiere clave API.
+ui	Lösung & Management: {solution}	Solución y manejo: {solution}
+ui	MITTEL	MODERADO
+ui	MITTEL (Alltagskonflikt)	MODERADO (Conflicto diario)
+ui	MITTEL BIS HOCH	MODERADO A ALTO
+ui	Mag eher ruhige Haushalte ohne Trubel	Prefiere hogares tranquilos sin bullicio
+ui	Maine Coon	Maine Coon
+ui	Maine Coons brauchen XXL-Kratzbäume, riesige Katzentoiletten und regelmäßige HCM-Herzschall-Vorsorge beim Kardiologen.	Los Maine Coon necesitan rascadores XXL, areneros gigantes y ecocardiogramas MCH periódicos con cardiólogo.
+ui	Maul vorsichtig ausspülen, bei Atemnot Tierarzt.	Enjuagar la boca suavemente; acudir al veterinario si cuesta respirar.
+ui	Max	Máx
+ui	Max. Fellpflege (1-5):	Cepillado máx. (1-5):
+ui	Maximale Tool-Runden (6) erreicht.	Se alcanzó el máximo de rondas de herramientas (6).
+ui	Medizin, Spitäler & Vers.	Salud, Clínicas y Seguros
+ui	Medizin, Tierspitäler & Versicherung	Salud, Clínicas Veterinarias y Seguros
+ui	Miau! Ich bin der KittyCraft-Berater (mit Katzen-Skill). Frag mich z.B.:\n- 'Welche Katze passt zu einer ruhigen Wohnung bei Senioren?'\n- 'Meine Katze hat an einer Lilie geknabbert - was tun?'\n- 'Wie funktioniert die 2-Katzen-Regel & die n+1 Klo-Regel?'	Miau! Soy el asesor KittyCraft (con habilidades felinas). Pregúntame por ej.:\n- 'Qué raza encaja en un piso tranquilo para mayores?'\n- 'Mi gato mordisqueó un lirio - qué hago?'\n- 'Cómo funcionan la regla de los 2 gatos y la del arenero n+1?'
+ui	Mit Hund	Con perro
+ui	Model:	Modelo:
+ui	Monstera / Dieffenbachia / Weihnachtsstern	Monstera / Dieffenbachia / Flor de Pascua
+ui	Mrs. Norris & Filmkater-Riesen (Maine Coon)	Sra. Norris y gigantes de cine (Maine Coon)
+ui	Myanmar / Großbritannien	Birmania / Reino Unido
+ui	Märchen & Shrek-Filme (ab 2004)	Cuentos y películas de Shrek (desde 2004)
+ui	München	Múnich
+ui	Neu: Tagebuch / Sitter	Nuevo: Diario / Cuidador
+ui	Neugierig, athletisch, klettert hoch, braucht viel Interaktion.	Curioso, atlético, trepa alto, necesita mucha interacción.
+ui	Neva Masquerade	Neva Masquerade
+ui	Nieren-, Herz- & Gelenk-Vorsorge	Cuidado renal, cardíaco y articular
+ui	Nierendiät (CNI), Arthrose-Hilfen, Hyperthyreose & Demenz-Nachtlicht.	Dieta renal (ERC), ayudas para artrosis, hipertiroidismo y luz nocturna.
+ui	Nierenwerte (PKD/CNI) & HCM regelmäßig kontrollieren.	Controlar regularmente valores renales (PKD/ERC) y MCH.
+ui	Normal	Normal
+ui	Norwegen	Noruega
+ui	Norwegische Waldkatze	Bosque de Noruega
+ui	Notdienst, Zahnheilkunde (FORL-Dentalröntgen), Orthopädie	Urgencias, odontología (radiografía FORL), ortopedia
+ui	Notfall-Kliniken & Überweisungsspitäler	Clínicas de urgencias y hospitales de referencia
+ui	Notizen:	Notas:
+ui	Nur Zucht mit freier Nase wählen! PKD-Gentest zwingend.	Elegir solo cría con nariz despejada (Doll-Face)! Test genético PKD obligatorio.
+ui	Nutzt gesicherten Garten oder Freigang optimal	Aprovecha al máximo un jardín seguro o acceso al exterior
+ui	OFFLINE	SIN CONEXIÓN
+ui	ONLINE ({count} Modelle)	EN LÍNEA ({count} modelos)
+ui	OP & Krankenschutz	Cirugía y enfermedad
+ui	OP & Vollversicherung	Cirugía y seguro completo
+ui	Oft geringerer Fel-d1-Gehalt (trotzdem vorher testen!)	Suele producir menos alérgeno Fel-d1 (probar antes igualmente!)
+ui	Onkologie, Kardiologie, Intensivmedizin	Oncología, cardiología, cuidados intensivos
+ui	Orientalen und Siamkatzen reden tatsächlich fast ununterbrochen mit ihren Menschen -- extrem sozial, niemals allein halten!	Orientales y siameses conversan casi sin parar con sus humanos -- muy sociables, nunca tenerlos solos!
+ui	Orientalisch Kurzhaar	Oriental de pelo corto
+ui	PRA, PK-Defizienz & Zahnfleisch-Entzündungen prüfen.	Revisar APR, deficiencia PK e inflamación de encías.
+ui	PRA-Test & Zähne; Paarhaltung dringend empfohlen.	Test APR y dientes; muy recomendable vivir en pareja.
+ui	PRA-b, PK-Defizienz & HCM testen; nicht für ruhige Kleinstwohnung.	Hacer pruebas APR-b, deficiencia PK y MCH; no apto para pisos pequeños tranquilos.
+ui	Paracetamol / Ibuprofen / Aspirin	Paracetamol / Ibuprofeno / Aspirina
+ui	Patellaluxation & Harnsteine (FLUTD) im Blick behalten.	Vigilar luxación rotuliana y cálculos urinarios (FLUTD).
+ui	Perser (mit Nase / Doll-Face)	Persa (con nariz / Doll-Face)
+ui	Perserkatze (flaches Gesicht)	Gato Persa (cara chata)
+ui	Port 1234 nicht aktiv ({err})	Puerto 1234 inactivo ({err})
+ui	Preset:	Preajuste:
+ui	Presets:	Preajustes:
+ui	Probleme (Unsauberkeit & Co.)	Problemas (Arenero y conducta)
+ui	Project Files & Docs (Skills)...	Archivos y Docs (Habilidades)...
+ui	Pure-Rust ArtCraft Workstation für Katzen- & Kitten-Beratung, Enzyklopädie (Kitten + Erwachsen), Gift-Lexikon, Recht/Impfungen, Senioren, Katzi-Tagebuch, Sitter-Kalender & Phototool.	Estación ArtCraft en Rust puro para asesoría felina, enciclopedia (gatito + adulto), tóxicos, leyes/vacunas, seniors, diario, calendario de cuidadores y fotos.
+ui	Quit	Salir
+ui	Ragdoll	Ragdoll
+ui	Realitäts-Check: {check}	Chequeo de realidad: {check}
+ui	Realitäts-Check: Übergewicht ist bei echten Katzen KEIN lustiger Charakterzug -- Adipositas führt zu Diabetes, Arthrose und Fettleber! Zwiebeln & Knoblauch in Lasagne sind zudem giftig.	Realidad: el sobrepeso NO es un rasgo gracioso en gatos reales -- provoca diabetes, artrosis e hígado graso! Además, la cebolla y el ajo de la lasaña son tóxicos.
+ui	Rechner & Katzi-Phototool	Calculadoras y Herramienta de Fotos
+ui	Rechner & Phototool	Calculadoras y Fotos
+ui	Recht & Impfungen	Leyes y Vacunas
+ui	Recht, Kastration & Impfplan	Leyes, Esterilización y Vacunas
+ui	Rechtliches (Österreich / DACH)	Marco legal (Austria / DACH)
+ui	Redet viel, spielt begeistert, braucht kätzische Gesellschaft.	Habla mucho, juega con entusiasmo, necesita compañía felina.
+ui	Reset Layout	Restablecer diseño
+ui	Reset Zoom 100% (Ctrl+0)	Zoom 100% (Ctrl+0)
+ui	Retry	Reintentar
+ui	Revier, Klos (n+1) & Sicherheit	Territorio, Areneros (n+1) y Seguridad
+ui	Revieraggression & missglückte Zusammenführung	Agresión territorial y presentación fallida
+ui	Robust, anpassungsfähig, neugierig, sehr unterschiedliche Charaktere.	Robusto, adaptable, curioso, personalidades muy diversas.
+ui	Rote Tabby / Abessinier-Typ	Atigrado rojo / Tipo Abisinio
+ui	Ruhig	Tranquilo
+ui	Ruhig, gelassen, freundlich, nicht aufdringlich - ideal für Wohnungen.	Tranquilo, sereno, amable, nada invasivo - ideal para pisos.
+ui	Ruhiges, angenehmes Temperament für Senioren	Temperamento tranquilo y agradable para mayores
+ui	Russisch Blau	Azul Ruso
+ui	Russisch Blau / Graue Hauskatze	Azul Ruso / Gato gris
+ui	Russland	Rusia
+ui	SEHR HOCH	MUY ALTO
+ui	SEHR HOCH (Lebensgefahr)	MUY ALTO (Peligro mortal)
+ui	SEHR HOCH (häufigster Abgabegrund)	MUY ALTO (Principal causa de abandono)
+ui	SOFORT Tierarzt! Niemals Human-Schmerzmittel geben.	VETERINARIO INMEDIATO! Nunca dar analgésicos humanos.
+ui	SOFORT Tierklinik/Notdienst! Jede Minute zählt.	CLÍNICA DE URGENCIAS YA! Cada minuto cuenta.
+ui	Salem Saberhagen (Sabrina)	Salem Saberhagen (Sabrina)
+ui	Sanft, ausgeglichen, verspielt, liebt Familienanschluss.	Dulce, equilibrado, juguetón, adora la vida familiar.
+ui	Sanftmütig, extrem menschenbezogen, entspannt beim Hochheben.	Dócil, muy apegado a las personas, se relaja al cogerlo en brazos.
+ui	Satinweiches Kurzhaar (Braun, Blau, Champagner)	Pelo corto satinado (Marrón, Azul, Champán)
+ui	Scanne...	Escaneando...
+ui	Schleimhautreizung, Speicheln, Schluckbeschwerden.	Irritación de mucosas, babeo, dificultad para tragar.
+ui	Schokolade / Koffein	Chocolate / Cafeína
+ui	Schreib-Aktion bestätigen: {name}	Confirmar acción de escritura: {name}
+ui	Schwarze Bombay / EKH (Foto: Oriental Shorthair)	Bombay negro / Común (Foto: Oriental)
+ui	Schwarze Hauskatze (Foto: Burma)	Gato negro común (Foto: Burmés)
+ui	Schwarze Katzen haben es im Tierheim statistisch am schwersten ('Black Cat Syndrome') -- dabei sind sie genauso wunderbare, soziale Gefährten!	Los gatos negros son los que más esperan en refugios ('Black Cat Syndrome') -- y sin embargo son compañeros igual de maravillosos y cariñosos!
+ui	Schwertschwingender Charmeur mit dem legendären Kulleraugen-Blick, der jeden Gegner weichkocht.	Seductor espadachín con su legendaria mirada tierna que ablanda a cualquier rival.
+ui	Score {score}	Puntos {score}
+ui	Sehr aktiv & fordernd	Muy activo y exigente
+ui	Sehr gut für reine Wohnungshaltung geeignet	Muy adecuado para vida solo en interior
+ui	Sehr robust (genetische Vielfalt); im Alter FORL und CNI beachten.	Muy resistente (diversidad genética); vigilar FORL y ERC en la vejez.
+ui	Sehr ruhig, wohnungsliebend, braucht tägliches Kämmen.	Muy tranquilo, hogareño, requiere cepillado diario.
+ui	Seidiges Halblanghaar (Colorpoint, Bicolour, Mitted)	Pelo semilargo sedoso (Colorpoint, Bicolor, Mitted)
+ui	Seidiges Halblanghaar ohne Unterwolle	Pelo semilargo sedoso sin subpelo
+ui	Seit über 80 Jahren auf endloser, slapstick-reicher Jagd nach Maus Jerry -- gewann 7 Oscars.	Más de 80 años de persecución cómica tras el ratón Jerry -- ganó 7 premios Óscar.
+ui	Selbstbewusst, liebt Wasser & hohe Kratzbäume.	Seguro de sí mismo, adora el agua y los rascadores altos.
+ui	Senden	Enviar
+ui	Senioren	Mayores
+ui	Senioren-Vorsorge ab 10 Jahren	Prevención senior desde los 10 años
+ui	Seriöse Kitten-Aufzucht	Cría responsable de gatitos
+ui	Seriöse Vereine (FIFe, TICA, KKÖ), Tierheime & Red-Flags gegen Vermehrer.	Asociaciones serias (FIFe, TICA, KKÖ), refugios y señales de alerta.
+ui	Siamkatze	Siamés
+ui	Sibirische Katze	Siberiano
+ui	Silbrig schimmerndes Doppelfell (Blaugrau)	Doble manto con brillo plateado (Gris azulado)
+ui	Single / Paar	Solo / Pareja
+ui	Sitter-Termin gespeichert.	Cita de cuidador guardada.
+ui	Sitter-Termin speichern	Guardar cita de cuidador
+ui	Sitter:	Cuidador:
+ui	Snowshoe-Mischling (Foto: Heilige Birma)	Mestizo Snowshoe (Foto: Sagrado de Birmania)
+ui	Sofort Urinprobe beim Tierarzt! Dann: n+1 große offene Klos, feines geruchloses Bentonit-Streu, 2x täglich reinigen, betroffene Stellen mit Enzymreiniger (z.B. Biodor) entduften, Kastration bei unkastrierten Tieren.	Análisis de orina inmediato en el veterinario! Luego: n+1 areneros grandes abiertos, arena fina sin perfume limpia 2x/día, limpiador enzimático en manchas y esterilización si procede.
+ui	Sofortmaßnahme: {action}	Acción inmediata: {action}
+ui	Sonnenfenster	Ventana soleada
+ui	Speicheln, Taumeln, Zittern, Lebertoxizität.	Babeo, tambaleo, temblores, toxicidad hepática.
+ui	Sprache / Locale (7 Fleet Locales):	Idioma / Locale (7 idiomas):
+ui	Stabiler, deckenhoher Kratzbaum + hohe Sisal-Kratzbretter direkt an den bevorzugten Laufwegen (neben dem Sofa!). Niemals mit Wasser besprühen -- stattdessen freundlich umsetzen und am Kratzbaum loben.	Árbol rascador firme de suelo a techo + tablas altas de sisal junto a las zonas de paso (al lado del sofá!). Nunca rociar agua -- redirigir con calma y premiar.
+ui	Stimmung:	Ánimo:
+ui	Stubenreinheit, Kratzmöbel, Gittertür-Vergesellschaftung & Clickertraining.	Uso del arenero, rascadores, presentación con rejilla y clicker.
+ui	Substanz / Pflanze:	Sustancia / Planta:
+ui	Suche lokale Modelle und Environment-Keys...	Buscando modelos locales y claves de entorno...
+ui	Suche:	Buscar:
+ui	Symptome: {symptoms}	Síntomas: {symptoms}
+ui	Tagebuch-Eintrag	Entrada del diario
+ui	Tagebuch-Eintrag gespeichert.	Entrada del diario guardada.
+ui	Talgpflege/Ohren reinigen, Sonnenschutz, HCM-Schall; NICHT frei von Allergenen!	Limpieza de sebo/oídos, protección solar, eco MCH; NO libre de alérgenos!
+ui	Tastenkürzel	Atajos
+ui	Teebaumöl & ätherische Öle (Diffuser)	Aceite de árbol de té y aceites esenciales (difusor)
+ui	Test fehlgeschlagen: {err}	Prueba fallida: {err}
+ui	Teste...	Probando...
+ui	Thailand	Tailandia
+ui	Theme: Dark Mode	Tema: Modo oscuro
+ui	Theme: Light Mode	Tema: Modo claro
+ui	Ticked Kurzhaar (Wildfarben, Sorrel, Blau)	Pelo corto ticked (Liebre, Sorrel, Azul)
+ui	Tierarzt anrufen.	Llamar al veterinario.
+ui	Tierarzt kontaktieren, Menge & Zeitpunkt notieren.	Contactar al veterinario, anotar cantidad y hora.
+ui	Tierarzt kontaktieren.	Contactar al veterinario.
+ui	Tierarzt-Besuch dokumentieren	Registrar visita veterinaria
+ui	Tierarzt-Besuch gespeichert.	Visita veterinaria guardada.
+ui	Tierarzt-Besuch speichern	Guardar visita veterinaria
+ui	Tierheim- & Schutzkatzen	Gatos de refugio
+ui	Tierklinik	Clínica veterinaria
+ui	Tierklinik Hofheim	Clínica Veterinaria Hofheim
+ui	Tierklinik Rodaun	Clínica Veterinaria Rodaun
+ui	Tierklinik Strebersdorf	Clínica Veterinaria Strebersdorf
+ui	Tierschutz & Tierheime (Auswahl Österreich/DACH)	Protectoras y refugios (Austria / DACH)
+ui	Titel:	Título:
+ui	Tom (Tom & Jerry)	Tom (Tom y Jerry)
+ui	Tool	Herramienta
+ui	Tool-Calling im Chat aktivieren	Activar herramientas en el chat
+ui	Tools	Herramientas
+ui	Typische Katzenkrankheiten	Enfermedades felinas frecuentes
+ui	Typische Katzenkrankheiten, 24h Notfallkliniken, Versicherungen & Tierarzt-Log.	Enfermedades felinas frecuentes, clínicas 24h, seguros y registro veterinario.
+ui	Türkei	Turquía
+ui	Türkisch Van	Van Turco
+ui	USA	EE. UU.
+ui	Universitätstierspital	Hospital veterinario universitario
+ui	Unkastrierte Freigänger streunen kilometerweit (Paarung/Kämpfe) und verursachen massives Tierheim-Elend. In Österreich gilt gesetzliche Kastrationspflicht für alle Freigängerkatzen!	Los gatos sin esterilizar recorren kilómetros (apareamiento/peleas) y saturan los refugios. En Austria la esterilización es obligatoria por ley para gatos con acceso exterior!
+ui	Unsauberkeit & Harnmarkieren (Pieseln aufs Bett/Sofa)	Eliminación inadecuada y marcaje (Cama/Sofá)
+ui	Unsauberkeit, Möbelkratzen, 3-Uhr-Zoomies, Revieraggression & Freigänger-Gefahren.	Problemas de arenero, arañazos, carreras nocturnas, agresión territorial y peligros exteriores.
+ui	Urinieren auf weiche Flächen (Bett, Teppich, Wäsche) oder stehendes Markieren an Wände/Türen.	Orinar en superficies blandas (cama, alfombra, ropa) o marcar en vertical paredes/puertas.
+ui	Verbindung testen	Probar conexión
+ui	Verhalten & 2-Katzen-Regel	Conducta y 2 gatos
+ui	Verhalten, Erziehung & 2-Katzen-Regel	Conducta, Educación y Regla de los 2 gatos
+ui	Verschmust, anhänglich, verspielt, folgt auf Schritt und Tritt.	Mimoso, cariñoso, juguetón, te sigue a todas partes.
+ui	Verschwindet langsam bis nur noch ihr breites Grinsen in der Luft hängt -- das perfekte Sinnbild für die geheimnisvolle Unabhängigkeit der Katze.	Desaparece poco a poco hasta dejar solo su amplia sonrisa en el aire -- símbolo perfecto de la misteriosa independencia felina.
+ui	Verspielt, sanfter Riese, gurrt oft statt zu miauen, apportiert gern.	Juguetón, gigante dócil, suele trinar en vez de maullar y le encanta traer objetos.
+ui	Vetmeduni Wien - Kleintierklinik	Vetmeduni Viena - Clínica de Pequeños Animales
+ui	View	Ver
+ui	View prompt	Ver prompt
+ui	Voll- oder OP-Schutz	Cobertura completa o cirugía
+ui	Vom Benutzer abgelehnt.	Rechazado por el usuario.
+ui	Von Garfield über Tom, Findus und Kater Mikesch bis Krummbein -- mit Realitäts-Check.	De Garfield, Tom, Findus y Mikesch a Crookshanks -- con chequeo de realidad.
+ui	Von:	Desde:
+ui	Vorsorgebudget, App-Prävention, schnelle digitale Abrechnung.	Presupuesto preventivo, consejos en app, reembolso digital rápido.
+ui	WARNUNG bei Perserkatzen: Extrem flache Nasen ('Peke-Face') sind Qualzucht mit Atemnot und tränenden Augen! Nur seriöse Linien mit deutlicher Nase ('Perser mit Nase') oder Alternative wie Ragdoll/Birma wählen.	ADVERTENCIA sobre Persas: las narices muy chatas ('peke-face') causan problemas respiratorios y lagrimeo! Elige solo líneas éticas con nariz marcada o alternativas como Ragdoll/Birmano.
+ui	Warum es passiert:	Por qué ocurre:
+ui	Weintrauben / Rosinen	Uvas / Pasas
+ui	Wesen: {temperament}	Carácter: {temperament}
+ui	Wetterfestes Halblanghaar mit dichter Unterwolle	Pelo semilargo resistente al clima con subpelo denso
+ui	Wie Siamkatze mit halblangem Fell: clever, sozial, kommunikativ.	Como un Siamés de pelo semilargo: listo, sociable, comunicativo.
+ui	Wien (1210)	Viena (1210)
+ui	Wien (1230)	Viena (1230)
+ui	Willkommen bei KittyCraft	Bienvenido a KittyCraft
+ui	Window	Ventana
+ui	Wohnung	Interior
+ui	Wohnung, Haushalt, Allergiehinweis & Pflegeaufwand -> passende Rassen.	Vivienda, hogar, alergias y cuidados -> razas recomendadas.
+ui	Wolliges blaugraues Kurzhaar	Pelo corto lanoso gris azulado
+ui	Würdevolles Altern	Envejecimiento digno
+ui	Zahnfleisch/FORL, Amyloidose, Strabismus; unbedingt zu zweit halten.	Encías/FORL, amiloidosis, estrabismo; mantener siempre en pareja.
+ui	Zerstörung roter Blutkörperchen, Leberversagen, Atemnot (Glucuronidierungs-Defekt).	Destrucción de glóbulos rojos, fallo hepático, dificultad respiratoria.
+ui	Zoom In (Ctrl+= / Ctrl+Wheel)	Acercar (Ctrl+= / Ctrl+Rueda)
+ui	Zoom Out (Ctrl+- / Ctrl+Wheel)	Alejar (Ctrl+- / Ctrl+Rueda)
+ui	Zwiebel, Knoblauch, Schnittlauch	Cebolla, Ajo, Cebollino
+ui	Zähne/FORL & Herz; sehr kältebedürftig.	Dientes/FORL y corazón; muy friolero.
+ui	Züchter & Katzenschutz / Tierheim	Criadores y Refugios Felinos
+ui	Züchter & Tierschutz	Criadores y Refugios
+ui	[Tool {name} Ergebnis]: {out}	[Resultado herramienta {name}]: {out}
+ui	ab 1999 | Bücher & Filme von J.K. Rowling	desde 1999 | Libros y películas de J.K. Rowling
+ui	ab 2001 | Harry Potter & Kino	desde 2001 | Harry Potter y cine
+ui	leer = Env-Key nutzen (falls gesetzt)	vacío = usar clave de entorno (si existe)
+ui	seit 1940 | MGM-Zeichentrickklassiker	desde 1940 | Clásico animado de MGM
+ui	seit 1978 | Comic & Filme von Jim Davis	desde 1978 | Cómics y películas de Jim Davis
+ui	seit 1984 | Kinderbücher & Filme von Sven Nordqvist	desde 1984 | Libros infantiles y películas de Sven Nordqvist
+ui	~{tokens} tok / 16k	~{tokens} tok / 16k
+ui	Äthiopien / Großbritannien	Etiopía / Reino Unido
+ui	Ölquelle entfernen, Raum lüften, Tierarzt kontaktieren.	Retirar la fuente del aceite, ventilar la sala y llamar al veterinario.
+ui	Österreichisches Tierschutzgesetz (TSchG), Balkonsicherung & Impfungen.	Ley austríaca de bienestar animal, seguridad en balcones y vacunas.
+ui	Überweisungsklinik	Clínica de referencia

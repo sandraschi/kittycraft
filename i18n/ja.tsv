@@ -1,53 +1,513 @@
 @id	language.name	日本語
-@id	kitty.status	Show KittyCraft Status
-@id	kitty.breeds_list	List Cat Breeds
-@id	kitty.match_breeds	Match Cat Breeds
-@id	kitty.toxic_check	Check Cat Toxicity
-@id	kitty.food_calc	Calculate Cat Food Ration
-@id	kitty.hospitals_and_insurance	Vet Hospitals and Insurance
-@id	kitty.diary_list	List Cat Diary Entries
-@id	kitty.diary_add	Add Cat Diary Entry
-@id	kitty.calendar_list	List Sitter Calendar
-@id	kitty.calendar_add	Add Sitter Event
-@id	kitty.vet_visit_add	Record Vet Visit
-@id	kitty.skill_read	Read Bundled Skills
-ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)
-ui	1. Lokale LLMs & Env-Keys	1. Lokale LLMs & Env-Keys
-ui	2. Aktiver Provider & BYOK	2. Aktiver Provider & BYOK
-ui	3. Coop mit Agentic DE (MCP)	3. Coop mit Agentic DE (MCP)
-ui	About KittyCraft	About KittyCraft
-ui	Allow once	Allow once
-ui	Bundled Skills	Bundled Skills
-ui	Chat (Ctrl+J)	Chat (Ctrl+J)
-ui	Checkliste seriöse Zucht	Checkliste seriöse Zucht
-ui	Command Palette... (Ctrl+K)	Command Palette... (Ctrl+K)
-ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - Reset Zoom (100%)
-ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - Zoom auf 100% zurücksetzen
-ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - Katzi-Berater Chat Dock
-ui	Ctrl+K - Command Palette	Ctrl+K - Command Palette
-ui	Die goldenen Regeln	Die goldenen Regeln
-ui	Einstellungen speichern	Einstellungen speichern
-ui	Einstellungen: Darstellung, Skins, Sprache & LLM	Einstellungen: Darstellung, Skins, Sprache & LLM
-ui	Eintrag speichern	Eintrag speichern
-ui	F1 - Handbuch & Kurzanleitung	F1 - Handbuch & Kurzanleitung
-ui	Foto-Metadaten speichern	Foto-Metadaten speichern
-ui	Futter-, Klo- & Altersrechner	Futter-, Klo- & Altersrechner
-ui	Impfplan (Katze)	Impfplan (Katze)
-ui	Katzen-Versicherungen (OP & Voll)	Katzen-Versicherungen (OP & Voll)
-ui	Katzi-Berater Chat	Katzi-Berater Chat
-ui	LLM & Settings	LLM & Settings
-ui	Leichte Katzenhaar-Allergie	Leichte Katzenhaar-Allergie
-ui	License: MIT OR Apache-2.0	License: MIT OR Apache-2.0
-ui	Mit Hund	Mit Hund
-ui	Notfall-Kliniken & Überweisungsspitäler	Notfall-Kliniken & Überweisungsspitäler
-ui	Reset Layout	Reset Layout
-ui	Reset Zoom 100% (Ctrl+0)	Reset Zoom 100% (Ctrl+0)
-ui	Senioren-Vorsorge ab 10 Jahren	Senioren-Vorsorge ab 10 Jahren
-ui	Sitter-Termin speichern	Sitter-Termin speichern
-ui	Sonnenfenster Warm	Sonnenfenster Warm
-ui	Tierarzt-Besuch dokumentieren	Tierarzt-Besuch dokumentieren
-ui	Tierarzt-Besuch speichern	Tierarzt-Besuch speichern
-ui	Tool-Calling im Chat aktivieren	Tool-Calling im Chat aktivieren
-ui	Typische Katzenkrankheiten	Typische Katzenkrankheiten
-ui	View prompt	View prompt
-ui	Willkommen bei KittyCraft	Willkommen bei KittyCraft
+@id	kitty.status	KittyCraftのステータスを表示
+@id	kitty.breeds_list	猫種一覧を表示
+@id	kitty.match_breeds	猫種マッチングを実行
+@id	kitty.toxic_check	猫の毒性チェック
+@id	kitty.food_calc	キャットフード給与量を計算
+@id	kitty.hospitals_and_insurance	動物病院とペット保険
+@id	kitty.diary_list	猫日記の一覧を表示
+@id	kitty.diary_add	猫日記を追加
+@id	kitty.calendar_list	シッター予定表を表示
+@id	kitty.calendar_add	シッター予定を追加
+@id	kitty.vet_visit_add	動物病院の受診記録を追加
+@id	kitty.skill_read	内蔵スキルを読む
+ui	- 12. Woche: Auffrischung RCP (+ bei Freigang FeLV / Leukose)	- 生後12週: 3種混合(RCP)追加接種(外飼い時は猫白血病FeLVも)
+ui	- 16. Woche / 15 Monate: Grundimmunisierung abschließen; Tollwut bei Freigang/Reise.	- 生後16週/15か月: 初年度免疫を完了。外出・渡航時は狂犬病ワクチンも。
+ui	- 2-Katzen-Regel: Kätzchen und junge Wohnungskatzen brauchen kätzische Gesellschaft (Ausnahme: ausdrückliche erwachsene Einzelkatzen aus dem Tierschutz).	- 2頭飼いルール: 子猫や若い完全室内猫には猫の仲間が必要です(保護施設で単独飼育推奨の成猫を除く)。
+ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- 生後8週: 猫風邪・猫汎白血球減少症(RCP 3種混合)
+ui	- Abgabe NICHT vor der 12.-14. Lebenswoche (voll geimpft, entwurmt, sozialisiert).	- 生後12〜14週未満での譲渡は不可(ワクチン接種・駆虫・社会化済み)。
+ui	- Arthrose erkennen: Katze springt nicht mehr auf die Fensterbank -> Aufstiegshilfen / Rampen, flacher Klo-Einstieg, Wärmekissen.	- 関節炎のサイン: 窓辺に登らなくなったらステップやスロープ、低入口トイレ、保温マットを用意。
+ui	- Balkon- & Fenstersicherung: Kippfensterschutz & stabiles Katzennetz verhindern tödliche Stürze und Einklemmen.	- ベランダ・窓の脱走防止: 内倒し窓ガードと頑丈な猫ネットで転落や挟み込み事故を防止。
+ui	- CNI (Chronische Niereninsuffizienz): Viel trinken/urinieren, Gewichtsverlust.	- 慢性腎臓病(CKD): 多飲多尿、体重減少。
+ui	- CNI-Management: Hochwertiges Nierenfutter / Phosphatbinder, mehrere Trinkbrunnen.	- CKD管理: 高品質な腎臓療法食・リン吸着剤、複数の循環式給水器。
+ui	- Eltern nachweislich auf HCM (Herzultraschall) & PKD (Nieren) getestet.	- 親猫のHCM(心エコー)とPKD(多発性嚢胞腎)検査証明書あり。
+ui	- FLUTD / Harnröhrenverschluss (Kater-Notfall!): Häufiges erfolgloses Pressen am Klo -> SOFORT Notdienst!	- FLUTD・尿道閉塞(オス猫の緊急事態!): トイレで何度も力むのに尿が出ない -> 直ちに救急病院へ!
+ui	- FORL (Zahnresorption): Sehr schmerzhaft, äußerlich oft unsichtbar -> Dentalröntgen nötig!	- 破歯細胞性吸収病巣(FORL): 強い痛みを伴い外見では見逃されやすい -> 歯科レントゲン必須!
+ui	- HCM (Hypertrophe Kardiomyopathie): Herzwandverdickung, besonders bei BKH, Maine Coon, Ragdoll.	- 肥大型心筋症(HCM): 心筋壁が厚くなる疾患。特にブリティッシュ、メインクーン、ラグドールに多い。
+ui	- Jährliches Geriatrie-Blutbild inkl. SDMA (Niere), T4 (Schilddrüse) & Blutdruck.	- 年1回のシニア血液検査(腎臓SDMA・甲状腺T4・血圧測定を含む)。
+ui	- Kastrationspflicht (AT): Alle Katzen mit regelmäßigem Zugang ins Freie müssen kastriert werden (Ausnahme bäuerliche Zucht nur unter strengen Auflagen).	- 避妊・去勢義務(オーストリア): 外出する全ての猫は不妊手術が義務(厳格な例外を除く)。
+ui	- Katzenklo-Formel (n + 1): Anzahl Katzen + 1 Klos, offen, feines Klumpstreu, räumlich getrennt von Futter & Wasser.	- 猫トイレの公式(頭数+1): オープン型・細かい固まる砂を使い、食事と水場から離して設置。
+ui	- Keine Abgabe von Wohnungs-Kitten in Einzelhaltung.	- 室内飼い子猫の単独譲渡を行わないこと。
+ui	- Kratzen umlenken: Stabile hohe Kratzstämme an Laufwegen (nicht im Eck versteckt).	- 爪とぎの誘導: 部屋の隅ではなく動線上に安定感のある高い爪とぎを設置。
+ui	- Langsame Vergesellschaftung: Neue Katze zuerst in Ankunftszimmer, Geruchstausch, dann Gittertür mit Leckerlis.	- 段階的な対面: 新入り猫は専用部屋から始め、匂い交換後に網戸・ゲート越しでおやつを与え慣らす。
+ui	- Mikrochip & Heimtierausweis: Für EU-Reisen zwingend + Tollwutimpfung (mind. 21 Tage vor Abreise).	- マイクロチップとEUペットパスポート: EU圏内の渡航には必須(出発21日前までの狂犬病接種も)。
+ui	- Nächtliches Miauen (kognitive Dysfunktion): Kleines Nachtlicht, feste Rituale.	- 夜鳴き(認知機能不全): 小さな常夜灯と決まった生活リズムで安心感を。
+ui	- Pfotenhilfe Lochen / Arche Noah Graz / Katzenhilfe lokal.	- Pfotenhilfe Lochen / Arche Noah Graz / 地域の猫保護団体。
+ui	- TierQuarTier Wien (1220): Moderne Katzenabteilung, klare Vermittlungschecks.	- TierQuarTier ウィーン(1220): 近代的な猫舎と丁寧な譲渡審査。
+ui	- Vereinszugehörigkeit (KKÖ / ÖVEK / FIFe / DEKZV / TICA) mit Stammbaum.	- 公認団体(KKÖ / ÖVEK / FIFe / DEKZV / TICA)所属および血統書付き。
+ui	- Wiener Tierschutzverein (Tierschutzhaus Vösendorf): Kitten, Paar-Katzen & Senioren.	- ウィーン動物保護協会(フェーゼンドルフ保護施設): 子猫、ペア猫、シニア猫。
+ui	1) ZUERST IMMER MEDIZINISCH ABKLÄREN: Blasenentzündung (FLUTD), Harnsteine oder Schmerzen! 2) Zu wenig/falsche Klos (n+1 Regel!), Haubenklo, parfümiertes Streu, oder Stress/Revierkonflikt. Niemals 'Trotz'!	1) まず必ず受診して膀胱炎(FLUTD)・尿石・痛みを確認! 2) トイレ不足(n+1ルール)、カバー付きトイレ、香料砂、ストレスや縄張り葛藤が原因。嫌がらせではありません!
+ui	1. Berater & Match: Wohnung vs. Freigang, Haushalt, Allergiehinweis & Pflege -> Top-Katzenrassen.	1. アドバイザー&診断: 室内/外飼い、家族構成、アレルギー、手入れから最適な猫種を提案。
+ui	1. Lokale LLMs & Env-Keys	1. ローカルLLMと環境キー
+ui	11 offizielle Craft-Skins, 7 Flotten-Sprachen (en/de/fr/es/ja/ko/zh), lokale LLM-Discovery (Ollama/LM Studio), BYOK & Agentic DE Coop.	11種類の公式Craftスキン、7言語(en/de/fr/es/ja/ko/zh)、ローカルLLM検出(Ollama/LM Studio)、BYOK、Agentic DE連携。
+ui	1865 (Lewis Carroll) & Disney (1951)	1865年(ルイス・キャロル) & ディズニー(1951年)
+ui	1962 | Buch von Otfried Preußler & Augsburger Puppenkiste	1962年 | オトフリート・プロイスラー著・アウクスブルク人形劇
+ui	1996-2003 | Kult-Sitcom	1996-2003年 | カルト的人気シットコム
+ui	2-Katzen-Regel & Sozialverhalten	2頭飼いルールと社会行動
+ui	2-Katzen-Regel (passendes Alter & Geschlecht!), gesicherter Balkon (Katzennetz!), vertikale Catwalks, Fummelbretter, Clickertraining und tägliche aktive Spielrunden.	2頭飼い(年齢・性別の相性)、安全ネット付きベランダ、キャットウォーク、知育トイ、クリッカートレーニング、毎日の遊び時間。
+ui	2. Aktiver Provider & BYOK	2. 有効プロバイダーとBYOK
+ui	2. Enzyklopädie: 20 Katzenrassen mit Kitten- und Erwachsenen-Porträt.	2. 図鑑: 子猫・成猫の写真付き20猫種データベース。
+ui	20 Rassen	20猫種
+ui	2012-2019 | Internet-Ikone & Memes	2012-2019年 | ネットミームの象徴
+ui	24h NOTFALL	24時間救急
+ui	24h Notaufnahme, Kardiologie (HCM), Innere Medizin (CNI), Chirurgie	24時間救急外来、循環器科(HCM)、内科(CKD)、外科
+ui	24h Notfall, Innere Medizin, Dermatologie	24時間救急、内科、皮膚科
+ui	3-Uhr-Zoomies, Nachtaktivität & Dauer-Miauen	深夜3時の大運動会・夜間活動・鳴き続け
+ui	3. Coop mit Agentic DE (MCP)	3. Agentic DE連携 (MCP)
+ui	3. Züchter & Tierschutz: KKÖ/FIFe/TICA-Checks & Tierheime.	3. ブリーダー&保護猫: KKÖ/FIFe/TICA確認と保護施設。
+ui	4. Verhalten & 2-Katzen-Regel: Klo-Formel (n+1), Kratzmöbel & Gittertür.	4. 行動&2頭飼いルール: トイレ公式(n+1)、爪とぎ、対面用ゲート。
+ui	5. Medizin, Gift-Lexikon & Senioren: Lilien-Notfall, FORL, CNI, 24h-Kliniken & Versicherungen.	5. 医療・毒性事典・シニア: ユリ中毒救急、FORL、CKD、24時間病院、保険。
+ui	6. Katzi-Tagebuch, Sitter-Kalender, Rechner & Phototool.	6. 猫日記、シッター予定表、計算ツール、写真ツール。
+ui	7. AI Katzi-Berater Chat (Ctrl+J): Fragen direkt mit gebündelten Skills klären.	7. AI猫アドバイザーチャット(Ctrl+J): 内蔵スキルで直接相談。
+ui	API Key (BYOK):	APIキー (BYOK):
+ui	Abends vor dem Schlafen 15-20 Minuten intensiv jagen (Federangel), danach die Hauptmahlzeit ('Jagen -> Fressen -> Putzen -> Schlafen'). Nachts konsequent ignorieren oder zeitgesteuerten Futterautomat nutzen.	就寝前に15〜20分羽根じゃらしでしっかり狩り遊びをし、直後に主食を与える(狩り->食事->毛づくろい->睡眠)。夜間の催促は無視するか自動給餌器を活用。
+ui	Abessinier	アビシニアン
+ui	About KittyCraft	KittyCraftについて
+ui	Agria Tierversicherung	Agria ペット保険
+ui	Aktiv	活発
+ui	Aktivität:	活動量:
+ui	Akutes Nierenversagen innerhalb 24-72h - schon Pollen oder Vasenwasser!	24〜72時間以内に急性腎不全 - 花粉や花瓶の水でも危険!
+ui	Allianz / Helvetia PetCare	Allianz / Helvetia PetCare
+ui	Allow once	1回のみ許可
+ui	Alte Katzen (Senioren 11+)	シニア猫 (11歳以上)
+ui	Alte Katzen (Senioren)	シニア猫ケア
+ui	Angriffe auf menschliche Knöchel/Hände, Herunterwerfen von Gegenständen, Kahllecken (Overgrooming) oder Apathie.	人の足首や手への攻撃、物を落とす、過剰な毛づくろい(脱毛)、無気力。
+ui	Anzahl Katzen:	猫の頭数:
+ui	Anzeichen:	サイン:
+ui	Augen-Fokus	瞳フォーカス
+ui	Ausgeglichen, anhänglich, sozial - verträgt kaum Einzelhaltung.	穏やかで甘えん坊、社交的 - 単独飼育には不向き。
+ui	Auto / Settings...	自動 / 設定...
+ui	BKH-Katzen haben tatsächlich die runden 'Bäckchen', sind ruhig und souverän, wollen aber trotzdem Spielzeit und Artgenossen.	ブリティッシュショートヘアは実際に丸い頬と落ち着いた性格ですが、遊び時間や仲間も必要です。
+ui	BYOK-Key eingetragen.	BYOKキー入力済み。
+ui	Balinese	バリニーズ
+ui	Barmenia Tierkrankenversicherung	Barmenia ペット医療保険
+ui	Base URL:	ベースURL:
+ui	Bedarf: ~{kcal} kcal/Tag -> {wet} g Nassfutter ODER {dry} g Trockenfutter	必要量: 約{kcal} kcal/日 -> ウェットフード {wet} g または ドライフード {dry} g
+ui	Befund:	診断・所見:
+ui	Bengal	ベンガル
+ui	Berater & Match	アドバイザー & 診断
+ui	Bewährte Abdeckung bei stationären Klinikaufenthalten & Diagnostik.	入院治療や精密検査で実績ある補償。
+ui	Beziehung:	関係:
+ui	Bilder	画像
+ui	Bildpfad:	画像パス:
+ui	Bis:	終了日:
+ui	Britisch Kurzhaar (BKH)	ブリティッシュショートヘア
+ui	British Shorthair (BKH) Typ	ブリティッシュショートヘア系
+ui	Bundled Skills	内蔵スキル
+ui	Burma (Burmese)	バーミーズ
+ui	CMS-Gentest, HCM & Ohrenpflege; kälteempfindlich.	CMS遺伝子検査、HCM、耳ケア。寒さに弱い。
+ui	Canadian Sphynx	カナディアン・スフィンクス
+ui	Caption:	キャプション:
+ui	Chat (Ctrl+J)	チャット (Ctrl+J)
+ui	Chat Preprompt (Skills + Live Status)	チャット事前プロンプト (スキル + 状態)
+ui	Chat-Transkripte lokal speichern (.jsonl)	チャット履歴をローカル保存 (.jsonl)
+ui	Chat: AN	チャット: ON
+ui	Chat: AUS	チャット: OFF
+ui	Checkliste seriöse Zucht	優良ブリーダー確認リスト
+ui	Clear	クリア
+ui	Clown unter den Katzen, schläft gern unter der Decke.	猫界の道化師。布団の中で眠るのが大好き。
+ui	Command Palette	コマンドパレット
+ui	Command Palette... (Ctrl+K)	コマンドパレット... (Ctrl+K)
+ui	Command: {cmd}	コマンド: {cmd}
+ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - ズームを100%にリセット
+ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - ズームを100%に戻す
+ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - 猫アドバイザーチャットドック
+ui	Ctrl+J - Katzi-Berater Chat Dock ein-/ausblenden	Ctrl+J - 猫アドバイザーチャットの表示切替
+ui	Ctrl+K - Command Palette	Ctrl+K - コマンドパレット
+ui	Ctrl+Mausrad / Ctrl+= / Ctrl+- - UI Zoom rein/raus	Ctrl+ホイール / Ctrl+= / Ctrl+- - UIズーム拡大・縮小
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- - Zoom In / Out	Ctrl+ホイール / Ctrl+= / Ctrl+- - ズーム拡大 / 縮小
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- / Klick = Reset 100%	Ctrl+ホイール / Ctrl+= / Ctrl+- / クリック = 100%に戻す
+ui	Datei...	ファイル...
+ui	Datum:	日付:
+ui	Denke nach...	考え中...
+ui	Deny	拒否
+ui	Der gestiefelte Kater (Puss in Boots)	長ぐつをはいたネコ
+ui	Der hyperaktive, sprechende kleine Kater in grüner Latzhose, der den alten Pettersson auf Trab hält und Pfannkuchentorte feiert.	緑のオーバーオールを着た元気でおしゃべりな子猫。ペットソンじいさんを振り回しパンケーキが大好き。
+ui	Der mutige, kluge Kater aus Holleschitz, der sprechen lernt, in Stiefeln in die Welt zieht und den Kindern im deutschsprachigen Raum ans Herz wuchs.	言葉を覚えて長靴で旅に出る勇敢で賢い黒猫。ドイツ語圏の子どもたちに愛され続ける名作。
+ui	Der sarkastische, Lasagne-liebende Kater, der Montage hasst und seinen Besitzer Jon charmant im Griff hat.	月曜日が嫌いでラザニアが大好きな皮肉屋の茶トラ猫。飼い主ジョンを巧みに操る。
+ui	Devon Rex	デボンレックス
+ui	Dichtes Plüsch-Kurzhaar (Blue, Lilac, Silver Tabby)	密でぬいぐるみのような短毛(ブルー、ライラック、シルバータビー)
+ui	Die goldenen Regeln	猫暮らしの黄金ルール
+ui	Du	あなた
+ui	EUR:	EUR:
+ui	Echte Katzen haben enormen Jagdtrieb: Wohnungskatzen brauchen tägliche Jagdspiele mit Federangel + Futter-Beute am Ende, sonst jagen sie nachts menschliche Füße.	本物の猫には強い狩猟本能があります。室内猫は毎日猫じゃらしで遊び最後にご褒美を与えないと、夜に人の足を狙います。
+ui	Edit	編集
+ui	Ein in eine schwarze Katze verwandelter Hexenmeister mit Weltherrschaftsfantasien und spitzer Zunge.	黒猫に変えられた魔法使い。世界征服を夢見る毒舌キャラ。
+ui	Einstellungen speichern	設定を保存
+ui	Einstellungen: Darstellung, Skins, Sprache & LLM	設定: 外観・スキン・言語・LLM
+ui	Eintrag speichern	記録を保存
+ui	Einzelhaltung einer jungen Katze in einer reizarmen Wohnung ohne Kletter- und Jagdmöglichkeiten.	上下運動や狩り遊びのない刺激の少ない部屋での若い猫の単独飼育。
+ui	Empfohlene Katzenklos (n + 1): {count} Klos	推奨トイレ数 (n + 1): {count} 個
+ui	Energie, Zoomies & Auslastung	運動量・大運動会・発散
+ui	Energie: {energy}/5 | Stimmfreude: {vocal}/5	活動量: {energy}/5 | 鳴きやすさ: {vocal}/5
+ui	Eng anliegendes Point-Kurzhaar	滑らかで密着したポイント短毛
+ui	Entspricht ca. {years} Menschenjahren	人間の年齢で約 {years} 歳相当
+ui	Env-Key automatisch erkannt (leer lassen ok).	環境変数キーを自動検出しました(空欄でOK)。
+ui	Environment API-Keys:	環境変数APIキー:
+ui	Enzyklopädie (20 Rassen)	猫種図鑑 (20種)
+ui	Erbrechen, Durchfall, Nierenrisiko.	嘔吐、下痢、腎障害のリスク。
+ui	Erhöhter Fell-/Pflegeaufwand	被毛の手入れ負担がやや高い
+ui	Erwachsen	成猫
+ui	Europa / Österreich	ヨーロッパ / オーストリア
+ui	Europäisch Kurzhaar (Hauskatze)	ヨーロピアンショートヘア(雑種・家猫)
+ui	Exotic Shorthair / Rote Hauskatze (Foto: BKH)	エキゾチックショートヘア / 茶トラ(写真: ブリティッシュ)
+ui	Extra System-Hinweis:	追加システム指示:
+ui	Extrem gesprächig, sozial, hasst Alleinsein, sehr anhänglich.	とてもおしゃべりで社交的。留守番が苦手で甘えん坊。
+ui	Extrem verschmust, sucht Wärme, verspielt und menschenfixiert.	非常に甘えん坊で暖かい場所が大好き。人懐っこく活発。
+ui	F1 - Handbuch & Kurzanleitung	F1 - マニュアル・クイックスタート
+ui	F1 - Handbuch & Kurzanleitung öffnen/schließen	F1 - マニュアル・クイックスタートを開閉
+ui	Familie mit Kindern	子どもがいる家庭
+ui	Fauchen, Jagen, Kämpfe mit Fellflug, Mobbing am Katzenklo ('Klomobbing') nach Einzug einer neuen Katze.	新入り猫を迎えた後のシャー威嚇、追いかけ回し、ケンカ、トイレでの待ち伏せ。
+ui	Fehler: {err}	エラー: {err}
+ui	Fell: {coat} (Pflege {grooming}/5)	被毛: {coat} (手入れ {grooming}/5)
+ui	File	ファイル
+ui	Findus (Pettersson & Findus)	フィンダス (ペットソンとフィンダス)
+ui	Foto gespeichert.	写真を保存しました。
+ui	Foto-Metadaten speichern	写真メタデータを保存
+ui	Frage zu Katze, Rasse, Lilien-Notfall, Klo-Regel...	猫種、ユリ中毒、トイレルールなどを質問...
+ui	Frankreich	フランス
+ui	Frankreich / Myanmar	フランス / ミャンマー
+ui	Freie Tierarztwahl, bis zu 100% GOT-Erstattung im Premium-Tarif.	動物病院の自由選択、プレミアムプランで最大100%補償。
+ui	Freigang / Garten	外飼い / 庭付き
+ui	Freigang nur in sehr verkehrsarmer Lage, erst nach Kastration, Chip + TASSO/Animaldata-Registrierung, vollständiger Impfung (inkl. FeLV/Tollwut) -- oder sicher eingezäunter Garten / vernetzter Balkon! Kippfenster IMMER mit Kippfensterschutz sichern!	外出は交通量の極めて少ない環境で、不妊手術・マイクロチップ登録・完全ワクチン(FeLV/狂犬病)後のみ。または脱走防止の庭・ネット付きベランダを! 内倒し窓は必ずガード装着!
+ui	Freigänger-Gefahren, Straßenverkehr & Kastrationspflicht	外飼いの危険・交通事故・不妊手術義務
+ui	Freundlich, klettert hervorragend, liebt gesicherten Balkon/Garten.	温厚で木登りが得意。安全なベランダや庭が大好き。
+ui	Futter-, Klo- & Altersrechner	食事量・トイレ数・年齢計算機
+ui	Futterration, Katzenklo-Formel (n+1), Menschenjahre & Foto-Archiv.	食事量、トイレ公式(n+1)、人間年齢換算、写真アーカイブ。
+ui	Für ungesicherten Freigang ungeeignet	無管理の外出には不向き
+ui	Fütterung & Hinweise:	給餌と注意点:
+ui	GSD-IV Gentest, HCM & PK-Defizienz beim Züchter abfragen.	ブリーダーにGSD-IV遺伝子検査・HCM・PK欠損症を確認。
+ui	Garfield	ガーフィールド
+ui	Gegenüber Hunden oft zurückhaltend	犬に対しては控えめなことが多い
+ui	Gemini Modelle:	Geminiモデル:
+ui	Genau so quirlig sind echte junge EKH-Kitten! Deshalb immer die 2-Katzen-Regel beachten -- ein einzelnes Kitten treibt Menschen allein in den Wahnsinn.	本物の子猫も負けずにやんちゃです! 2頭飼いルールを大切に -- 1匹だけだと飼い主がヘトヘトになります。
+ui	Generell sehr gesund; Fel-d1 Allergengehalt oft etwas niedriger.	全般的に非常に丈夫。アレルゲンFel-d1がやや少なめな傾向。
+ui	Gespeichert.	保存しました。
+ui	Gespielt von imposanten Maine-Coon-Katzen -- sanfte Riesen mit Luchs-Pinseln an den Ohren.	堂々たるメインクーンが演じる -- 耳にリンクスティップを持つ穏やかな巨人。
+ui	Gesundheit: {health}	健康・注意点: {health}
+ui	Gesundheitsgeprüfte Linien	健康検査済みの血統
+ui	Getigerte Europäisch Kurzhaar (EKH)	キジトラ・ヨーロピアンショートヘア
+ui	Gewicht (kg):	体重 (kg):
+ui	Gewicht, Stimmung, Pflege & Katzensitter-Betreuung lokal in SQLite speichern.	体重・気分・ケア・シッター予定をローカルSQLiteに保存。
+ui	Gift-Lexikon & Notfall-Check	毒性事典 & 緊急チェック
+ui	Gift-Lexikon (Lilien!)	毒性事典 (ユリ注意!)
+ui	Glattes, sehr kurzes Fell in vielen Farben	滑らかで非常に短い被毛(多彩なカラー)
+ui	Glänzendes Rosetten- oder Marmor-Kurzhaar	光沢のあるロゼットまたはマーブル柄の短毛
+ui	Grinsekatze (Cheshire Cat -- Alice im Wunderland)	チェシャ猫 (不思議の国のアリス)
+ui	Großbritannien	イギリス
+ui	Grumpy Cat (Tardar Sauce)	グランピー・キャット (ターダー・ソース)
+ui	Grund:	受診理由:
+ui	HCM & PKD testen lassen.	HCMとPKDの検査を推奨。
+ui	HCM & PKD testen lassen; oft verträglicher bei leichter Allergie.	HCM・PKD検査を推奨。軽度のアレルギーでも比較的相性が良いことが多い。
+ui	HCM & Taubheits-Check bei überwiegend weißen Linien.	白毛が多い系統ではHCMと聴覚チェックを実施。
+ui	HCM, Hüftdysplasie (HD), SMA & PKD; braucht viel Platz & große Klos.	HCM・股関節形成不全(HD)・SMA・PKDに注意。広い空間と大型トイレが必要。
+ui	HCM-Gentest & Herzschall wichtig; reine Wohnungshaltung empfohlen.	HCM遺伝子検査と心エコーが重要。完全室内飼いを推奨。
+ui	HCM-Schall & PKD-Test bei Zucht; neigt zu Übergewicht.	繁殖時のHCMエコー・PKD検査が重要。肥満になりやすい。
+ui	HOCH	高
+ui	HOCH (Schlafmangel)	高 (睡眠不足)
+ui	HOCH (Verletzungs- & Stressrisiko)	高 (怪我・ストレスリスク)
+ui	Haarlos mit feinem Pfirsichflaum	無毛(桃のような産毛)
+ui	Halblanghaar mit blauen Augen (Point-Variante der Sibirischen)	青い瞳のセミロング(サイベリアンのポイント種)
+ui	Halblanghaar ohne dichte Unterwolle, weiße Pfoten	密な下毛のないセミロング、白い靴下模様の足先
+ui	Haltung:	飼育環境:
+ui	Handbuch & Kurzanleitung (F1)...	マニュアル & クイックスタート (F1)...
+ui	Haushalt:	家族構成:
+ui	Heilige Birma	バーマン
+ui	Help	ヘルプ
+ui	Herkunft: {origin} | Gewicht: {weight} | Lebenserwartung: {lifespan} J.	原産: {origin} | 体重: {weight} | 平均寿命: {lifespan} 年
+ui	Hermines eigensinniger, hochintelligenter Kater, der als Einziger sofort erkennt, dass Krätze kein normales Haustier ist.	ハーマイオニーの賢く頑固な猫。スキャバーズが普通のペットではないと真っ先に見抜く。
+ui	Herzrasen, Unruhe, Erbrechen, Krämpfe (Theobromin).	頻脈、落ち着きのなさ、嘔吐、けいれん(テオブロミン中毒)。
+ui	Hinweis: Chat sendet App-Daten an {provider}.	注意: チャットはアプリデータを {provider} に送信します。
+ui	Hochaktiv, sehr intelligent, fordert Beschäftigung & Kletterwände.	非常に活発で賢く、キャットウォークや十分な遊びが必須。
+ui	Hofheim am Taunus	ホーフハイム・アム・タウヌス
+ui	Hohe Unfallrate an Straßen, Revierkämpfe (FIV/FeLV-Übertragung), Giftköder/Schneckenkorn, Kippfenster-Fallen.	交通事故、縄張り争い(FIV/FeLV感染)、毒餌・ナメクジ駆除剤、内倒し窓での挟み込み。
+ui	Hoher Bewegungsdrang - Wohnung ohne Freigang/Catwalk kritisch	運動欲求が高く、キャットウォークのない室内環境は不向き
+ui	Hypokaliämie-Test & Diabetes-Prävention (Gewicht).	低カリウム血症検査と糖尿病予防(体重管理)。
+ui	Hämolyse (Blutarmut), blasse Schleimhäute, Schwäche.	溶血性貧血、歯茎の蒼白、衰弱。
+ui	Ihr 'Grumpy'-Gesicht entstand durch Kleinwuchs und Unterbiss -- niemals gezielt nach genetischen Fehlbildungen (Qualzucht!) suchen.	不機嫌顔は小人症と受け口によるもの -- 遺伝的奇形を狙った無理な繁殖は絶対に避けましょう。
+ui	Ihr permanent grimmiger Blick machte sie weltberühmt -- dabei war Tardar Sauce im echten Leben eine sanfte, freundliche Hauskatze.	不機嫌な表情で世界的スターに -- 実生活のターダー・ソースはとても穏やかで優しい家猫でした。
+ui	Impfpass & Chip-Registrierung	ワクチン手帳とマイクロチップ登録
+ui	Impfplan (Katze)	ワクチン接種スケジュール (猫)
+ui	Intelligent, leise, gegenüber Fremden scheu, bindet sich stark.	賢く静か。見知らぬ人には人見知りだが飼い主に深く懐く。
+ui	Iran / Großbritannien	イラン / イギリス
+ui	Jetzt scannen	今すぐスキャン
+ui	Kanada	カナダ
+ui	Kartäuser (Chartreux)	シャルトリュー
+ui	Kaschmirartiges Halblanghaar (weiß mit Farbzeichnung)	カシミヤのようなセミロング(白地にポイント模様)
+ui	Kater Mikesch	黒猫ミケシュ
+ui	Katze	猫メニュー
+ui	Katze rast um 3 Uhr morgens über das Bett, kratzt an der Schlafzimmertür oder schreit nach Futter.	午前3時にベッドを疾走、寝室のドアを引っ掻く、ご飯を求めて鳴き続ける。
+ui	Katze zerlegt die neue Couch-Ecke oder Türrahmen statt den kleinen wackeligen Kratzbaum.	小さくてグラつく爪とぎを無視して、新品ソファの角やドア枠をボロボロにする。
+ui	Katzen in Medien & Film	メディア・映画の名猫
+ui	Katzen in Medien, Film & Popkultur	メディア・映画・ポップカルチャーの猫たち
+ui	Katzen sind Meister der Manipulation beim Betteln -- konsequente Futterzeiten statt Nachgeben halten sie gesund.	猫はおねだりの天才です -- 折れずに決まった給餌時間を守ることが健康につながります。
+ui	Katzen sind dämmerungsaktiv und tagsüber in reiner Wohnungshaltung oft unausgelastet. Wer um 4 Uhr aufsteht und füttert, trainiert die Katze perfekt auf frühes Wecken!	猫は薄明薄暮性で日中に運動不足になりがち。朝4時に起きて餌をあげると早朝起こしを学習してしまいます!
+ui	Katzen sind territoriale Tiere -- einfach 'zusammensetzen und machen lassen' endet oft in monatelanger Feindschaft!	猫は縄張り意識が強い動物 -- いきなり対面させると何ヶ月も不仲になることがあります!
+ui	Katzen- & Kitten-Berater	猫・子猫アドバイザー
+ui	Katzen-Berater & Match	猫アドバイザー & 品種診断
+ui	Katzen-Enzyklopädie (20 Rassen)	猫種図鑑 (20品種)
+ui	Katzen-Probleme ohne Beschönigung	猫の困りごと・リアル対策
+ui	Katzen-Versicherungen (OP & Voll)	ペット保険 (手術 & フル補償)
+ui	Katzenjahre:	猫の年齢:
+ui	Katzenmedizin, Ultraschall, Chirurgie	猫医療、超音波検査、外科
+ui	Katzenname:	猫の名前:
+ui	Katzensitter-Kalender	キャットシッター予定表
+ui	Katzi-Berater Chat	猫アドバイザーチャット
+ui	Katzi-Phototool	猫フォトツール
+ui	Katzi-Tagebuch & Sitter	猫日記 & シッター
+ui	Katzi-Tagebuch & Sitter-Kalender	猫日記 & シッター予定表
+ui	Kein API-Key gefunden - bitte BYOK eingeben oder Env-Key setzen.	APIキーが見つかりません - BYOKを入力するか環境変数を設定してください。
+ui	Kein Höchstaufnahmealter, lebenslange Deckung, Zahn/FORL je nach Tarif.	加入年齢上限なし、終身補償、プランにより歯科/FORL対応。
+ui	Keyboard Shortcuts	キーボードショートカット
+ui	Keyboard Shortcuts...	キーボードショートカット...
+ui	Kinderfreundlich & geduldig	子どもに優しく忍耐強い
+ui	Kitten	子猫
+ui	Kitten- & Erwachsenen-Porträt, Charakter, Fellpflege & Erbkrankheiten.	子猫・成猫の写真、性格、被毛ケア、遺伝性疾患を解説。
+ui	Kitten-Pastell	子猫パステル
+ui	KittyCraft Handbuch, Docs & Bundled Skills	KittyCraft マニュアル・資料・内蔵スキル
+ui	KittyCraft bringt einen vollständigen stdio MCP-Server mit (Tools + Bundled Skills als MCP Resources). In Antigravity / Claude / Cursor ist kein separater API-Key nötig:	KittyCraftにはstdio MCPサーバー(ツール＋内蔵スキルリソース)を同梱。Antigravity / Claude / Cursorでは別途APIキー不要です:
+ui	Kletterfreudig, wasserliebend, sozial, verspielt bis ins Alter.	木登りと水遊びが好き。社交的で高齢まで遊び好き。
+ui	Klicke ein Modell zum Auswählen:	モデルをクリックして選択:
+ui	Klinik:	病院:
+ui	Kommt bei langsamer Gewöhnung gut mit Hunden klar	ゆっくり慣らせば犬とも仲良くできる
+ui	Kranken- & OP-Schutz	通院・手術補償
+ui	Kratzbaum & Catwalks	キャットタワー & キャットウォーク
+ui	Kratzen an Sofas, Tapeten & Türen	ソファ・壁紙・ドアでの爪とぎ
+ui	Kratzen ist Krallenpflege UND Reviermarkierung an zentralen Durchgangsorten. Billige, wackelige Kratzbäume sind zu kurz zum Strecken und werden ignoriert.	爪とぎは爪のケアと通り道でのマーキング。低くてグラつく爪とぎは体を伸ばせず無視されます。
+ui	Krummbein (Crookshanks -- Harry Potter)	クルックシャンクス (ハリー・ポッター)
+ui	Kurz gewelltes Lockenfell	短く波打つ巻き毛
+ui	Kurzanleitung	クイックスタート
+ui	Kurzhaar (Tiger, Schwarz-Weiß, Glückskatze, Rot)	短毛(キジトラ、ハチワレ、三毛、茶トラ)
+ui	LEBENSGEFAHR	命の危険
+ui	LEBENSGEFAHR (EXTREM TOXISCH)	命の危険 (猛毒)
+ui	LLM & Chat-Einstellungen...	LLM & チャット設定...
+ui	LLM & Settings	LLM & 設定
+ui	LMU Kleintiermedizinische Klinik	LMU 小動物医療クリニック
+ui	Langes seidiges Fell mit viel Unterwolle	豊かな下毛を持つ絹のような長毛
+ui	Langeweile & Frust in reiner Wohnungshaltung	完全室内飼いでの退屈とストレス
+ui	Langhaar mit Halskrause & Luchspinseln	首の飾り毛とリンクスティップのある長毛
+ui	Langhaar mit Kragen und Schneeschuh-Pfoten	襟巻き状の飾り毛と雪靴のような足先の長毛
+ui	Langsame Zusammenführung mit Gittertür (Geruchstausch, gemeinsames Füttern mit Abstand am Gitter, erst öffnen wenn beide entspannt sind). Ausreichend Klos, erhöhte Catwalks und getrennte Futterplätze schaffen.	脱走防止ゲートを使った段階的対面(匂い交換、距離を取って同時給餌、双方が落ち着いてから開放)。トイレ増設・上下動線・別々の食事場所を用意。
+ui	Lassie Katzenversicherung	Lassie 猫保険
+ui	Leichte Katzenhaar-Allergie	軽度の猫アレルギーあり
+ui	Leise, treu, beobachtet gern, sanft im Umgang.	静かで忠実、観察好きで穏やかな性格。
+ui	License: MIT OR Apache-2.0	ライセンス: MIT OR Apache-2.0
+ui	Lilien (Lilium / Taglilie / Blumenvase)	ユリ類 (テッポウユリ・キスゲ・花瓶の水)
+ui	Lilien, Paracetamol, Teebaumöl, Pflanzen & Lebensmittel sofort prüfen.	ユリ、アセトアミノフェン、ティーツリー油、植物・食品の毒性を即確認。
+ui	Lokal - kein API-Key erforderlich.	ローカル - APIキー不要。
+ui	Lösung & Management: {solution}	対策と管理: {solution}
+ui	MITTEL	中
+ui	MITTEL (Alltagskonflikt)	中 (日常の困りごと)
+ui	MITTEL BIS HOCH	中〜高
+ui	Mag eher ruhige Haushalte ohne Trubel	静かで落ち着いた家庭を好む
+ui	Maine Coon	メインクーン
+ui	Maine Coons brauchen XXL-Kratzbäume, riesige Katzentoiletten und regelmäßige HCM-Herzschall-Vorsorge beim Kardiologen.	メインクーンにはXXLキャットタワー、特大トイレ、定期的な循環器科でのHCM心エコー検査が必要です。
+ui	Maul vorsichtig ausspülen, bei Atemnot Tierarzt.	口を優しくすすぎ、呼吸困難があればすぐ受診。
+ui	Max	最大化
+ui	Max. Fellpflege (1-5):	被毛ケア上限 (1-5):
+ui	Maximale Tool-Runden (6) erreicht.	ツール実行の上限回数(6回)に達しました。
+ui	Medizin, Spitäler & Vers.	医療・病院・保険
+ui	Medizin, Tierspitäler & Versicherung	医療・動物病院・ペット保険
+ui	Miau! Ich bin der KittyCraft-Berater (mit Katzen-Skill). Frag mich z.B.:\n- 'Welche Katze passt zu einer ruhigen Wohnung bei Senioren?'\n- 'Meine Katze hat an einer Lilie geknabbert - was tun?'\n- 'Wie funktioniert die 2-Katzen-Regel & die n+1 Klo-Regel?'	にゃあ! KittyCraft猫アドバイザーです(専門スキル搭載)。例えば聞いてみてください:\n- 'シニアの静かなマンションに合う猫種は?'\n- '猫がユリをかじってしまったらどうすればいい?'\n- '2頭飼いルールとトイレn+1の法則とは?'
+ui	Mit Hund	犬と同居
+ui	Model:	モデル:
+ui	Monstera / Dieffenbachia / Weihnachtsstern	モンステラ / ディフェンバキア / ポインセチア
+ui	Mrs. Norris & Filmkater-Riesen (Maine Coon)	ミセス・ノリスと映画の大型猫 (メインクーン)
+ui	Myanmar / Großbritannien	ミャンマー / イギリス
+ui	Märchen & Shrek-Filme (ab 2004)	童話 & シュレック映画 (2004年〜)
+ui	München	ミュンヘン
+ui	Neu: Tagebuch / Sitter	新規: 日記 / シッター
+ui	Neugierig, athletisch, klettert hoch, braucht viel Interaktion.	好奇心旺盛で運動神経抜群。高い場所が好きで多くの関わりが必要。
+ui	Neva Masquerade	ネヴァマスカレード
+ui	Nieren-, Herz- & Gelenk-Vorsorge	腎臓・心臓・関節の予防ケア
+ui	Nierendiät (CNI), Arthrose-Hilfen, Hyperthyreose & Demenz-Nachtlicht.	腎臓療法食(CKD)、関節炎サポート、甲状腺機能亢進症、認知症の常夜灯。
+ui	Nierenwerte (PKD/CNI) & HCM regelmäßig kontrollieren.	腎臓値(PKD/CKD)とHCMを定期的に検査。
+ui	Normal	通常
+ui	Norwegen	ノルウェー
+ui	Norwegische Waldkatze	ノルウェージャンフォレストキャット
+ui	Notdienst, Zahnheilkunde (FORL-Dentalröntgen), Orthopädie	救急診療、歯科(FORL歯科レントゲン)、整形外科
+ui	Notfall-Kliniken & Überweisungsspitäler	救急動物病院・二次診療センター
+ui	Notizen:	メモ:
+ui	Nur Zucht mit freier Nase wählen! PKD-Gentest zwingend.	鼻筋の通ったドールフェイス系統のみ選ぶこと! PKD遺伝子検査必須。
+ui	Nutzt gesicherten Garten oder Freigang optimal	安全な庭や外環境をしっかり楽しめる
+ui	OFFLINE	オフライン
+ui	ONLINE ({count} Modelle)	オンライン ({count} モデル)
+ui	OP & Krankenschutz	手術・疾病補償
+ui	OP & Vollversicherung	手術・フル補償保険
+ui	Oft geringerer Fel-d1-Gehalt (trotzdem vorher testen!)	アレルゲンFel-d1が少なめな傾向(事前確認は必須!)
+ui	Onkologie, Kardiologie, Intensivmedizin	腫瘍科、循環器科、集中治療
+ui	Orientalen und Siamkatzen reden tatsächlich fast ununterbrochen mit ihren Menschen -- extrem sozial, niemals allein halten!	オリエンタルやシャムは本当に飼い主とずっとおしゃべりします -- 非常に社交的なので単独飼育は避けましょう!
+ui	Orientalisch Kurzhaar	オリエンタルショートヘア
+ui	PRA, PK-Defizienz & Zahnfleisch-Entzündungen prüfen.	PRA、PK欠損症、歯肉炎をチェック。
+ui	PRA-Test & Zähne; Paarhaltung dringend empfohlen.	PRA検査と歯のケア。2頭飼いを強く推奨。
+ui	PRA-b, PK-Defizienz & HCM testen; nicht für ruhige Kleinstwohnung.	PRA-b・PK欠損症・HCM検査を推奨。静かな狭い部屋には不向き。
+ui	Paracetamol / Ibuprofen / Aspirin	アセトアミノフェン / イブプロフェン / アスピリン
+ui	Patellaluxation & Harnsteine (FLUTD) im Blick behalten.	膝蓋骨脱臼と尿石(FLUTD)に注意。
+ui	Perser (mit Nase / Doll-Face)	ペルシャ (ドールフェイス/鼻あり)
+ui	Perserkatze (flaches Gesicht)	ペルシャ猫 (平坦な顔立ち)
+ui	Port 1234 nicht aktiv ({err})	ポート1234は応答なし ({err})
+ui	Preset:	プリセット:
+ui	Presets:	プリセット:
+ui	Probleme (Unsauberkeit & Co.)	困りごと (粗相・行動)
+ui	Project Files & Docs (Skills)...	プロジェクト資料 & スキル...
+ui	Pure-Rust ArtCraft Workstation für Katzen- & Kitten-Beratung, Enzyklopädie (Kitten + Erwachsen), Gift-Lexikon, Recht/Impfungen, Senioren, Katzi-Tagebuch, Sitter-Kalender & Phototool.	Pure-Rust ArtCraftワークステーション: 猫・子猫相談、図鑑(子猫+成猫)、毒性事典、法律/ワクチン、シニア、猫日記、シッター予定表、フォトツール。
+ui	Quit	終了
+ui	Ragdoll	ラグドール
+ui	Realitäts-Check: {check}	リアリティチェック: {check}
+ui	Realitäts-Check: Übergewicht ist bei echten Katzen KEIN lustiger Charakterzug -- Adipositas führt zu Diabetes, Arthrose und Fettleber! Zwiebeln & Knoblauch in Lasagne sind zudem giftig.	現実チェック: 本物の猫の肥満は可愛い個性ではなく糖尿病・関節炎・脂肪肝の原因! ラザニアの玉ねぎ・ニンニクも猛毒です。
+ui	Rechner & Katzi-Phototool	計算機 & 猫フォトツール
+ui	Rechner & Phototool	計算機 & フォト
+ui	Recht & Impfungen	法律 & ワクチン
+ui	Recht, Kastration & Impfplan	法律・不妊手術・ワクチン計画
+ui	Rechtliches (Österreich / DACH)	法律の基礎 (オーストリア / DACH)
+ui	Redet viel, spielt begeistert, braucht kätzische Gesellschaft.	よく鳴いて熱心に遊ぶ。猫の仲間が必要。
+ui	Reset Layout	レイアウトをリセット
+ui	Reset Zoom 100% (Ctrl+0)	ズーム100%リセット (Ctrl+0)
+ui	Retry	再試行
+ui	Revier, Klos (n+1) & Sicherheit	縄張り・トイレ(n+1)・安全
+ui	Revieraggression & missglückte Zusammenführung	縄張り攻撃・多頭飼育の対面失敗
+ui	Robust, anpassungsfähig, neugierig, sehr unterschiedliche Charaktere.	丈夫で適応力が高く好奇心旺盛。個性はさまざま。
+ui	Rote Tabby / Abessinier-Typ	茶トラ / アビシニアン系
+ui	Ruhig	穏やか
+ui	Ruhig, gelassen, freundlich, nicht aufdringlich - ideal für Wohnungen.	穏やかで落ち着きがあり控えめ - マンション暮らしに最適。
+ui	Ruhiges, angenehmes Temperament für Senioren	シニア世代にぴったりの穏やかな性格
+ui	Russisch Blau	ロシアンブルー
+ui	Russisch Blau / Graue Hauskatze	ロシアンブルー / グレーの猫
+ui	Russland	ロシア
+ui	SEHR HOCH	非常に高い
+ui	SEHR HOCH (Lebensgefahr)	非常に高い (命の危険)
+ui	SEHR HOCH (häufigster Abgabegrund)	非常に高い (飼育放棄の最多理由)
+ui	SOFORT Tierarzt! Niemals Human-Schmerzmittel geben.	直ちに動物病院へ! 人間用の鎮痛剤は絶対に与えないこと。
+ui	SOFORT Tierklinik/Notdienst! Jede Minute zählt.	直ちに救急動物病院へ! 1分1秒を争います。
+ui	Salem Saberhagen (Sabrina)	セーラム・セーバーヘイゲン (サブリナ)
+ui	Sanft, ausgeglichen, verspielt, liebt Familienanschluss.	優しく穏やかで遊び好き。家族と過ごすのが大好き。
+ui	Sanftmütig, extrem menschenbezogen, entspannt beim Hochheben.	温厚で非常に人懐っこく、抱っこされると体を預ける。
+ui	Satinweiches Kurzhaar (Braun, Blau, Champagner)	サテンのような短毛(ブラウン、ブルー、シャンパン)
+ui	Scanne...	スキャン中...
+ui	Schleimhautreizung, Speicheln, Schluckbeschwerden.	粘膜の炎症、よだれ、嚥下困難。
+ui	Schokolade / Koffein	チョコレート / カフェイン
+ui	Schreib-Aktion bestätigen: {name}	書き込み操作の確認: {name}
+ui	Schwarze Bombay / EKH (Foto: Oriental Shorthair)	黒ボンベイ / 家猫 (写真: オリエンタル)
+ui	Schwarze Hauskatze (Foto: Burma)	黒猫 (写真: バーミーズ)
+ui	Schwarze Katzen haben es im Tierheim statistisch am schwersten ('Black Cat Syndrome') -- dabei sind sie genauso wunderbare, soziale Gefährten!	黒猫は保護施設で最も譲渡されにくい傾向('ブラックキャット症候群')がありますが、同じくらい素晴らしい相棒です!
+ui	Schwertschwingender Charmeur mit dem legendären Kulleraugen-Blick, der jeden Gegner weichkocht.	剣を振るう伊達男。伝説のうるうる瞳でどんな相手も骨抜きにする。
+ui	Score {score}	スコア {score}
+ui	Sehr aktiv & fordernd	非常に活発で手がかかる
+ui	Sehr gut für reine Wohnungshaltung geeignet	完全室内飼いに非常に適している
+ui	Sehr robust (genetische Vielfalt); im Alter FORL und CNI beachten.	遺伝的多様性が高く非常に丈夫。老齢期はFORLとCKDに注意。
+ui	Sehr ruhig, wohnungsliebend, braucht tägliches Kämmen.	とても穏やかで室内好き。毎日のブラッシングが必須。
+ui	Seidiges Halblanghaar (Colorpoint, Bicolour, Mitted)	絹のようなセミロング(カラーポイント、バイカラー、ミテッド)
+ui	Seidiges Halblanghaar ohne Unterwolle	下毛のない絹のようなセミロング
+ui	Seit über 80 Jahren auf endloser, slapstick-reicher Jagd nach Maus Jerry -- gewann 7 Oscars.	80年以上ジェリーを追い続けるドタバタ名作 -- アカデミー賞7回受賞。
+ui	Selbstbewusst, liebt Wasser & hohe Kratzbäume.	自信に満ち、水遊びと高いキャットタワーが大好き。
+ui	Senden	送信
+ui	Senioren	シニア世帯
+ui	Senioren-Vorsorge ab 10 Jahren	10歳からのシニア予防ケア
+ui	Seriöse Kitten-Aufzucht	誠実な子猫の育成
+ui	Seriöse Vereine (FIFe, TICA, KKÖ), Tierheime & Red-Flags gegen Vermehrer.	公認団体(FIFe, TICA, KKÖ)、保護施設、悪質繁殖の見分け方。
+ui	Siamkatze	シャム猫
+ui	Sibirische Katze	サイベリアン
+ui	Silbrig schimmerndes Doppelfell (Blaugrau)	銀色に輝くダブルコート(ブルーグレー)
+ui	Single / Paar	単身 / カップル
+ui	Sitter-Termin gespeichert.	シッター予定を保存しました。
+ui	Sitter-Termin speichern	シッター予定を保存
+ui	Sitter:	シッター:
+ui	Snowshoe-Mischling (Foto: Heilige Birma)	スノーシューミックス (写真: バーマン)
+ui	Sofort Urinprobe beim Tierarzt! Dann: n+1 große offene Klos, feines geruchloses Bentonit-Streu, 2x täglich reinigen, betroffene Stellen mit Enzymreiniger (z.B. Biodor) entduften, Kastration bei unkastrierten Tieren.	すぐ動物病院で尿検査! 次に: n+1個の大型オープントイレ、無香料の細かい鉱物砂、1日2回掃除、酵素クリーナーで消臭、未手術なら不妊手術を。
+ui	Sofortmaßnahme: {action}	応急処置: {action}
+ui	Sonnenfenster	日だまり窓辺
+ui	Speicheln, Taumeln, Zittern, Lebertoxizität.	よだれ、ふらつき、震え、肝毒性。
+ui	Sprache / Locale (7 Fleet Locales):	言語 / ロケール (7言語):
+ui	Stabiler, deckenhoher Kratzbaum + hohe Sisal-Kratzbretter direkt an den bevorzugten Laufwegen (neben dem Sofa!). Niemals mit Wasser besprühen -- stattdessen freundlich umsetzen und am Kratzbaum loben.	天井突っ張り式の頑丈なキャットタワーと背の高い麻製爪とぎを動線上(ソファ横!)に設置。水スプレーは厳禁 -- 優しく移動させ褒めましょう。
+ui	Stimmung:	気分:
+ui	Stubenreinheit, Kratzmöbel, Gittertür-Vergesellschaftung & Clickertraining.	トイレしつけ、爪とぎ家具、ゲート対面、クリッカートレーニング。
+ui	Substanz / Pflanze:	物質 / 植物:
+ui	Suche lokale Modelle und Environment-Keys...	ローカルモデルと環境キーを検索中...
+ui	Suche:	検索:
+ui	Symptome: {symptoms}	症状: {symptoms}
+ui	Tagebuch-Eintrag	日記エントリー
+ui	Tagebuch-Eintrag gespeichert.	日記を保存しました。
+ui	Talgpflege/Ohren reinigen, Sonnenschutz, HCM-Schall; NICHT frei von Allergenen!	皮脂・耳ケア、日焼け対策、HCMエコー。アレルゲンフリーではありません!
+ui	Tastenkürzel	ショートカット
+ui	Teebaumöl & ätherische Öle (Diffuser)	ティーツリー油・精油 (ディフューザー)
+ui	Test fehlgeschlagen: {err}	テスト失敗: {err}
+ui	Teste...	テスト中...
+ui	Thailand	タイ
+ui	Theme: Dark Mode	テーマ: ダークモード
+ui	Theme: Light Mode	テーマ: ライトモード
+ui	Ticked Kurzhaar (Wildfarben, Sorrel, Blau)	ティックド短毛(ルディ、ソレル、ブルー)
+ui	Tierarzt anrufen.	獣医師に連絡してください。
+ui	Tierarzt kontaktieren, Menge & Zeitpunkt notieren.	獣医師に連絡し、摂取量と時刻を記録。
+ui	Tierarzt kontaktieren.	獣医師に連絡してください。
+ui	Tierarzt-Besuch dokumentieren	受診記録を登録
+ui	Tierarzt-Besuch gespeichert.	受診記録を保存しました。
+ui	Tierarzt-Besuch speichern	受診記録を保存
+ui	Tierheim- & Schutzkatzen	保護施設・保護猫
+ui	Tierklinik	動物病院
+ui	Tierklinik Hofheim	ホーフハイム動物病院
+ui	Tierklinik Rodaun	ロダウン動物病院
+ui	Tierklinik Strebersdorf	シュトレーバースドルフ動物病院
+ui	Tierschutz & Tierheime (Auswahl Österreich/DACH)	動物保護団体・シェルター (オーストリア / DACH)
+ui	Titel:	タイトル:
+ui	Tom (Tom & Jerry)	トム (トムとジェリー)
+ui	Tool	ツール
+ui	Tool-Calling im Chat aktivieren	チャットでツール呼び出しを有効化
+ui	Tools	ツール
+ui	Typische Katzenkrankheiten	猫に多い代表的な病気
+ui	Typische Katzenkrankheiten, 24h Notfallkliniken, Versicherungen & Tierarzt-Log.	代表的な猫の病気、24時間救急病院、ペット保険、受診記録。
+ui	Türkei	トルコ
+ui	Türkisch Van	ターキッシュバン
+ui	USA	アメリカ
+ui	Universitätstierspital	大学付属動物病院
+ui	Unkastrierte Freigänger streunen kilometerweit (Paarung/Kämpfe) und verursachen massives Tierheim-Elend. In Österreich gilt gesetzliche Kastrationspflicht für alle Freigängerkatzen!	未手術の外飼い猫は何キロも放浪し繁殖やケンカで保護猫を増やします。オーストリアでは外飼い猫の不妊手術が法律で義務付けられています!
+ui	Unsauberkeit & Harnmarkieren (Pieseln aufs Bett/Sofa)	粗相・スプレー行為 (ベッドやソファへの排尿)
+ui	Unsauberkeit, Möbelkratzen, 3-Uhr-Zoomies, Revieraggression & Freigänger-Gefahren.	粗相、家具への爪とぎ、深夜の大運動会、縄張り争い、外飼いの危険。
+ui	Urinieren auf weiche Flächen (Bett, Teppich, Wäsche) oder stehendes Markieren an Wände/Türen.	柔らかい場所(布団・絨毯・洗濯物)への排尿や、壁・ドアへの立ち小便マーキング。
+ui	Verbindung testen	接続テスト
+ui	Verhalten & 2-Katzen-Regel	行動 & 2頭飼いルール
+ui	Verhalten, Erziehung & 2-Katzen-Regel	行動・しつけ・2頭飼いルール
+ui	Verschmust, anhänglich, verspielt, folgt auf Schritt und Tritt.	甘えん坊で遊び好き、飼い主の後ろをどこでもついて歩く。
+ui	Verschwindet langsam bis nur noch ihr breites Grinsen in der Luft hängt -- das perfekte Sinnbild für die geheimnisvolle Unabhängigkeit der Katze.	大きなニヤリ笑いだけを残してゆっくり消える -- 猫の神秘的な独立心の象徴。
+ui	Verspielt, sanfter Riese, gurrt oft statt zu miauen, apportiert gern.	遊び好きな穏やかな巨人。ニャーよりクルルと鳴き、持ってこい遊びが好き。
+ui	Vetmeduni Wien - Kleintierklinik	ウィーン獣医科大学 小動物クリニック
+ui	View	表示
+ui	View prompt	プロンプト表示
+ui	Voll- oder OP-Schutz	フル補償または手術補償
+ui	Vom Benutzer abgelehnt.	ユーザーにより拒否されました。
+ui	Von Garfield über Tom, Findus und Kater Mikesch bis Krummbein -- mit Realitäts-Check.	ガーフィールド、トム、フィンダス、ミケシュからクルックシャンクスまで -- 現実チェック付き。
+ui	Von:	開始日:
+ui	Vorsorgebudget, App-Prävention, schnelle digitale Abrechnung.	予防ケア枠、アプリ予防ガイド、迅速なオンライン請求。
+ui	WARNUNG bei Perserkatzen: Extrem flache Nasen ('Peke-Face') sind Qualzucht mit Atemnot und tränenden Augen! Nur seriöse Linien mit deutlicher Nase ('Perser mit Nase') oder Alternative wie Ragdoll/Birma wählen.	ペルシャ猫の注意: 極端な短鼻(ピークフェイス)は呼吸困難や流涙を招く虐待繁殖! 鼻筋のある誠実な系統かラグドール/バーマンを選びましょう。
+ui	Warum es passiert:	起きる理由:
+ui	Weintrauben / Rosinen	ブドウ / レーズン
+ui	Wesen: {temperament}	性格: {temperament}
+ui	Wetterfestes Halblanghaar mit dichter Unterwolle	耐候性のある密な下毛のセミロング
+ui	Wie Siamkatze mit halblangem Fell: clever, sozial, kommunikativ.	セミロングのシャム猫のよう: 賢く社交的でおしゃべり。
+ui	Wien (1210)	ウィーン (1210)
+ui	Wien (1230)	ウィーン (1230)
+ui	Willkommen bei KittyCraft	KittyCraftへようこそ
+ui	Window	ウィンドウ
+ui	Wohnung	完全室内
+ui	Wohnung, Haushalt, Allergiehinweis & Pflegeaufwand -> passende Rassen.	住環境・家族構成・アレルギー・被毛ケアから合う猫種を提案。
+ui	Wolliges blaugraues Kurzhaar	羊毛のようなブルーグレー短毛
+ui	Würdevolles Altern	穏やかなシニア期
+ui	Zahnfleisch/FORL, Amyloidose, Strabismus; unbedingt zu zweit halten.	歯肉/FORL、アミロイドーシス、斜視に注意。必ず2頭以上で飼育。
+ui	Zerstörung roter Blutkörperchen, Leberversagen, Atemnot (Glucuronidierungs-Defekt).	赤血球破壊、肝不全、呼吸困難(グルクロン酸抱合欠損)。
+ui	Zoom In (Ctrl+= / Ctrl+Wheel)	拡大 (Ctrl+= / Ctrl+ホイール)
+ui	Zoom Out (Ctrl+- / Ctrl+Wheel)	縮小 (Ctrl+- / Ctrl+ホイール)
+ui	Zwiebel, Knoblauch, Schnittlauch	玉ねぎ・ニンニク・チャイブ
+ui	Zähne/FORL & Herz; sehr kältebedürftig.	歯/FORL・心臓に注意。非常に寒がり。
+ui	Züchter & Katzenschutz / Tierheim	ブリーダー & 猫保護施設
+ui	Züchter & Tierschutz	ブリーダー & 保護
+ui	[Tool {name} Ergebnis]: {out}	[ツール {name} 結果]: {out}
+ui	ab 1999 | Bücher & Filme von J.K. Rowling	1999年〜 | J.K.ローリングの原作・映画
+ui	ab 2001 | Harry Potter & Kino	2001年〜 | ハリー・ポッター映画
+ui	leer = Env-Key nutzen (falls gesetzt)	空欄 = 環境キーを使用(設定時)
+ui	seit 1940 | MGM-Zeichentrickklassiker	1940年〜 | MGM名作アニメーション
+ui	seit 1978 | Comic & Filme von Jim Davis	1978年〜 | ジム・デイビスの漫画・映画
+ui	seit 1984 | Kinderbücher & Filme von Sven Nordqvist	1984年〜 | スヴェン・ヌルドクヴィストの絵本・映画
+ui	~{tokens} tok / 16k	約{tokens} tok / 16k
+ui	Äthiopien / Großbritannien	エチオピア / イギリス
+ui	Ölquelle entfernen, Raum lüften, Tierarzt kontaktieren.	オイル源を取り除き換気して獣医師へ連絡。
+ui	Österreichisches Tierschutzgesetz (TSchG), Balkonsicherung & Impfungen.	オーストリア動物保護法、ベランダ安全対策、ワクチン。
+ui	Überweisungsklinik	二次診療クリニック

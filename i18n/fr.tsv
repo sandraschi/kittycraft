@@ -1,53 +1,513 @@
 @id	language.name	Français
-@id	kitty.status	Show KittyCraft Status
-@id	kitty.breeds_list	List Cat Breeds
-@id	kitty.match_breeds	Match Cat Breeds
-@id	kitty.toxic_check	Check Cat Toxicity
-@id	kitty.food_calc	Calculate Cat Food Ration
-@id	kitty.hospitals_and_insurance	Vet Hospitals and Insurance
-@id	kitty.diary_list	List Cat Diary Entries
-@id	kitty.diary_add	Add Cat Diary Entry
-@id	kitty.calendar_list	List Sitter Calendar
-@id	kitty.calendar_add	Add Sitter Event
-@id	kitty.vet_visit_add	Record Vet Visit
-@id	kitty.skill_read	Read Bundled Skills
-ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)
-ui	1. Lokale LLMs & Env-Keys	1. Lokale LLMs & Env-Keys
-ui	2. Aktiver Provider & BYOK	2. Aktiver Provider & BYOK
-ui	3. Coop mit Agentic DE (MCP)	3. Coop mit Agentic DE (MCP)
-ui	About KittyCraft	About KittyCraft
-ui	Allow once	Allow once
-ui	Bundled Skills	Bundled Skills
+@id	kitty.status	Afficher le statut KittyCraft
+@id	kitty.breeds_list	Lister les races de chats
+@id	kitty.match_breeds	Trouver une race de chat
+@id	kitty.toxic_check	Vérifier la toxicité féline
+@id	kitty.food_calc	Calculer la ration alimentaire
+@id	kitty.hospitals_and_insurance	Cliniques vétérinaires et assurances
+@id	kitty.diary_list	Lister le journal du chat
+@id	kitty.diary_add	Ajouter une entrée au journal
+@id	kitty.calendar_list	Lister le calendrier de garde
+@id	kitty.calendar_add	Ajouter une garde de chat
+@id	kitty.vet_visit_add	Enregistrer une visite vétérinaire
+@id	kitty.skill_read	Lire les compétences intégrées
+ui	- 12. Woche: Auffrischung RCP (+ bei Freigang FeLV / Leukose)	- 12e semaine : rappel RCP (+ FeLV / leucose si accès extérieur)
+ui	- 16. Woche / 15 Monate: Grundimmunisierung abschließen; Tollwut bei Freigang/Reise.	- 16e semaine / 15 mois : fin de primovaccination ; rage pour sortie ou voyage.
+ui	- 2-Katzen-Regel: Kätzchen und junge Wohnungskatzen brauchen kätzische Gesellschaft (Ausnahme: ausdrückliche erwachsene Einzelkatzen aus dem Tierschutz).	- Règle des 2 chats : les chatons et jeunes chats d'intérieur ont besoin d'un compagnon félin (exception : chats adultes solitaires confirmés en refuge).
+ui	- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)	- 8e semaine : coryza et typhus du chat (RCP)
+ui	- Abgabe NICHT vor der 12.-14. Lebenswoche (voll geimpft, entwurmt, sozialisiert).	- Adoption PAS avant 12 à 14 semaines (vacciné, vermifugé, socialisé).
+ui	- Arthrose erkennen: Katze springt nicht mehr auf die Fensterbank -> Aufstiegshilfen / Rampen, flacher Klo-Einstieg, Wärmekissen.	- Repérer l'arthrose : le chat ne saute plus sur le rebord -> marches/rampes, bac à entrée basse, coussin chauffant.
+ui	- Balkon- & Fenstersicherung: Kippfensterschutz & stabiles Katzennetz verhindern tödliche Stürze und Einklemmen.	- Sécurité balcon et fenêtres : grilles oscillo-battantes et filet solide évitent chutes mortelles et coincements.
+ui	- CNI (Chronische Niereninsuffizienz): Viel trinken/urinieren, Gewichtsverlust.	- IRC (Insuffisance Rénale Chronique) : soif/miction excessives, perte de poids.
+ui	- CNI-Management: Hochwertiges Nierenfutter / Phosphatbinder, mehrere Trinkbrunnen.	- Gestion de l'IRC : alimentation rénale de qualité / chélateurs de phosphore, plusieurs fontaines à eau.
+ui	- Eltern nachweislich auf HCM (Herzultraschall) & PKD (Nieren) getestet.	- Parents testés avec justificatifs pour la CMH (échocardiographie) et la PKD (reins).
+ui	- FLUTD / Harnröhrenverschluss (Kater-Notfall!): Häufiges erfolgloses Pressen am Klo -> SOFORT Notdienst!	- MBAUF / obstruction urétrale (urgence mâle !) : efforts répétés sans uriner -> URGENCES VÉTÉRINAIRES !
+ui	- FORL (Zahnresorption): Sehr schmerzhaft, äußerlich oft unsichtbar -> Dentalröntgen nötig!	- FORL (résorption dentaire) : très douloureuse, souvent invisible à l'oeil nu -> radio dentaire indispensable !
+ui	- HCM (Hypertrophe Kardiomyopathie): Herzwandverdickung, besonders bei BKH, Maine Coon, Ragdoll.	- CMH (Cardiomyopathie Hypertrophique) : épaississement du myocarde, fréquent chez BSH, Maine Coon, Ragdoll.
+ui	- Jährliches Geriatrie-Blutbild inkl. SDMA (Niere), T4 (Schilddrüse) & Blutdruck.	- Bilan sanguin gériatrique annuel incluant SDMA (reins), T4 (thyroïde) et tension artérielle.
+ui	- Kastrationspflicht (AT): Alle Katzen mit regelmäßigem Zugang ins Freie müssen kastriert werden (Ausnahme bäuerliche Zucht nur unter strengen Auflagen).	- Stérilisation obligatoire (AT) : tout chat ayant un accès régulier à l'extérieur doit être stérilisé (rares exceptions agricoles).
+ui	- Katzenklo-Formel (n + 1): Anzahl Katzen + 1 Klos, offen, feines Klumpstreu, räumlich getrennt von Futter & Wasser.	- Formule litière (n + 1) : nombre de chats + 1 bacs, ouverts, litière agglomérante fine, loin de l'eau et de la nourriture.
+ui	- Keine Abgabe von Wohnungs-Kitten in Einzelhaltung.	- Ne jamais placer un chaton d'intérieur seul sans compagnon.
+ui	- Kratzen umlenken: Stabile hohe Kratzstämme an Laufwegen (nicht im Eck versteckt).	- Rediriger les griffades : grands griffoirs stables sur les lieux de passage (pas cachés dans un coin).
+ui	- Langsame Vergesellschaftung: Neue Katze zuerst in Ankunftszimmer, Geruchstausch, dann Gittertür mit Leckerlis.	- Cohabitation progressive : pièce d'accueil, échange d'odeurs, puis porte grillagée avec friandises.
+ui	- Mikrochip & Heimtierausweis: Für EU-Reisen zwingend + Tollwutimpfung (mind. 21 Tage vor Abreise).	- Puce électronique et passeport UE : obligatoires pour voyager en UE + vaccin rage (21 jours avant départ).
+ui	- Nächtliches Miauen (kognitive Dysfunktion): Kleines Nachtlicht, feste Rituale.	- Miaulements nocturnes (dysfonction cognitive) : petite veilleuse, rituels stables.
+ui	- Pfotenhilfe Lochen / Arche Noah Graz / Katzenhilfe lokal.	- Pfotenhilfe Lochen / Arche Noah Graz / associations félines locales.
+ui	- TierQuarTier Wien (1220): Moderne Katzenabteilung, klare Vermittlungschecks.	- TierQuarTier Vienne (1220) : chatterie moderne, suivi d'adoption rigoureux.
+ui	- Vereinszugehörigkeit (KKÖ / ÖVEK / FIFe / DEKZV / TICA) mit Stammbaum.	- Affiliation à un club officiel (KKÖ / ÖVEK / FIFe / DEKZV / TICA) avec pedigree.
+ui	- Wiener Tierschutzverein (Tierschutzhaus Vösendorf): Kitten, Paar-Katzen & Senioren.	- Société protectrice de Vienne (refuge de Vösendorf) : chatons, duos et seniors.
+ui	1) ZUERST IMMER MEDIZINISCH ABKLÄREN: Blasenentzündung (FLUTD), Harnsteine oder Schmerzen! 2) Zu wenig/falsche Klos (n+1 Regel!), Haubenklo, parfümiertes Streu, oder Stress/Revierkonflikt. Niemals 'Trotz'!	1) TOUJOURS ÉCARTER UNE CAUSE MÉDICALE EN PREMIER : cystite (MBAUF), calculs ou douleur ! 2) Pas assez de bacs (règle n+1), bac fermé, litière parfumée ou stress/conflit territorial. Jamais par vengeance !
+ui	1. Berater & Match: Wohnung vs. Freigang, Haushalt, Allergiehinweis & Pflege -> Top-Katzenrassen.	1. Conseiller & Match : intérieur/extérieur, foyer, allergies et entretien -> meilleures races.
+ui	1. Lokale LLMs & Env-Keys	1. LLM locaux & clés d'env.
+ui	11 offizielle Craft-Skins, 7 Flotten-Sprachen (en/de/fr/es/ja/ko/zh), lokale LLM-Discovery (Ollama/LM Studio), BYOK & Agentic DE Coop.	11 thèmes Craft officiels, 7 langues (en/de/fr/es/ja/ko/zh), découverte LLM locale (Ollama/LM Studio), BYOK et coopération Agentic DE.
+ui	1865 (Lewis Carroll) & Disney (1951)	1865 (Lewis Carroll) et Disney (1951)
+ui	1962 | Buch von Otfried Preußler & Augsburger Puppenkiste	1962 | Livre d'Otfried Preussler et Augsburger Puppenkiste
+ui	1996-2003 | Kult-Sitcom	1996-2003 | Sitcom culte
+ui	2-Katzen-Regel & Sozialverhalten	Règle des 2 chats et sociabilité
+ui	2-Katzen-Regel (passendes Alter & Geschlecht!), gesicherter Balkon (Katzennetz!), vertikale Catwalks, Fummelbretter, Clickertraining und tägliche aktive Spielrunden.	Règle des 2 chats (âge et sexe compatibles !), balcon sécurisé (filet !), parcours muraux, plateaux d'activité, clicker et séances de jeu quotidiennes.
+ui	2. Aktiver Provider & BYOK	2. Fournisseur actif & BYOK
+ui	2. Enzyklopädie: 20 Katzenrassen mit Kitten- und Erwachsenen-Porträt.	2. Encyclopédie : 20 races de chats avec portraits chaton et adulte.
+ui	20 Rassen	20 races
+ui	2012-2019 | Internet-Ikone & Memes	2012-2019 | Icône Internet et mèmes
+ui	24h NOTFALL	URGENCES 24h/24
+ui	24h Notaufnahme, Kardiologie (HCM), Innere Medizin (CNI), Chirurgie	Urgences 24h/24, cardiologie (CMH), médecine interne (IRC), chirurgie
+ui	24h Notfall, Innere Medizin, Dermatologie	Urgences 24h/24, médecine interne, dermatologie
+ui	3-Uhr-Zoomies, Nachtaktivität & Dauer-Miauen	Folie de 3h du matin, activité nocturne et miaulements incessants
+ui	3. Coop mit Agentic DE (MCP)	3. Coopération Agentic DE (MCP)
+ui	3. Züchter & Tierschutz: KKÖ/FIFe/TICA-Checks & Tierheime.	3. Éleveurs & Refuges : vérifications KKÖ/FIFe/TICA et refuges.
+ui	4. Verhalten & 2-Katzen-Regel: Klo-Formel (n+1), Kratzmöbel & Gittertür.	4. Comportement & Règle des 2 chats : litière (n+1), griffoirs et porte grillagée.
+ui	5. Medizin, Gift-Lexikon & Senioren: Lilien-Notfall, FORL, CNI, 24h-Kliniken & Versicherungen.	5. Santé, Toxiques & Seniors : urgence lys, FORL, IRC, cliniques 24h et assurances.
+ui	6. Katzi-Tagebuch, Sitter-Kalender, Rechner & Phototool.	6. Journal félin, calendrier de garde, calculateurs et outil photo.
+ui	7. AI Katzi-Berater Chat (Ctrl+J): Fragen direkt mit gebündelten Skills klären.	7. Chat Conseiller IA (Ctrl+J) : posez vos questions avec les compétences intégrées.
+ui	API Key (BYOK):	Clé API (BYOK) :
+ui	Abends vor dem Schlafen 15-20 Minuten intensiv jagen (Federangel), danach die Hauptmahlzeit ('Jagen -> Fressen -> Putzen -> Schlafen'). Nachts konsequent ignorieren oder zeitgesteuerten Futterautomat nutzen.	Jouez intensément 15-20 min avant de dormir (canne à plumes), puis servez le repas principal ('Chasser -> Manger -> Toilette -> Dormir'). Ignorez la nuit ou utilisez un distributeur programmable.
+ui	Abessinier	Abyssin
+ui	About KittyCraft	À propos de KittyCraft
+ui	Agria Tierversicherung	Assurance animale Agria
+ui	Aktiv	Actif
+ui	Aktivität:	Activité :
+ui	Akutes Nierenversagen innerhalb 24-72h - schon Pollen oder Vasenwasser!	Insuffisance rénale aiguë en 24-72h - même le pollen ou l'eau du vase !
+ui	Allianz / Helvetia PetCare	Allianz / Helvetia PetCare
+ui	Allow once	Autoriser une fois
+ui	Alte Katzen (Senioren 11+)	Chats âgés (Seniors 11+)
+ui	Alte Katzen (Senioren)	Chats seniors
+ui	Angriffe auf menschliche Knöchel/Hände, Herunterwerfen von Gegenständen, Kahllecken (Overgrooming) oder Apathie.	Attaques des chevilles/mains, objets jetés au sol, léchage excessif ou apathie.
+ui	Anzahl Katzen:	Nombre de chats :
+ui	Anzeichen:	Signes :
+ui	Augen-Fokus	Focus Yeux
+ui	Ausgeglichen, anhänglich, sozial - verträgt kaum Einzelhaltung.	Équilibré, affectueux, sociable - supporte mal la solitude.
+ui	Auto / Settings...	Auto / Paramètres...
+ui	BKH-Katzen haben tatsächlich die runden 'Bäckchen', sind ruhig und souverän, wollen aber trotzdem Spielzeit und Artgenossen.	Les British Shorthair ont bien ces joues rondes et ce calme posé, mais ont tout de même besoin de jeu et de compagnie.
+ui	BYOK-Key eingetragen.	Clé BYOK renseignée.
+ui	Balinese	Balinais
+ui	Barmenia Tierkrankenversicherung	Assurance santé animale Barmenia
+ui	Base URL:	URL de base :
+ui	Bedarf: ~{kcal} kcal/Tag -> {wet} g Nassfutter ODER {dry} g Trockenfutter	Besoin : ~{kcal} kcal/jour -> {wet} g pâtée OU {dry} g croquettes
+ui	Befund:	Diagnostic :
+ui	Bengal	Bengal
+ui	Berater & Match	Conseiller & Match
+ui	Bewährte Abdeckung bei stationären Klinikaufenthalten & Diagnostik.	Couverture éprouvée pour hospitalisations cliniques et examens.
+ui	Beziehung:	Lien :
+ui	Bilder	Images
+ui	Bildpfad:	Chemin image :
+ui	Bis:	Au :
+ui	Britisch Kurzhaar (BKH)	British Shorthair (BSH)
+ui	British Shorthair (BKH) Typ	Type British Shorthair (BSH)
+ui	Bundled Skills	Compétences intégrées
+ui	Burma (Burmese)	Burmese
+ui	CMS-Gentest, HCM & Ohrenpflege; kälteempfindlich.	Test ADN CMS, CMH et soin des oreilles ; sensible au froid.
+ui	Canadian Sphynx	Sphynx canadien
+ui	Caption:	Légende :
 ui	Chat (Ctrl+J)	Chat (Ctrl+J)
-ui	Checkliste seriöse Zucht	Checkliste seriöse Zucht
-ui	Command Palette... (Ctrl+K)	Command Palette... (Ctrl+K)
-ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - Reset Zoom (100%)
-ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - Zoom auf 100% zurücksetzen
-ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - Katzi-Berater Chat Dock
-ui	Ctrl+K - Command Palette	Ctrl+K - Command Palette
-ui	Die goldenen Regeln	Die goldenen Regeln
-ui	Einstellungen speichern	Einstellungen speichern
-ui	Einstellungen: Darstellung, Skins, Sprache & LLM	Einstellungen: Darstellung, Skins, Sprache & LLM
-ui	Eintrag speichern	Eintrag speichern
-ui	F1 - Handbuch & Kurzanleitung	F1 - Handbuch & Kurzanleitung
-ui	Foto-Metadaten speichern	Foto-Metadaten speichern
-ui	Futter-, Klo- & Altersrechner	Futter-, Klo- & Altersrechner
-ui	Impfplan (Katze)	Impfplan (Katze)
-ui	Katzen-Versicherungen (OP & Voll)	Katzen-Versicherungen (OP & Voll)
-ui	Katzi-Berater Chat	Katzi-Berater Chat
-ui	LLM & Settings	LLM & Settings
-ui	Leichte Katzenhaar-Allergie	Leichte Katzenhaar-Allergie
-ui	License: MIT OR Apache-2.0	License: MIT OR Apache-2.0
-ui	Mit Hund	Mit Hund
-ui	Notfall-Kliniken & Überweisungsspitäler	Notfall-Kliniken & Überweisungsspitäler
-ui	Reset Layout	Reset Layout
-ui	Reset Zoom 100% (Ctrl+0)	Reset Zoom 100% (Ctrl+0)
-ui	Senioren-Vorsorge ab 10 Jahren	Senioren-Vorsorge ab 10 Jahren
-ui	Sitter-Termin speichern	Sitter-Termin speichern
-ui	Sonnenfenster Warm	Sonnenfenster Warm
-ui	Tierarzt-Besuch dokumentieren	Tierarzt-Besuch dokumentieren
-ui	Tierarzt-Besuch speichern	Tierarzt-Besuch speichern
-ui	Tool-Calling im Chat aktivieren	Tool-Calling im Chat aktivieren
-ui	Typische Katzenkrankheiten	Typische Katzenkrankheiten
-ui	View prompt	View prompt
-ui	Willkommen bei KittyCraft	Willkommen bei KittyCraft
+ui	Chat Preprompt (Skills + Live Status)	Pré-prompt Chat (Compétences + Statut)
+ui	Chat-Transkripte lokal speichern (.jsonl)	Enregistrer l'historique localement (.jsonl)
+ui	Chat: AN	Chat : OUI
+ui	Chat: AUS	Chat : NON
+ui	Checkliste seriöse Zucht	Liste de contrôle élevage sérieux
+ui	Clear	Effacer
+ui	Clown unter den Katzen, schläft gern unter der Decke.	Le clown des chats, adore dormir sous la couette.
+ui	Command Palette	Palette de commandes
+ui	Command Palette... (Ctrl+K)	Palette de commandes... (Ctrl+K)
+ui	Command: {cmd}	Commande : {cmd}
+ui	Ctrl+0 - Reset Zoom (100%)	Ctrl+0 - Réinitialiser le zoom (100%)
+ui	Ctrl+0 - Zoom auf 100% zurücksetzen	Ctrl+0 - Remettre le zoom à 100%
+ui	Ctrl+J - Katzi-Berater Chat Dock	Ctrl+J - Panneau Chat Conseiller félin
+ui	Ctrl+J - Katzi-Berater Chat Dock ein-/ausblenden	Ctrl+J - Afficher/masquer le Chat Conseiller
+ui	Ctrl+K - Command Palette	Ctrl+K - Palette de commandes
+ui	Ctrl+Mausrad / Ctrl+= / Ctrl+- - UI Zoom rein/raus	Ctrl+Molette / Ctrl+= / Ctrl+- - Zoom avant/arrière
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- - Zoom In / Out	Ctrl+Molette / Ctrl+= / Ctrl+- - Zoom avant / arrière
+ui	Ctrl+Wheel / Ctrl+= / Ctrl+- / Klick = Reset 100%	Ctrl+Molette / Ctrl+= / Ctrl+- / Clic = Réinit. 100%
+ui	Datei...	Fichier...
+ui	Datum:	Date :
+ui	Denke nach...	Réflexion...
+ui	Deny	Refuser
+ui	Der gestiefelte Kater (Puss in Boots)	Le Chat Potté
+ui	Der hyperaktive, sprechende kleine Kater in grüner Latzhose, der den alten Pettersson auf Trab hält und Pfannkuchentorte feiert.	Le petit chat bavard et hyperactif en salopette verte qui anime le quotidien du vieux Pettson.
+ui	Der mutige, kluge Kater aus Holleschitz, der sprechen lernt, in Stiefeln in die Welt zieht und den Kindern im deutschsprachigen Raum ans Herz wuchs.	Le chat courageux et malin de Holleschitz qui apprend à parler, part en bottes à l'aventure et enchante des générations d'enfants.
+ui	Der sarkastische, Lasagne-liebende Kater, der Montage hasst und seinen Besitzer Jon charmant im Griff hat.	Le chat roux sarcastique fan de lasagnes qui déteste le lundi et mène son maître Jon par le bout du nez.
+ui	Devon Rex	Devon Rex
+ui	Dichtes Plüsch-Kurzhaar (Blue, Lilac, Silver Tabby)	Poil court dense et pelucheux (Bleu, Lilas, Silver Tabby)
+ui	Die goldenen Regeln	Les règles d'or
+ui	Du	Vous
+ui	EUR:	EUR :
+ui	Echte Katzen haben enormen Jagdtrieb: Wohnungskatzen brauchen tägliche Jagdspiele mit Federangel + Futter-Beute am Ende, sonst jagen sie nachts menschliche Füße.	Les vrais chats ont un fort instinct de chasse : en appartement, ils ont besoin de jeux quotidiens avec plumeau + récompense alimentaire.
+ui	Edit	Édition
+ui	Ein in eine schwarze Katze verwandelter Hexenmeister mit Weltherrschaftsfantasien und spitzer Zunge.	Un sorcier transformé en chat noir, plein de rêves de conquête mondiale et d'humour mordant.
+ui	Einstellungen speichern	Enregistrer les paramètres
+ui	Einstellungen: Darstellung, Skins, Sprache & LLM	Paramètres : Apparence, Thèmes, Langue & LLM
+ui	Eintrag speichern	Enregistrer l'entrée
+ui	Einzelhaltung einer jungen Katze in einer reizarmen Wohnung ohne Kletter- und Jagdmöglichkeiten.	Garder un jeune chat seul dans un appartement peu stimulant sans parcours ni jeux de chasse.
+ui	Empfohlene Katzenklos (n + 1): {count} Klos	Litières recommandées (n + 1) : {count} bacs
+ui	Energie, Zoomies & Auslastung	Énergie, folies et stimulation
+ui	Energie: {energy}/5 | Stimmfreude: {vocal}/5	Énergie : {energy}/5 | Vocalises : {vocal}/5
+ui	Eng anliegendes Point-Kurzhaar	Poil court couché colourpoint
+ui	Entspricht ca. {years} Menschenjahren	Équivaut à environ {years} ans humains
+ui	Env-Key automatisch erkannt (leer lassen ok).	Clé d'environnement détectée automatiquement (laisser vide ok).
+ui	Environment API-Keys:	Clés API d'environnement :
+ui	Enzyklopädie (20 Rassen)	Encyclopédie (20 races)
+ui	Erbrechen, Durchfall, Nierenrisiko.	Vomissements, diarrhée, risque rénal.
+ui	Erhöhter Fell-/Pflegeaufwand	Entretien du pelage plus exigeant
+ui	Erwachsen	Adulte
+ui	Europa / Österreich	Europe / Autriche
+ui	Europäisch Kurzhaar (Hauskatze)	Européen à poil court (Chat de maison)
+ui	Exotic Shorthair / Rote Hauskatze (Foto: BKH)	Exotic Shorthair / Chat roux (Photo : BSH)
+ui	Extra System-Hinweis:	Instruction système supplémentaire :
+ui	Extrem gesprächig, sozial, hasst Alleinsein, sehr anhänglich.	Extrêmement bavard, sociable, déteste la solitude, très attaché.
+ui	Extrem verschmust, sucht Wärme, verspielt und menschenfixiert.	Très câlin, recherche la chaleur, joueur et très proche de l'humain.
+ui	F1 - Handbuch & Kurzanleitung	F1 - Manuel et guide rapide
+ui	F1 - Handbuch & Kurzanleitung öffnen/schließen	F1 - Ouvrir/fermer le manuel et guide rapide
+ui	Familie mit Kindern	Famille avec enfants
+ui	Fauchen, Jagen, Kämpfe mit Fellflug, Mobbing am Katzenklo ('Klomobbing') nach Einzug einer neuen Katze.	Feulements, poursuites, bagarres et blocage de la litière après l'arrivée d'un nouveau chat.
+ui	Fehler: {err}	Erreur : {err}
+ui	Fell: {coat} (Pflege {grooming}/5)	Pelage : {coat} (Entretien {grooming}/5)
+ui	File	Fichier
+ui	Findus (Pettersson & Findus)	Findus (Pettson et Findus)
+ui	Foto gespeichert.	Photo enregistrée.
+ui	Foto-Metadaten speichern	Enregistrer les métadonnées photo
+ui	Frage zu Katze, Rasse, Lilien-Notfall, Klo-Regel...	Question sur chats, races, urgence lys, litière...
+ui	Frankreich	France
+ui	Frankreich / Myanmar	France / Myanmar
+ui	Freie Tierarztwahl, bis zu 100% GOT-Erstattung im Premium-Tarif.	Libre choix du vétérinaire, remboursement jusqu'à 100% en formule premium.
+ui	Freigang / Garten	Extérieur / Jardin
+ui	Freigang nur in sehr verkehrsarmer Lage, erst nach Kastration, Chip + TASSO/Animaldata-Registrierung, vollständiger Impfung (inkl. FeLV/Tollwut) -- oder sicher eingezäunter Garten / vernetzter Balkon! Kippfenster IMMER mit Kippfensterschutz sichern!	Sorties uniquement en zone très calme, après stérilisation, puce enregistrée et vaccins complets (FeLV/rage) -- ou jardin clôturé / balcon sécurisé ! Protégez TOUJOURS les fenêtres oscillo-battantes !
+ui	Freigänger-Gefahren, Straßenverkehr & Kastrationspflicht	Dangers extérieurs, circulation et stérilisation obligatoire
+ui	Freundlich, klettert hervorragend, liebt gesicherten Balkon/Garten.	Amical, excellent grimpeur, adore les balcons ou jardins sécurisés.
+ui	Futter-, Klo- & Altersrechner	Calculateurs repas, litière & âge
+ui	Futterration, Katzenklo-Formel (n+1), Menschenjahre & Foto-Archiv.	Ration alimentaire, formule litière (n+1), âge humain et archive photo.
+ui	Für ungesicherten Freigang ungeeignet	Inadapté aux sorties non sécurisées
+ui	Fütterung & Hinweise:	Repas et consignes :
+ui	GSD-IV Gentest, HCM & PK-Defizienz beim Züchter abfragen.	Demander à l'éleveur les tests GSD-IV, CMH et déficience PK.
+ui	Garfield	Garfield
+ui	Gegenüber Hunden oft zurückhaltend	Souvent réservé face aux chiens
+ui	Gemini Modelle:	Modèles Gemini :
+ui	Genau so quirlig sind echte junge EKH-Kitten! Deshalb immer die 2-Katzen-Regel beachten -- ein einzelnes Kitten treibt Menschen allein in den Wahnsinn.	Les vrais chatons européens sont tout aussi vifs ! Respectez la règle des 2 chats -- un chaton seul épuise vite son humain.
+ui	Generell sehr gesund; Fel-d1 Allergengehalt oft etwas niedriger.	Généralement très robuste ; taux d'allergène Fel-d1 souvent plus bas.
+ui	Gespeichert.	Enregistré.
+ui	Gespielt von imposanten Maine-Coon-Katzen -- sanfte Riesen mit Luchs-Pinseln an den Ohren.	Interprétée par d'imposants Maine Coon -- de doux géants aux plumets de lynx.
+ui	Gesundheit: {health}	Santé : {health}
+ui	Gesundheitsgeprüfte Linien	Lignées testées santé
+ui	Getigerte Europäisch Kurzhaar (EKH)	Européen tigré (Poil court)
+ui	Gewicht (kg):	Poids (kg) :
+ui	Gewicht, Stimmung, Pflege & Katzensitter-Betreuung lokal in SQLite speichern.	Enregistrez poids, humeur, soins et gardes localement dans SQLite.
+ui	Gift-Lexikon & Notfall-Check	Lexique des toxiques & Urgences
+ui	Gift-Lexikon (Lilien!)	Toxiques (Lys !)
+ui	Glattes, sehr kurzes Fell in vielen Farben	Poil très court et lisse dans de nombreuses couleurs
+ui	Glänzendes Rosetten- oder Marmor-Kurzhaar	Poil court brillant à rosettes ou marbré
+ui	Grinsekatze (Cheshire Cat -- Alice im Wunderland)	Chat du Cheshire (Alice au pays des merveilles)
+ui	Großbritannien	Royaume-Uni
+ui	Grumpy Cat (Tardar Sauce)	Grumpy Cat (Tardar Sauce)
+ui	Grund:	Motif :
+ui	HCM & PKD testen lassen.	Faire tester la CMH et la PKD.
+ui	HCM & PKD testen lassen; oft verträglicher bei leichter Allergie.	Tester CMH et PKD ; souvent mieux toléré en cas d'allergie légère.
+ui	HCM & Taubheits-Check bei überwiegend weißen Linien.	Contrôle CMH et surdité sur les lignées majoritairement blanches.
+ui	HCM, Hüftdysplasie (HD), SMA & PKD; braucht viel Platz & große Klos.	CMH, dysplasie de la hanche, SMA et PKD ; demande beaucoup d'espace et de grands bacs.
+ui	HCM-Gentest & Herzschall wichtig; reine Wohnungshaltung empfohlen.	Test ADN CMH et échographie cardiaque essentiels ; vie en intérieur recommandée.
+ui	HCM-Schall & PKD-Test bei Zucht; neigt zu Übergewicht.	Écho CMH et test PKD en élevage ; tendance à l'embonpoint.
+ui	HOCH	ÉLEVÉ
+ui	HOCH (Schlafmangel)	ÉLEVÉ (Manque de sommeil)
+ui	HOCH (Verletzungs- & Stressrisiko)	ÉLEVÉ (Risque de blessures et stress)
+ui	Haarlos mit feinem Pfirsichflaum	Nu avec un fin duvet peau de pêche
+ui	Halblanghaar mit blauen Augen (Point-Variante der Sibirischen)	Mi-long aux yeux bleus (variété colourpoint du Sibérien)
+ui	Halblanghaar ohne dichte Unterwolle, weiße Pfoten	Poil mi-long sans sous-poil dense, gants blancs
+ui	Haltung:	Habitat :
+ui	Handbuch & Kurzanleitung (F1)...	Manuel & Guide rapide (F1)...
+ui	Haushalt:	Foyer :
+ui	Heilige Birma	Sacré de Birmanie
+ui	Help	Aide
+ui	Herkunft: {origin} | Gewicht: {weight} | Lebenserwartung: {lifespan} J.	Origine : {origin} | Poids : {weight} | Espérance de vie : {lifespan} ans
+ui	Hermines eigensinniger, hochintelligenter Kater, der als Einziger sofort erkennt, dass Krätze kein normales Haustier ist.	Le chat roux têtu et très intelligent d'Hermione, seul à comprendre que Croûtard n'est pas un rat ordinaire.
+ui	Herzrasen, Unruhe, Erbrechen, Krämpfe (Theobromin).	Tachycardie, agitation, vomissements, convulsions (théobromine).
+ui	Hinweis: Chat sendet App-Daten an {provider}.	Remarque : le chat envoie des données à {provider}.
+ui	Hochaktiv, sehr intelligent, fordert Beschäftigung & Kletterwände.	Très actif, très intelligent, exige stimulation et murs d'escalade.
+ui	Hofheim am Taunus	Hofheim am Taunus
+ui	Hohe Unfallrate an Straßen, Revierkämpfe (FIV/FeLV-Übertragung), Giftköder/Schneckenkorn, Kippfenster-Fallen.	Fort risque routier, bagarres territoriales (FIV/FeLV), appâts toxiques/anti-limaces, fenêtres oscillo-battantes.
+ui	Hoher Bewegungsdrang - Wohnung ohne Freigang/Catwalk kritisch	Grand besoin d'exercice - appartement sans extérieur/parcours difficile
+ui	Hypokaliämie-Test & Diabetes-Prävention (Gewicht).	Test d'hypokaliémie et prévention du diabète (poids).
+ui	Hämolyse (Blutarmut), blasse Schleimhäute, Schwäche.	Hémolyse (anémie), muqueuses pâles, faiblesse.
+ui	Ihr 'Grumpy'-Gesicht entstand durch Kleinwuchs und Unterbiss -- niemals gezielt nach genetischen Fehlbildungen (Qualzucht!) suchen.	Son air grincheux venait d'un nanisme et d'un prognathisme -- ne recherchez jamais de malformations génétiques !
+ui	Ihr permanent grimmiger Blick machte sie weltberühmt -- dabei war Tardar Sauce im echten Leben eine sanfte, freundliche Hauskatze.	Son regard grognon l'a rendue célèbre -- pourtant Tardar Sauce était dans la vraie vie une chatte douce et amicale.
+ui	Impfpass & Chip-Registrierung	Carnet de vaccins et puce
+ui	Impfplan (Katze)	Calendrier vaccinal (Chat)
+ui	Intelligent, leise, gegenüber Fremden scheu, bindet sich stark.	Intelligent, calme, timide avec les inconnus, très fidèle.
+ui	Iran / Großbritannien	Iran / Royaume-Uni
+ui	Jetzt scannen	Scanner
+ui	Kanada	Canada
+ui	Kartäuser (Chartreux)	Chartreux
+ui	Kaschmirartiges Halblanghaar (weiß mit Farbzeichnung)	Poil mi-long cachemire (blanc à taches colorées)
+ui	Kater Mikesch	Le matou Mikesch
+ui	Katze	Chat
+ui	Katze rast um 3 Uhr morgens über das Bett, kratzt an der Schlafzimmertür oder schreit nach Futter.	Le chat sprinte sur le lit à 3h du matin, gratte la porte ou miaule pour manger.
+ui	Katze zerlegt die neue Couch-Ecke oder Türrahmen statt den kleinen wackeligen Kratzbaum.	Le chat détruit l'angle du canapé ou les montants de porte au lieu du petit griffoir instable.
+ui	Katzen in Medien & Film	Chats dans les médias & films
+ui	Katzen in Medien, Film & Popkultur	Chats dans les médias, films et pop culture
+ui	Katzen sind Meister der Manipulation beim Betteln -- konsequente Futterzeiten statt Nachgeben halten sie gesund.	Les chats sont passés maîtres dans l'art de quémander -- des horaires de repas réguliers préservent leur santé.
+ui	Katzen sind dämmerungsaktiv und tagsüber in reiner Wohnungshaltung oft unausgelastet. Wer um 4 Uhr aufsteht und füttert, trainiert die Katze perfekt auf frühes Wecken!	Les chats sont crépusculaires et souvent sous-stimulés le jour. Se lever à 4h pour les nourrir les entraîne à vous réveiller toujours plus tôt !
+ui	Katzen sind territoriale Tiere -- einfach 'zusammensetzen und machen lassen' endet oft in monatelanger Feindschaft!	Les chats sont territoriaux -- les mettre ensemble sans transition mène souvent à des mois d'hostilité !
+ui	Katzen- & Kitten-Berater	Conseiller chats & chatons
+ui	Katzen-Berater & Match	Conseiller & Match Félin
+ui	Katzen-Enzyklopädie (20 Rassen)	Encyclopédie féline (20 races)
+ui	Katzen-Probleme ohne Beschönigung	Problèmes félins sans tabou
+ui	Katzen-Versicherungen (OP & Voll)	Assurances chat (Chirurgie & Complète)
+ui	Katzenjahre:	Âge du chat :
+ui	Katzenmedizin, Ultraschall, Chirurgie	Médecine féline, échographie, chirurgie
+ui	Katzenname:	Nom du chat :
+ui	Katzensitter-Kalender	Calendrier de garde
+ui	Katzi-Berater Chat	Chat Conseiller félin
+ui	Katzi-Phototool	Outil Photo Félin
+ui	Katzi-Tagebuch & Sitter	Journal & Garde
+ui	Katzi-Tagebuch & Sitter-Kalender	Journal félin & Calendrier de garde
+ui	Kein API-Key gefunden - bitte BYOK eingeben oder Env-Key setzen.	Aucune clé API trouvée - saisissez une clé BYOK ou une variable d'environnement.
+ui	Kein Höchstaufnahmealter, lebenslange Deckung, Zahn/FORL je nach Tarif.	Sans limite d'âge d'adhésion, couverture à vie, soins dentaires/FORL selon formule.
+ui	Keyboard Shortcuts	Raccourcis clavier
+ui	Keyboard Shortcuts...	Raccourcis clavier...
+ui	Kinderfreundlich & geduldig	Doux et patient avec les enfants
+ui	Kitten	Chaton
+ui	Kitten- & Erwachsenen-Porträt, Charakter, Fellpflege & Erbkrankheiten.	Portraits chaton & adulte, caractère, toilettage et maladies héréditaires.
+ui	Kitten-Pastell	Pastel Chaton
+ui	KittyCraft Handbuch, Docs & Bundled Skills	Manuel KittyCraft, Docs & Compétences
+ui	KittyCraft bringt einen vollständigen stdio MCP-Server mit (Tools + Bundled Skills als MCP Resources). In Antigravity / Claude / Cursor ist kein separater API-Key nötig:	KittyCraft inclut un serveur MCP stdio complet (outils + compétences en ressources MCP). Aucune clé API séparée n'est requise dans Antigravity / Claude / Cursor :
+ui	Kletterfreudig, wasserliebend, sozial, verspielt bis ins Alter.	Grimpeur agile, aime l'eau, sociable et joueur jusqu'à un âge avancé.
+ui	Klicke ein Modell zum Auswählen:	Cliquez sur un modèle pour le sélectionner :
+ui	Klinik:	Clinique :
+ui	Kommt bei langsamer Gewöhnung gut mit Hunden klar	S'entend bien avec les chiens après une présentation progressive
+ui	Kranken- & OP-Schutz	Santé & Chirurgie
+ui	Kratzbaum & Catwalks	Arbre à chat & Parcours muraux
+ui	Kratzen an Sofas, Tapeten & Türen	Griffades sur canapés, papiers peints et portes
+ui	Kratzen ist Krallenpflege UND Reviermarkierung an zentralen Durchgangsorten. Billige, wackelige Kratzbäume sind zu kurz zum Strecken und werden ignoriert.	Griffer sert à entretenir les griffes ET marquer le territoire sur les axes de passage. Les griffoirs bas et instables sont ignorés.
+ui	Krummbein (Crookshanks -- Harry Potter)	Pattenrond (Crookshanks -- Harry Potter)
+ui	Kurz gewelltes Lockenfell	Poil court ondulé et bouclé
+ui	Kurzanleitung	Guide rapide
+ui	Kurzhaar (Tiger, Schwarz-Weiß, Glückskatze, Rot)	Poil court (Tigré, Bicolore, Écaille de tortue, Roux)
+ui	LEBENSGEFAHR	DANGER MORTEL
+ui	LEBENSGEFAHR (EXTREM TOXISCH)	DANGER MORTEL (EXTRÊMEMENT TOXIQUE)
+ui	LLM & Chat-Einstellungen...	Paramètres LLM & Chat...
+ui	LLM & Settings	LLM & Paramètres
+ui	LMU Kleintiermedizinische Klinik	Clinique des petits animaux LMU
+ui	Langes seidiges Fell mit viel Unterwolle	Poil long soyeux avec sous-poil abondant
+ui	Langeweile & Frust in reiner Wohnungshaltung	Ennui et frustration en appartement
+ui	Langhaar mit Halskrause & Luchspinseln	Poil long avec collerette et plumets de lynx
+ui	Langhaar mit Kragen und Schneeschuh-Pfoten	Poil long avec collerette et pattes en raquettes
+ui	Langsame Zusammenführung mit Gittertür (Geruchstausch, gemeinsames Füttern mit Abstand am Gitter, erst öffnen wenn beide entspannt sind). Ausreichend Klos, erhöhte Catwalks und getrennte Futterplätze schaffen.	Présentation lente avec porte grillagée (échange d'odeurs, repas face à face à distance, ouverture seulement quand ils sont détendus). Multipliez bacs, hauteurs et gamelles séparées.
+ui	Lassie Katzenversicherung	Assurance chat Lassie
+ui	Leichte Katzenhaar-Allergie	Légère allergie aux chats
+ui	Leise, treu, beobachtet gern, sanft im Umgang.	Discret, fidèle, observateur et d'un naturel doux.
+ui	License: MIT OR Apache-2.0	Licence : MIT OR Apache-2.0
+ui	Lilien (Lilium / Taglilie / Blumenvase)	Lys (Lilium / Hémérocalle / Eau de vase)
+ui	Lilien, Paracetamol, Teebaumöl, Pflanzen & Lebensmittel sofort prüfen.	Vérifiez immédiatement lys, paracétamol, huile d'arbre à thé, plantes et aliments.
+ui	Lokal - kein API-Key erforderlich.	Local - aucune clé API requise.
+ui	Lösung & Management: {solution}	Solution et gestion : {solution}
+ui	MITTEL	MODÉRÉ
+ui	MITTEL (Alltagskonflikt)	MODÉRÉ (Conflit quotidien)
+ui	MITTEL BIS HOCH	MODÉRÉ À ÉLEVÉ
+ui	Mag eher ruhige Haushalte ohne Trubel	Préfère un foyer calme sans agitation
+ui	Maine Coon	Maine Coon
+ui	Maine Coons brauchen XXL-Kratzbäume, riesige Katzentoiletten und regelmäßige HCM-Herzschall-Vorsorge beim Kardiologen.	Les Maine Coon ont besoin d'arbres à chat XXL, de très grands bacs et d'échographies cardiaques CMH régulières.
+ui	Maul vorsichtig ausspülen, bei Atemnot Tierarzt.	Rincer délicatement la gueule ; vétérinaire en cas de gêne respiratoire.
+ui	Max	Max
+ui	Max. Fellpflege (1-5):	Toilettage max. (1-5) :
+ui	Maximale Tool-Runden (6) erreicht.	Nombre maximal d'appels d'outils (6) atteint.
+ui	Medizin, Spitäler & Vers.	Santé, Cliniques & Assur.
+ui	Medizin, Tierspitäler & Versicherung	Santé, Cliniques vétérinaires & Assurances
+ui	Miau! Ich bin der KittyCraft-Berater (mit Katzen-Skill). Frag mich z.B.:\n- 'Welche Katze passt zu einer ruhigen Wohnung bei Senioren?'\n- 'Meine Katze hat an einer Lilie geknabbert - was tun?'\n- 'Wie funktioniert die 2-Katzen-Regel & die n+1 Klo-Regel?'	Miaou ! Je suis le conseiller KittyCraft (avec compétences félines). Demandez-moi par ex. :\n- 'Quelle race convient à un appartement calme pour seniors ?'\n- 'Mon chat a mâchouillé un lys - que faire ?'\n- 'Comment fonctionnent la règle des 2 chats et celle des litières n+1 ?'
+ui	Mit Hund	Avec chien
+ui	Model:	Modèle :
+ui	Monstera / Dieffenbachia / Weihnachtsstern	Monstera / Dieffenbachia / Poinsettia
+ui	Mrs. Norris & Filmkater-Riesen (Maine Coon)	Miss Teigne & Géants du cinéma (Maine Coon)
+ui	Myanmar / Großbritannien	Myanmar / Royaume-Uni
+ui	Märchen & Shrek-Filme (ab 2004)	Contes & films Shrek (depuis 2004)
+ui	München	Munich
+ui	Neu: Tagebuch / Sitter	Nouveau : Journal / Garde
+ui	Neugierig, athletisch, klettert hoch, braucht viel Interaktion.	Curieux, athlétique, grimpe haut, a besoin de beaucoup d'interaction.
+ui	Neva Masquerade	Neva Masquerade
+ui	Nieren-, Herz- & Gelenk-Vorsorge	Suivi reins, coeur et articulations
+ui	Nierendiät (CNI), Arthrose-Hilfen, Hyperthyreose & Demenz-Nachtlicht.	Régime rénal (IRC), aides arthrose, hyperthyroïdie et veilleuse sénile.
+ui	Nierenwerte (PKD/CNI) & HCM regelmäßig kontrollieren.	Surveiller régulièrement reins (PKD/IRC) et CMH.
+ui	Normal	Normal
+ui	Norwegen	Norvège
+ui	Norwegische Waldkatze	Chat des forêts norvégiennes
+ui	Notdienst, Zahnheilkunde (FORL-Dentalröntgen), Orthopädie	Urgences, dentisterie (radio FORL), orthopédie
+ui	Notfall-Kliniken & Überweisungsspitäler	Cliniques d'urgence et centres hospitaliers
+ui	Notizen:	Notes :
+ui	Nur Zucht mit freier Nase wählen! PKD-Gentest zwingend.	Choisir uniquement des lignées à nez dégagé ! Test ADN PKD obligatoire.
+ui	Nutzt gesicherten Garten oder Freigang optimal	Profite pleinement d'un jardin sécurisé ou d'un accès extérieur
+ui	OFFLINE	HORS LIGNE
+ui	ONLINE ({count} Modelle)	EN LIGNE ({count} modèles)
+ui	OP & Krankenschutz	Chirurgie & Maladie
+ui	OP & Vollversicherung	Chirurgie & Tous risques
+ui	Oft geringerer Fel-d1-Gehalt (trotzdem vorher testen!)	Taux de Fel-d1 souvent plus faible (à tester avant malgré tout !)
+ui	Onkologie, Kardiologie, Intensivmedizin	Oncologie, cardiologie, soins intensifs
+ui	Orientalen und Siamkatzen reden tatsächlich fast ununterbrochen mit ihren Menschen -- extrem sozial, niemals allein halten!	Les Orientaux et Siamois discutent vraiment sans cesse avec leurs humains -- très sociables, ne jamais les garder seuls !
+ui	Orientalisch Kurzhaar	Oriental Shorthair
+ui	PRA, PK-Defizienz & Zahnfleisch-Entzündungen prüfen.	Vérifier APR, déficience PK et gingivites.
+ui	PRA-Test & Zähne; Paarhaltung dringend empfohlen.	Test APR et dents ; vie à deux vivement recommandée.
+ui	PRA-b, PK-Defizienz & HCM testen; nicht für ruhige Kleinstwohnung.	Tester APR-b, déficience PK et CMH ; déconseillé en petit appartement calme.
+ui	Paracetamol / Ibuprofen / Aspirin	Paracétamol / Ibuprofène / Aspirine
+ui	Patellaluxation & Harnsteine (FLUTD) im Blick behalten.	Surveiller luxation de la rotule et calculs urinaires (MBAUF).
+ui	Perser (mit Nase / Doll-Face)	Persan (nez classique / Doll-Face)
+ui	Perserkatze (flaches Gesicht)	Chat Persan (face plate)
+ui	Port 1234 nicht aktiv ({err})	Port 1234 inactif ({err})
+ui	Preset:	Préréglage :
+ui	Presets:	Préréglages :
+ui	Probleme (Unsauberkeit & Co.)	Problèmes (Malpropreté, etc.)
+ui	Project Files & Docs (Skills)...	Fichiers projet & Docs (Compétences)...
+ui	Pure-Rust ArtCraft Workstation für Katzen- & Kitten-Beratung, Enzyklopädie (Kitten + Erwachsen), Gift-Lexikon, Recht/Impfungen, Senioren, Katzi-Tagebuch, Sitter-Kalender & Phototool.	Station ArtCraft 100% Rust : conseils chats & chatons, encyclopédie (chaton + adulte), toxiques, droit/vaccins, seniors, journal, calendrier de garde et outil photo.
+ui	Quit	Quitter
+ui	Ragdoll	Ragdoll
+ui	Realitäts-Check: {check}	Vérification réalité : {check}
+ui	Realitäts-Check: Übergewicht ist bei echten Katzen KEIN lustiger Charakterzug -- Adipositas führt zu Diabetes, Arthrose und Fettleber! Zwiebeln & Knoblauch in Lasagne sind zudem giftig.	Réalité : le surpoids n'a rien d'amusant chez un vrai chat -- l'obésité provoque diabète, arthrose et lipidose hépatique ! Oignons et ail des lasagnes sont aussi toxiques.
+ui	Rechner & Katzi-Phototool	Calculateurs & Outil Photo
+ui	Rechner & Phototool	Calculateurs & Photo
+ui	Recht & Impfungen	Droit & Vaccins
+ui	Recht, Kastration & Impfplan	Droit, Stérilisation & Vaccins
+ui	Rechtliches (Österreich / DACH)	Cadre légal (Autriche / DACH)
+ui	Redet viel, spielt begeistert, braucht kätzische Gesellschaft.	Très bavard, joueur passionné, a besoin d'un compagnon félin.
+ui	Reset Layout	Réinitialiser la disposition
+ui	Reset Zoom 100% (Ctrl+0)	Zoom 100% (Ctrl+0)
+ui	Retry	Réessayer
+ui	Revier, Klos (n+1) & Sicherheit	Territoire, Litières (n+1) & Sécurité
+ui	Revieraggression & missglückte Zusammenführung	Agression territoriale et cohabitation ratée
+ui	Robust, anpassungsfähig, neugierig, sehr unterschiedliche Charaktere.	Robuste, adaptable, curieux, personnalités très variées.
+ui	Rote Tabby / Abessinier-Typ	Tigré roux / Type Abyssin
+ui	Ruhig	Calme
+ui	Ruhig, gelassen, freundlich, nicht aufdringlich - ideal für Wohnungen.	Calme, posé, amical, discret - idéal en appartement.
+ui	Ruhiges, angenehmes Temperament für Senioren	Tempérament calme et agréable pour les seniors
+ui	Russisch Blau	Bleu Russe
+ui	Russisch Blau / Graue Hauskatze	Bleu Russe / Chat gris
+ui	Russland	Russie
+ui	SEHR HOCH	TRÈS ÉLEVÉ
+ui	SEHR HOCH (Lebensgefahr)	TRÈS ÉLEVÉ (Danger mortel)
+ui	SEHR HOCH (häufigster Abgabegrund)	TRÈS ÉLEVÉ (1re cause d'abandon)
+ui	SOFORT Tierarzt! Niemals Human-Schmerzmittel geben.	VÉTÉRINAIRE IMMÉDIAT ! Ne jamais donner d'antalgiques humains.
+ui	SOFORT Tierklinik/Notdienst! Jede Minute zählt.	CLINIQUE D'URGENCE IMMÉDIATEMENT ! Chaque minute compte.
+ui	Salem Saberhagen (Sabrina)	Salem Saberhagen (Sabrina)
+ui	Sanft, ausgeglichen, verspielt, liebt Familienanschluss.	Doux, équilibré, joueur, aime la vie de famille.
+ui	Sanftmütig, extrem menschenbezogen, entspannt beim Hochheben.	Très doux, proche de l'humain, se détend complètement dans les bras.
+ui	Satinweiches Kurzhaar (Braun, Blau, Champagner)	Poil court satiné (Brun, Bleu, Champagne)
+ui	Scanne...	Analyse...
+ui	Schleimhautreizung, Speicheln, Schluckbeschwerden.	Irritation des muqueuses, salivation, troubles de déglutition.
+ui	Schokolade / Koffein	Chocolat / Caféine
+ui	Schreib-Aktion bestätigen: {name}	Confirmer l'action d'écriture : {name}
+ui	Schwarze Bombay / EKH (Foto: Oriental Shorthair)	Bombay noir / Européen (Photo : Oriental)
+ui	Schwarze Hauskatze (Foto: Burma)	Chat noir de maison (Photo : Burmese)
+ui	Schwarze Katzen haben es im Tierheim statistisch am schwersten ('Black Cat Syndrome') -- dabei sind sie genauso wunderbare, soziale Gefährten!	Les chats noirs attendent le plus longtemps en refuge ('Black Cat Syndrome') -- pourtant ce sont des compagnons tout aussi merveilleux et sociables !
+ui	Schwertschwingender Charmeur mit dem legendären Kulleraugen-Blick, der jeden Gegner weichkocht.	Charmeur bretteur au regard implorant légendaire qui fait fondre tous ses adversaires.
+ui	Score {score}	Score {score}
+ui	Sehr aktiv & fordernd	Très actif et exigeant
+ui	Sehr gut für reine Wohnungshaltung geeignet	Très bien adapté à la vie en appartement
+ui	Sehr robust (genetische Vielfalt); im Alter FORL und CNI beachten.	Très robuste (diversité génétique) ; surveiller FORL et IRC en vieillissant.
+ui	Sehr ruhig, wohnungsliebend, braucht tägliches Kämmen.	Très calme, aime l'intérieur, nécessite un brossage quotidien.
+ui	Seidiges Halblanghaar (Colorpoint, Bicolour, Mitted)	Poil mi-long soyeux (Colourpoint, Bicolore, Mitted)
+ui	Seidiges Halblanghaar ohne Unterwolle	Poil mi-long soyeux sans sous-poil
+ui	Seit über 80 Jahren auf endloser, slapstick-reicher Jagd nach Maus Jerry -- gewann 7 Oscars.	Plus de 80 ans de poursuite burlesque après la souris Jerry -- 7 Oscars remportés.
+ui	Selbstbewusst, liebt Wasser & hohe Kratzbäume.	Sûr de lui, adore l'eau et les grands arbres à chat.
+ui	Senden	Envoyer
+ui	Senioren	Seniors
+ui	Senioren-Vorsorge ab 10 Jahren	Prévention senior dès 10 ans
+ui	Seriöse Kitten-Aufzucht	Élevage sérieux de chatons
+ui	Seriöse Vereine (FIFe, TICA, KKÖ), Tierheime & Red-Flags gegen Vermehrer.	Fédérations sérieuses (FIFe, TICA, KKÖ), refuges et signaux d'alerte.
+ui	Siamkatze	Siamois
+ui	Sibirische Katze	Sibérien
+ui	Silbrig schimmerndes Doppelfell (Blaugrau)	Double pelage aux reflets argentés (Bleu-gris)
+ui	Single / Paar	Solo / Couple
+ui	Sitter-Termin gespeichert.	Garde enregistrée.
+ui	Sitter-Termin speichern	Enregistrer la garde
+ui	Sitter:	Gardien :
+ui	Snowshoe-Mischling (Foto: Heilige Birma)	Croisé Snowshoe (Photo : Sacré de Birmanie)
+ui	Sofort Urinprobe beim Tierarzt! Dann: n+1 große offene Klos, feines geruchloses Bentonit-Streu, 2x täglich reinigen, betroffene Stellen mit Enzymreiniger (z.B. Biodor) entduften, Kastration bei unkastrierten Tieren.	Analyse d'urine immédiate chez le vétérinaire ! Puis : n+1 grands bacs ouverts, litière fine sans parfum nettoyée 2x/jour, nettoyant enzymatique sur les zones souillées, stérilisation si besoin.
+ui	Sofortmaßnahme: {action}	Action immédiate : {action}
+ui	Sonnenfenster	Fenêtre ensoleillée
+ui	Speicheln, Taumeln, Zittern, Lebertoxizität.	Hypersalivation, démarche chancelante, tremblements, toxicité hépatique.
+ui	Sprache / Locale (7 Fleet Locales):	Langue / Locale (7 langues) :
+ui	Stabiler, deckenhoher Kratzbaum + hohe Sisal-Kratzbretter direkt an den bevorzugten Laufwegen (neben dem Sofa!). Niemals mit Wasser besprühen -- stattdessen freundlich umsetzen und am Kratzbaum loben.	Arbre à chat stable du sol au plafond + grands griffoirs en sisal sur les lieux de passage (près du canapé !). Ne jamais vaporiser d'eau -- rediriger doucement et féliciter.
+ui	Stimmung:	Humeur :
+ui	Stubenreinheit, Kratzmöbel, Gittertür-Vergesellschaftung & Clickertraining.	Propreté, griffoirs, cohabitation par porte grillagée et clicker.
+ui	Substanz / Pflanze:	Substance / Plante :
+ui	Suche lokale Modelle und Environment-Keys...	Recherche des modèles locaux et clés d'environnement...
+ui	Suche:	Recherche :
+ui	Symptome: {symptoms}	Symptômes : {symptoms}
+ui	Tagebuch-Eintrag	Entrée du journal
+ui	Tagebuch-Eintrag gespeichert.	Entrée enregistrée.
+ui	Talgpflege/Ohren reinigen, Sonnenschutz, HCM-Schall; NICHT frei von Allergenen!	Soin sébum/oreilles, protection solaire, écho CMH ; PAS sans allergènes !
+ui	Tastenkürzel	Raccourcis
+ui	Teebaumöl & ätherische Öle (Diffuser)	Huile d'arbre à thé & huiles essentielles (diffuseur)
+ui	Test fehlgeschlagen: {err}	Échec du test : {err}
+ui	Teste...	Test en cours...
+ui	Thailand	Thaïlande
+ui	Theme: Dark Mode	Thème : Mode sombre
+ui	Theme: Light Mode	Thème : Mode clair
+ui	Ticked Kurzhaar (Wildfarben, Sorrel, Blau)	Poil court tiqueté (Lièvre, Sorrel, Bleu)
+ui	Tierarzt anrufen.	Appeler le vétérinaire.
+ui	Tierarzt kontaktieren, Menge & Zeitpunkt notieren.	Contacter le vétérinaire, noter quantité et heure.
+ui	Tierarzt kontaktieren.	Contacter le vétérinaire.
+ui	Tierarzt-Besuch dokumentieren	Enregistrer une visite vétérinaire
+ui	Tierarzt-Besuch gespeichert.	Visite vétérinaire enregistrée.
+ui	Tierarzt-Besuch speichern	Enregistrer la visite
+ui	Tierheim- & Schutzkatzen	Chats de refuge
+ui	Tierklinik	Clinique vétérinaire
+ui	Tierklinik Hofheim	Clinique vétérinaire de Hofheim
+ui	Tierklinik Rodaun	Clinique vétérinaire de Rodaun
+ui	Tierklinik Strebersdorf	Clinique vétérinaire de Strebersdorf
+ui	Tierschutz & Tierheime (Auswahl Österreich/DACH)	Protection animale & Refuges (Autriche / DACH)
+ui	Titel:	Titre :
+ui	Tom (Tom & Jerry)	Tom (Tom et Jerry)
+ui	Tool	Outil
+ui	Tool-Calling im Chat aktivieren	Activer les outils dans le chat
+ui	Tools	Outils
+ui	Typische Katzenkrankheiten	Maladies félines courantes
+ui	Typische Katzenkrankheiten, 24h Notfallkliniken, Versicherungen & Tierarzt-Log.	Maladies félines courantes, cliniques d'urgence 24h, assurances et carnet vétérinaire.
+ui	Türkei	Turquie
+ui	Türkisch Van	Turc de Van
+ui	USA	États-Unis
+ui	Universitätstierspital	Hôpital vétérinaire universitaire
+ui	Unkastrierte Freigänger streunen kilometerweit (Paarung/Kämpfe) und verursachen massives Tierheim-Elend. In Österreich gilt gesetzliche Kastrationspflicht für alle Freigängerkatzen!	Les chats non stérilisés parcourent des kilomètres (reproduction/bagarres) et saturent les refuges. En Autriche, la stérilisation est légalement obligatoire pour les chats d'extérieur !
+ui	Unsauberkeit & Harnmarkieren (Pieseln aufs Bett/Sofa)	Malpropreté & Marquage urinaire (Lit/Canapé)
+ui	Unsauberkeit, Möbelkratzen, 3-Uhr-Zoomies, Revieraggression & Freigänger-Gefahren.	Malpropreté, griffades, folies de 3h, agression territoriale et dangers extérieurs.
+ui	Urinieren auf weiche Flächen (Bett, Teppich, Wäsche) oder stehendes Markieren an Wände/Türen.	Mictions sur surfaces molles (lit, tapis, linge) ou marquage vertical sur murs/portes.
+ui	Verbindung testen	Tester la connexion
+ui	Verhalten & 2-Katzen-Regel	Comportement & 2 chats
+ui	Verhalten, Erziehung & 2-Katzen-Regel	Comportement, Éducation & Règle des 2 chats
+ui	Verschmust, anhänglich, verspielt, folgt auf Schritt und Tritt.	Câlin, attaché, joueur, vous suit partout.
+ui	Verschwindet langsam bis nur noch ihr breites Grinsen in der Luft hängt -- das perfekte Sinnbild für die geheimnisvolle Unabhängigkeit der Katze.	Disparaît peu à peu jusqu'à ne laisser que son large sourire en l'air -- symbole parfait de l'indépendance mystérieuse du chat.
+ui	Verspielt, sanfter Riese, gurrt oft statt zu miauen, apportiert gern.	Joueur, doux géant, roucoule souvent au lieu de miauler, aime rapporter.
+ui	Vetmeduni Wien - Kleintierklinik	Vetmeduni Vienne - Clinique des petits animaux
+ui	View	Affichage
+ui	View prompt	Voir le prompt
+ui	Voll- oder OP-Schutz	Couverture complète ou chirurgie
+ui	Vom Benutzer abgelehnt.	Refusé par l'utilisateur.
+ui	Von Garfield über Tom, Findus und Kater Mikesch bis Krummbein -- mit Realitäts-Check.	De Garfield, Tom, Findus et Mikesch à Pattenrond -- avec vérification réalité.
+ui	Von:	Du :
+ui	Vorsorgebudget, App-Prävention, schnelle digitale Abrechnung.	Budget prévention, conseils via appli, remboursement numérique rapide.
+ui	WARNUNG bei Perserkatzen: Extrem flache Nasen ('Peke-Face') sind Qualzucht mit Atemnot und tränenden Augen! Nur seriöse Linien mit deutlicher Nase ('Perser mit Nase') oder Alternative wie Ragdoll/Birma wählen.	ATTENTION aux Persans : les nez très plats ('peke-face') relèvent de l'hypertype avec détresse respiratoire et yeux larmoyants ! Préférez des lignées à nez marqué ou Ragdoll/Birman.
+ui	Warum es passiert:	Pourquoi cela arrive :
+ui	Weintrauben / Rosinen	Raisins / Raisins secs
+ui	Wesen: {temperament}	Caractère : {temperament}
+ui	Wetterfestes Halblanghaar mit dichter Unterwolle	Poil mi-long imperméable avec sous-poil dense
+ui	Wie Siamkatze mit halblangem Fell: clever, sozial, kommunikativ.	Comme un Siamois à poil mi-long : malin, sociable, communicatif.
+ui	Wien (1210)	Vienne (1210)
+ui	Wien (1230)	Vienne (1230)
+ui	Willkommen bei KittyCraft	Bienvenue dans KittyCraft
+ui	Window	Fenêtre
+ui	Wohnung	Intérieur
+ui	Wohnung, Haushalt, Allergiehinweis & Pflegeaufwand -> passende Rassen.	Habitat, foyer, allergies et entretien -> races adaptées.
+ui	Wolliges blaugraues Kurzhaar	Poil court laineux bleu-gris
+ui	Würdevolles Altern	Bien vieillir
+ui	Zahnfleisch/FORL, Amyloidose, Strabismus; unbedingt zu zweit halten.	Gencives/FORL, amyloïdose, strabisme ; à garder impérativement à deux.
+ui	Zerstörung roter Blutkörperchen, Leberversagen, Atemnot (Glucuronidierungs-Defekt).	Destruction des globules rouges, insuffisance hépatique, détresse respiratoire.
+ui	Zoom In (Ctrl+= / Ctrl+Wheel)	Zoom avant (Ctrl+= / Ctrl+Molette)
+ui	Zoom Out (Ctrl+- / Ctrl+Wheel)	Zoom arrière (Ctrl+- / Ctrl+Molette)
+ui	Zwiebel, Knoblauch, Schnittlauch	Oignon, Ail, Ciboulette
+ui	Zähne/FORL & Herz; sehr kältebedürftig.	Dents/FORL et coeur ; craint beaucoup le froid.
+ui	Züchter & Katzenschutz / Tierheim	Éleveurs & Refuges félins
+ui	Züchter & Tierschutz	Éleveurs & Refuges
+ui	[Tool {name} Ergebnis]: {out}	[Résultat outil {name}] : {out}
+ui	ab 1999 | Bücher & Filme von J.K. Rowling	depuis 1999 | Livres & films de J.K. Rowling
+ui	ab 2001 | Harry Potter & Kino	depuis 2001 | Harry Potter & Cinéma
+ui	leer = Env-Key nutzen (falls gesetzt)	vide = utiliser clé d'env. (si définie)
+ui	seit 1940 | MGM-Zeichentrickklassiker	depuis 1940 | Classique d'animation MGM
+ui	seit 1978 | Comic & Filme von Jim Davis	depuis 1978 | BD & films de Jim Davis
+ui	seit 1984 | Kinderbücher & Filme von Sven Nordqvist	depuis 1984 | Livres jeunesse & films de Sven Nordqvist
+ui	~{tokens} tok / 16k	~{tokens} tok / 16k
+ui	Äthiopien / Großbritannien	Éthiopie / Royaume-Uni
+ui	Ölquelle entfernen, Raum lüften, Tierarzt kontaktieren.	Retirer la source d'huile, aérer la pièce, contacter le vétérinaire.
+ui	Österreichisches Tierschutzgesetz (TSchG), Balkonsicherung & Impfungen.	Loi autrichienne sur la protection animale, sécurité balcon et vaccins.
+ui	Überweisungsklinik	Clinique de référé
