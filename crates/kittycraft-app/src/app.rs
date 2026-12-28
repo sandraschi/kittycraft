@@ -1,11 +1,13 @@
 use crate::chat_dock::ChatDockState;
 use crate::settings_view::{ui_settings, SettingsState};
-use crate::theme::{apply_theme, palette, pill_badge};
+use crate::theme::{palette, pill_badge};
 use crate::views::{
     ui_behavior, ui_breeders_and_rescue, ui_cat_problems, ui_cats_in_media, ui_diary_and_calendar,
     ui_encyclopedia, ui_legal_and_vaccines, ui_matcher, ui_medical_and_insurance, ui_seniors,
     ui_tools_and_photos, ui_toxins, ViewsState,
 };
+use craft_biz_ui::i18n::{locale_selector, LocaleState};
+use craft_biz_ui::skins::{self, SkinState};
 use egui::{Key, Modifiers, RichText, ScrollArea};
 use kittycraft_core::skills::skills_list;
 use kittycraft_core::store::KittyStore;
@@ -78,6 +80,8 @@ const ZOOM_MAX: f32 = 2.2;
 pub struct KittyCraftApp {
     pub store: Arc<KittyStore>,
     pub active_view: ActiveView,
+    pub skin: SkinState,
+    pub locale: LocaleState,
     pub dark_mode: bool,
     pub zoom: f32,
     pub views: ViewsState,
@@ -93,7 +97,8 @@ pub struct KittyCraftApp {
 }
 
 impl KittyCraftApp {
-    pub fn new(_cc: &eframe::CreationContext<'_>) -> Self {
+    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        craft_biz_ui::theme::install_fonts(&cc.egui_ctx);
         let store = match KittyStore::open_default() {
             Ok(s) => Arc::new(s),
             Err(_) => match KittyStore::open_in_memory() {
@@ -105,10 +110,14 @@ impl KittyCraftApp {
             },
         };
         let chat = ChatDockState::from_store(&store);
+        let skin = SkinState::load("kittycraft");
+        let dark_mode = !skin.palette().is_light;
         Self {
             store,
             active_view: ActiveView::Matcher,
-            dark_mode: true,
+            skin,
+            locale: LocaleState::load("kittycraft"),
+            dark_mode,
             zoom: 1.0,
             views: ViewsState::default(),
             chat,
@@ -253,12 +262,10 @@ impl KittyCraftApp {
             });
 
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if ui
-                    .small_button(if self.dark_mode { "Light" } else { "Dark" })
-                    .clicked()
-                {
-                    self.dark_mode = !self.dark_mode;
+                if locale_selector(ui, "kitty_top_locale", &mut self.locale.locale) {
+                    self.locale.save();
                 }
+                skins::skin_toolbar_controls(ui, &mut self.skin);
                 if ui
                     .small_button(format!("{:.0}%", self.zoom * 100.0))
                     .on_hover_text("Ctrl+Wheel / Ctrl+= / Ctrl+- / Klick = Reset 100%")
@@ -284,7 +291,8 @@ impl KittyCraftApp {
 impl eframe::App for KittyCraftApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
-        apply_theme(&ctx, self.dark_mode);
+        self.skin.apply_to_ctx(&ctx);
+        self.dark_mode = !self.skin.palette().is_light;
         let pal = palette(self.dark_mode);
         self.handle_shortcuts(&ctx);
         self.chat.poll(&self.store, self.active_view.label());
@@ -376,9 +384,14 @@ impl eframe::App for KittyCraftApp {
             ActiveView::Toxins => ui_toxins(ui, &mut self.views),
             ActiveView::DiaryAndCalendar => ui_diary_and_calendar(ui, &mut self.views, &self.store),
             ActiveView::ToolsAndPhotos => ui_tools_and_photos(ui, &mut self.views, &self.store),
-            ActiveView::Settings => {
-                ui_settings(ui, &mut self.settings, &mut self.chat, &self.store)
-            }
+            ActiveView::Settings => ui_settings(
+                ui,
+                &mut self.settings,
+                &mut self.chat,
+                &self.store,
+                &mut self.skin,
+                &mut self.locale,
+            ),
         });
 
         if self.show_docs_modal {

@@ -21,3 +21,4 @@ serde_json.workspace = true
 chrono.workspace = true
 image.workspace = true
 rfd.workspace = true
+craft-biz-ui.workspace = true

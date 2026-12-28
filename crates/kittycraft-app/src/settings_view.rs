@@ -1,5 +1,7 @@
 use crate::chat_dock::ChatDockState;
 use crate::theme::{card_frame, palette, pill_badge};
+use craft_biz_ui::i18n::{locale_selector, LocaleState};
+use craft_biz_ui::skins::{self, SkinState};
 use egui::{RichText, ScrollArea, Ui};
 use kittycraft_core::llm::{
     discover_llms, resolve_api_key, save_llm_config, test_llm_connection, DiscoveryReport,
@@ -107,20 +109,33 @@ pub fn ui_settings(
     st: &mut SettingsState,
     chat: &mut ChatDockState,
     store: &Arc<KittyStore>,
+    skin: &mut SkinState,
+    locale: &mut LocaleState,
 ) {
     let dark = ui.visuals().dark_mode;
     let pal = palette(dark);
 
-    ui.heading("LLM & Chat Einstellungen (Discovery, BYOK & Agentic DE)");
+    ui.heading("Einstellungen: Darstellung, Skins, Sprache & LLM");
     ui.label(
         RichText::new(
-            "Kein blindes 'llama3' - scannt echte lokale Modelle (Ollama / LM Studio), nutzt Env-Keys oder BYOK, und zeigt die MCP-Anbindung für Agentic IDEs.",
+            "11 offizielle Craft-Skins, 7 Flotten-Sprachen (en/de/fr/es/ja/ko/zh), lokale LLM-Discovery (Ollama/LM Studio), BYOK & Agentic DE Coop.",
         )
         .color(pal.text_muted),
     );
     ui.add_space(6.0);
 
     ScrollArea::vertical().show(ui, |ui| {
+        skins::skin_settings_card(ui, skin);
+        ui.add_space(6.0);
+        card_frame(ui, dark).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.strong("Sprache / Locale (7 Fleet Locales):");
+                if locale_selector(ui, "kitty_settings_locale", &mut locale.locale) {
+                    locale.save();
+                }
+            });
+        });
+        ui.add_space(8.0);
         ui.columns(2, |cols| {
             // Left column: Discovery & Model Picker
             card_frame(&cols[0], dark).show(&mut cols[0], |ui| {
