@@ -1,5 +1,6 @@
 use crate::chat_dock::ChatDockState;
-use crate::theme::{card_frame, palette, pill_badge};
+use crate::i18n::{t, t_fmt};
+use crate::theme::{palette_from_skin, pill_badge};
 use craft_biz_ui::i18n::{locale_selector, LocaleState};
 use craft_biz_ui::skins::{self, SkinState};
 use egui::{RichText, ScrollArea, Ui};
@@ -112,24 +113,26 @@ pub fn ui_settings(
     skin: &mut SkinState,
     locale: &mut LocaleState,
 ) {
-    let dark = ui.visuals().dark_mode;
-    let pal = palette(dark);
+    let skin_pal = skin.palette();
+    let pal = palette_from_skin(&skin_pal);
 
-    ui.heading("Einstellungen: Darstellung, Skins, Sprache & LLM");
+    ui.heading(t("Einstellungen: Darstellung, Skins, Sprache & LLM"));
     ui.label(
-        RichText::new(
+        RichText::new(t(
             "11 offizielle Craft-Skins, 7 Flotten-Sprachen (en/de/fr/es/ja/ko/zh), lokale LLM-Discovery (Ollama/LM Studio), BYOK & Agentic DE Coop.",
-        )
+        ))
         .color(pal.text_muted),
     );
     ui.add_space(6.0);
 
     ScrollArea::vertical().show(ui, |ui| {
         skins::skin_settings_card(ui, skin);
+        let skin_pal = skin.palette();
+        let pal = palette_from_skin(&skin_pal);
         ui.add_space(6.0);
-        card_frame(ui, dark).show(ui, |ui| {
+        skins::skin_card(ui, &skin_pal, |ui| {
             ui.horizontal(|ui| {
-                ui.strong("Sprache / Locale (7 Fleet Locales):");
+                ui.strong(t("Sprache / Locale (7 Fleet Locales):"));
                 if locale_selector(ui, "kitty_settings_locale", &mut locale.locale) {
                     locale.save();
                 }
@@ -138,16 +141,16 @@ pub fn ui_settings(
         ui.add_space(8.0);
         ui.columns(2, |cols| {
             // Left column: Discovery & Model Picker
-            card_frame(&cols[0], dark).show(&mut cols[0], |ui| {
+            skins::skin_card(&mut cols[0], &skin_pal, |ui| {
                 ui.horizontal(|ui| {
-                    ui.heading("1. Lokale LLMs & Env-Keys");
+                    ui.heading(t("1. Lokale LLMs & Env-Keys"));
                     if ui
                         .add_enabled(
                             !st.scanning && !st.testing,
                             egui::Button::new(if st.scanning {
-                                "Scanne..."
+                                t("Scanne...")
                             } else {
-                                "Jetzt scannen"
+                                t("Jetzt scannen")
                             }),
                         )
                         .clicked()
@@ -159,22 +162,31 @@ pub fn ui_settings(
 
                 if let Some(rep) = &st.report {
                     ui.horizontal(|ui| {
+                        skins::status_led(
+                            ui,
+                            if rep.ollama_online {
+                                pal.good
+                            } else {
+                                pal.warn
+                            },
+                        );
                         ui.label(RichText::new("Ollama:").strong());
                         if rep.ollama_online {
+                            let cnt = rep.ollama_models.len().to_string();
                             pill_badge(
                                 ui,
-                                &format!("ONLINE ({} Modelle)", rep.ollama_models.len()),
+                                &t_fmt("ONLINE ({count} Modelle)", &[("count", cnt.as_str())]),
                                 pal.good,
                             );
                         } else {
-                            pill_badge(ui, "OFFLINE", pal.warn);
+                            pill_badge(ui, &t("OFFLINE"), pal.warn);
                         }
                     });
                     if let Some(err) = &rep.ollama_error {
                         ui.label(RichText::new(err).small().color(pal.text_muted));
                     } else {
                         ui.label(
-                            RichText::new("Klicke ein Modell zum Auswählen:")
+                            RichText::new(t("Klicke ein Modell zum Auswählen:"))
                                 .small()
                                 .color(pal.text_muted),
                         );
@@ -224,15 +236,24 @@ pub fn ui_settings(
 
                     ui.add_space(6.0);
                     ui.horizontal(|ui| {
+                        skins::status_led(
+                            ui,
+                            if rep.lm_studio_online {
+                                pal.good
+                            } else {
+                                pal.text_muted
+                            },
+                        );
                         ui.label(RichText::new("LM Studio:").strong());
                         if rep.lm_studio_online {
+                            let cnt = rep.lm_studio_models.len().to_string();
                             pill_badge(
                                 ui,
-                                &format!("ONLINE ({} Modelle)", rep.lm_studio_models.len()),
+                                &t_fmt("ONLINE ({count} Modelle)", &[("count", cnt.as_str())]),
                                 pal.good,
                             );
                         } else {
-                            pill_badge(ui, "OFFLINE", pal.text_muted);
+                            pill_badge(ui, &t("OFFLINE"), pal.text_muted);
                         }
                     });
                     if rep.lm_studio_online {
@@ -247,14 +268,17 @@ pub fn ui_settings(
                         }
                     } else if let Some(err) = &rep.lm_studio_error {
                         ui.label(
-                            RichText::new(format!("Port 1234 nicht aktiv ({err})"))
-                                .small()
-                                .color(pal.text_muted),
+                            RichText::new(t_fmt(
+                                "Port 1234 nicht aktiv ({err})",
+                                &[("err", err.as_str())],
+                            ))
+                            .small()
+                            .color(pal.text_muted),
                         );
                     }
 
                     ui.add_space(6.0);
-                    ui.label(RichText::new("Environment API-Keys:").strong());
+                    ui.label(RichText::new(t("Environment API-Keys:")).strong());
                     ui.horizontal_wrapped(|ui| {
                         for (k, ok) in &rep.env_keys {
                             let color = if *ok { pal.good } else { pal.text_muted };
@@ -268,13 +292,13 @@ pub fn ui_settings(
                     });
                 } else {
                     ui.spinner();
-                    ui.label("Suche lokale Modelle und Environment-Keys...");
+                    ui.label(t("Suche lokale Modelle und Environment-Keys..."));
                 }
             });
 
             // Right column: Provider, BYOK, Test, Save & Agentic DE Coop
-            card_frame(&cols[1], dark).show(&mut cols[1], |ui| {
-                ui.heading("2. Aktiver Provider & BYOK");
+            skins::skin_card(&mut cols[1], &skin_pal, |ui| {
+                ui.heading(t("2. Aktiver Provider & BYOK"));
                 ui.separator();
 
                 ui.horizontal_wrapped(|ui| {
@@ -296,7 +320,7 @@ pub fn ui_settings(
 
                 if chat.cfg.provider == LlmProvider::OpenAiCompat {
                     ui.horizontal_wrapped(|ui| {
-                        ui.label(RichText::new("Presets:").small());
+                        ui.label(RichText::new(t("Presets:")).small());
                         if ui.small_button("OpenAI").clicked() {
                             chat.cfg.base_url = "https://api.openai.com".into();
                             chat.cfg.model = "gpt-4o-mini".into();
@@ -312,7 +336,7 @@ pub fn ui_settings(
                     });
                 } else if chat.cfg.provider == LlmProvider::Gemini {
                     ui.horizontal_wrapped(|ui| {
-                        ui.label(RichText::new("Gemini Modelle:").small());
+                        ui.label(RichText::new(t("Gemini Modelle:")).small());
                         for m in ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"] {
                             if ui.small_button(m).clicked() {
                                 chat.cfg.model = m.into();
@@ -326,47 +350,50 @@ pub fn ui_settings(
                     .num_columns(2)
                     .spacing([10.0, 6.0])
                     .show(ui, |ui| {
-                        ui.label("Base URL:");
+                        ui.label(t("Base URL:"));
                         ui.add(
                             egui::TextEdit::singleline(&mut chat.cfg.base_url)
                                 .desired_width(260.0),
                         );
                         ui.end_row();
 
-                        ui.label("Model:");
+                        ui.label(t("Model:"));
                         ui.add(
                             egui::TextEdit::singleline(&mut chat.cfg.model).desired_width(260.0),
                         );
                         ui.end_row();
 
-                        ui.label("API Key (BYOK):");
+                        ui.label(t("API Key (BYOK):"));
                         ui.add(
                             egui::TextEdit::singleline(&mut chat.cfg.api_key)
                                 .password(true)
-                                .hint_text("leer = Env-Key nutzen (falls gesetzt)")
+                                .hint_text(t("leer = Env-Key nutzen (falls gesetzt)"))
                                 .desired_width(260.0),
                         );
                         ui.end_row();
                     });
 
                 let key_status = if chat.cfg.provider.is_local(&chat.cfg.base_url) {
-                    "Lokal - kein API-Key erforderlich."
+                    t("Lokal - kein API-Key erforderlich.")
                 } else if !chat.cfg.api_key.trim().is_empty() {
-                    "BYOK-Key eingetragen."
+                    t("BYOK-Key eingetragen.")
                 } else if resolve_api_key(&chat.cfg).is_some() {
-                    "Env-Key automatisch erkannt (leer lassen ok)."
+                    t("Env-Key automatisch erkannt (leer lassen ok).")
                 } else {
-                    "Kein API-Key gefunden - bitte BYOK eingeben oder Env-Key setzen."
+                    t("Kein API-Key gefunden - bitte BYOK eingeben oder Env-Key setzen.")
                 };
                 ui.label(RichText::new(key_status).small().color(pal.text_muted));
 
                 ui.add_space(6.0);
-                ui.checkbox(&mut chat.cfg.tools_enabled, "Tool-Calling im Chat aktivieren");
+                ui.checkbox(
+                    &mut chat.cfg.tools_enabled,
+                    t("Tool-Calling im Chat aktivieren"),
+                );
                 ui.checkbox(
                     &mut chat.cfg.save_transcripts,
-                    "Chat-Transkripte lokal speichern (.jsonl)",
+                    t("Chat-Transkripte lokal speichern (.jsonl)"),
                 );
-                ui.label("Extra System-Hinweis:");
+                ui.label(t("Extra System-Hinweis:"));
                 ui.text_edit_multiline(&mut chat.cfg.user_extra_prompt);
 
                 ui.add_space(8.0);
@@ -375,19 +402,22 @@ pub fn ui_settings(
                         .add_enabled(
                             !st.testing && !st.scanning,
                             egui::Button::new(if st.testing {
-                                "Teste..."
+                                t("Teste...")
                             } else {
-                                "Verbindung testen"
+                                t("Verbindung testen")
                             }),
                         )
                         .clicked()
                     {
                         st.start_test(chat);
                     }
-                    if ui.button("Einstellungen speichern").clicked() {
+                    if ui.button(t("Einstellungen speichern")).clicked() {
                         match save_llm_config(store, &chat.cfg) {
-                            Ok(()) => st.save_msg = "Gespeichert.".into(),
-                            Err(e) => st.save_msg = format!("Fehler: {e}"),
+                            Ok(()) => st.save_msg = t("Gespeichert."),
+                            Err(e) => {
+                                let es = e.to_string();
+                                st.save_msg = t_fmt("Fehler: {err}", &[("err", es.as_str())]);
+                            }
                         }
                     }
                     if !st.save_msg.is_empty() {
@@ -403,8 +433,11 @@ pub fn ui_settings(
                         }
                         Err(err) => {
                             ui.label(
-                                RichText::new(format!("Test fehlgeschlagen: {err}"))
-                                    .color(pal.danger),
+                                RichText::new(t_fmt(
+                                    "Test fehlgeschlagen: {err}",
+                                    &[("err", err.as_str())],
+                                ))
+                                .color(pal.danger),
                             );
                         }
                     }
@@ -412,11 +445,11 @@ pub fn ui_settings(
 
                 ui.add_space(10.0);
                 ui.separator();
-                ui.heading("3. Coop mit Agentic DE (MCP)");
+                ui.heading(t("3. Coop mit Agentic DE (MCP)"));
                 ui.label(
-                    RichText::new(
+                    RichText::new(t(
                         "KittyCraft bringt einen vollständigen stdio MCP-Server mit (Tools + Bundled Skills als MCP Resources). In Antigravity / Claude / Cursor ist kein separater API-Key nötig:",
-                    )
+                    ))
                     .small()
                     .color(pal.text_muted),
                 );
@@ -425,7 +458,7 @@ pub fn ui_settings(
                     .and_then(|p| p.parent().map(|d| d.join("kittycraft-mcp.exe")))
                     .map(|p| p.display().to_string())
                     .unwrap_or_else(|| "kittycraft-mcp.exe".into());
-                ui.monospace(format!("Command: {exe_hint}"));
+                ui.monospace(t_fmt("Command: {cmd}", &[("cmd", exe_hint.as_str())]));
                 ui.monospace("CLI Smoke: .\\start.ps1 -Smoke | MCP: .\\start.ps1 -Mcp");
             });
         });

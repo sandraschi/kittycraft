@@ -1,6 +1,7 @@
 use crate::chat_dock::ChatDockState;
+use crate::i18n::{self, t};
 use crate::settings_view::{ui_settings, SettingsState};
-use crate::theme::{palette, pill_badge};
+use crate::theme::{palette_from_skin, pill_badge};
 use crate::views::{
     ui_behavior, ui_breeders_and_rescue, ui_cat_problems, ui_cats_in_media, ui_diary_and_calendar,
     ui_encyclopedia, ui_legal_and_vaccines, ui_matcher, ui_medical_and_insurance, ui_seniors,
@@ -8,7 +9,7 @@ use crate::views::{
 };
 use craft_biz_ui::i18n::{locale_selector, LocaleState};
 use craft_biz_ui::skins::{self, SkinState};
-use egui::{Key, Modifiers, RichText, ScrollArea};
+use egui::{Key, Margin, Modifiers, RichText, ScrollArea};
 use kittycraft_core::skills::skills_list;
 use kittycraft_core::store::KittyStore;
 use std::sync::Arc;
@@ -47,7 +48,7 @@ impl ActiveView {
         Self::Settings,
     ];
 
-    pub fn label(self) -> &'static str {
+    pub fn label_key(self) -> &'static str {
         match self {
             Self::Matcher => "Berater & Match",
             Self::Encyclopedia => "Enzyklopädie (20 Rassen)",
@@ -63,6 +64,10 @@ impl ActiveView {
             Self::ToolsAndPhotos => "Rechner & Phototool",
             Self::Settings => "LLM & Settings",
         }
+    }
+
+    pub fn label(self) -> String {
+        t(self.label_key())
     }
 }
 
@@ -112,11 +117,13 @@ impl KittyCraftApp {
         let chat = ChatDockState::from_store(&store);
         let skin = SkinState::load("kittycraft");
         let dark_mode = !skin.palette().is_light;
+        let locale = LocaleState::load("kittycraft");
+        i18n::set_active(locale.locale.code());
         Self {
             store,
             active_view: ActiveView::Matcher,
             skin,
-            locale: LocaleState::load("kittycraft"),
+            locale,
             dark_mode,
             zoom: 1.0,
             views: ViewsState::default(),
@@ -169,52 +176,54 @@ impl KittyCraftApp {
 
     fn render_menu_bar(&mut self, ui: &mut egui::Ui) {
         egui::MenuBar::new().ui(ui, |ui| {
-            ui.menu_button("File", |ui| {
-                if ui.button("Neu: Tagebuch / Sitter").clicked() {
+            ui.menu_button(t("File"), |ui| {
+                if ui.button(t("Neu: Tagebuch / Sitter")).clicked() {
                     self.active_view = ActiveView::DiaryAndCalendar;
                     ui.close();
                 }
                 ui.separator();
-                if ui.button("Quit").clicked() {
+                if ui.button(t("Quit")).clicked() {
                     ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
                 }
             });
 
-            ui.menu_button("Edit", |ui| {
-                if ui.button("LLM & Chat-Einstellungen...").clicked() {
+            ui.menu_button(t("Edit"), |ui| {
+                if ui.button(t("LLM & Chat-Einstellungen...")).clicked() {
                     self.active_view = ActiveView::Settings;
                     ui.close();
                 }
             });
 
-            ui.menu_button("View", |ui| {
+            ui.menu_button(t("View"), |ui| {
                 if ui
                     .button(if self.dark_mode {
-                        "Theme: Light Mode"
+                        t("Theme: Light Mode")
                     } else {
-                        "Theme: Dark Mode"
+                        t("Theme: Dark Mode")
                     })
                     .clicked()
                 {
-                    self.dark_mode = !self.dark_mode;
+                    self.skin.toggle_daylight();
+                    self.skin.save();
+                    self.dark_mode = !self.skin.palette().is_light;
                     ui.close();
                 }
                 ui.separator();
-                if ui.button("Zoom In (Ctrl+= / Ctrl+Wheel)").clicked() {
+                if ui.button(t("Zoom In (Ctrl+= / Ctrl+Wheel)")).clicked() {
                     self.zoom = (self.zoom * 1.1).clamp(ZOOM_MIN, ZOOM_MAX);
                     ui.close();
                 }
-                if ui.button("Zoom Out (Ctrl+- / Ctrl+Wheel)").clicked() {
+                if ui.button(t("Zoom Out (Ctrl+- / Ctrl+Wheel)")).clicked() {
                     self.zoom = (self.zoom / 1.1).clamp(ZOOM_MIN, ZOOM_MAX);
                     ui.close();
                 }
-                if ui.button("Reset Zoom 100% (Ctrl+0)").clicked() {
+                if ui.button(t("Reset Zoom 100% (Ctrl+0)")).clicked() {
                     self.zoom = 1.0;
                     ui.close();
                 }
             });
 
-            ui.menu_button("Katze", |ui| {
+            ui.menu_button(t("Katze"), |ui| {
                 for v in ActiveView::ALL {
                     if ui.button(v.label()).clicked() {
                         self.active_view = v;
@@ -223,39 +232,39 @@ impl KittyCraftApp {
                 }
             });
 
-            ui.menu_button("Window", |ui| {
-                if ui.button("Chat (Ctrl+J)").clicked() {
+            ui.menu_button(t("Window"), |ui| {
+                if ui.button(t("Chat (Ctrl+J)")).clicked() {
                     self.chat.open = !self.chat.open;
                     ui.close();
                 }
-                if ui.button("Reset Layout").clicked() {
+                if ui.button(t("Reset Layout")).clicked() {
                     self.chat.open = true;
                     self.chat.maximized = false;
                     ui.close();
                 }
             });
 
-            ui.menu_button("Help", |ui| {
-                if ui.button("Handbuch & Kurzanleitung (F1)...").clicked() {
+            ui.menu_button(t("Help"), |ui| {
+                if ui.button(t("Handbuch & Kurzanleitung (F1)...")).clicked() {
                     self.help_tab = HelpTab::QuickStart;
                     self.show_docs_modal = true;
                     ui.close();
                 }
-                if ui.button("Project Files & Docs (Skills)...").clicked() {
+                if ui.button(t("Project Files & Docs (Skills)...")).clicked() {
                     self.help_tab = HelpTab::Skills;
                     self.show_docs_modal = true;
                     ui.close();
                 }
-                if ui.button("Command Palette... (Ctrl+K)").clicked() {
+                if ui.button(t("Command Palette... (Ctrl+K)")).clicked() {
                     self.show_palette_modal = true;
                     ui.close();
                 }
-                if ui.button("Keyboard Shortcuts...").clicked() {
+                if ui.button(t("Keyboard Shortcuts...")).clicked() {
                     self.show_shortcuts_modal = true;
                     ui.close();
                 }
                 ui.separator();
-                if ui.button("About KittyCraft").clicked() {
+                if ui.button(t("About KittyCraft")).clicked() {
                     self.show_about_modal = true;
                     ui.close();
                 }
@@ -264,20 +273,21 @@ impl KittyCraftApp {
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if locale_selector(ui, "kitty_top_locale", &mut self.locale.locale) {
                     self.locale.save();
+                    i18n::set_active(self.locale.locale.code());
                 }
                 skins::skin_toolbar_controls(ui, &mut self.skin);
                 if ui
                     .small_button(format!("{:.0}%", self.zoom * 100.0))
-                    .on_hover_text("Ctrl+Wheel / Ctrl+= / Ctrl+- / Klick = Reset 100%")
+                    .on_hover_text(t("Ctrl+Wheel / Ctrl+= / Ctrl+- / Klick = Reset 100%"))
                     .clicked()
                 {
                     self.zoom = 1.0;
                 }
                 if ui
                     .small_button(if self.chat.open {
-                        "Chat: AN"
+                        t("Chat: AN")
                     } else {
-                        "Chat: AUS"
+                        t("Chat: AUS")
                     })
                     .clicked()
                 {
@@ -291,18 +301,27 @@ impl KittyCraftApp {
 impl eframe::App for KittyCraftApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        i18n::set_active(self.locale.locale.code());
         self.skin.apply_to_ctx(&ctx);
-        self.dark_mode = !self.skin.palette().is_light;
-        let pal = palette(self.dark_mode);
+        let skin_pal = self.skin.palette();
+        self.dark_mode = !skin_pal.is_light;
+        let pal = palette_from_skin(&skin_pal);
+        let time_sec = ctx.input(|i| i.time) as f32;
+
         self.handle_shortcuts(&ctx);
-        self.chat.poll(&self.store, self.active_view.label());
+        let active_label = self.active_view.label();
+        self.chat.poll(&self.store, &active_label);
         self.settings.poll(&mut self.chat, &self.store);
         if self.chat.open_settings_requested {
             self.chat.open_settings_requested = false;
             self.chat.maximized = false;
             self.active_view = ActiveView::Settings;
         }
-        if self.chat.busy || self.settings.scanning || self.settings.testing {
+        if self.skin.backdrop.animated()
+            || self.chat.busy
+            || self.settings.scanning
+            || self.settings.testing
+        {
             ctx.request_repaint();
         }
 
@@ -311,28 +330,43 @@ impl eframe::App for KittyCraftApp {
         });
 
         if self.chat.open && self.chat.maximized {
-            egui::CentralPanel::default().show(ui, |ui| {
-                self.chat.ui(ui, &self.store, self.active_view.label());
-            });
+            egui::CentralPanel::default()
+                .frame(egui::Frame::NONE)
+                .show(ui, |ui| {
+                    skins::paint_backdrop(
+                        ui,
+                        &skin_pal,
+                        self.skin.backdrop,
+                        time_sec,
+                        0.35,
+                        self.skin.backdrop_intensity,
+                    );
+                    egui::Frame::NONE
+                        .inner_margin(Margin::same(12))
+                        .show(ui, |ui| {
+                            self.chat.ui(ui, &self.store, &active_label, &skin_pal);
+                        });
+                });
             return;
         }
 
         egui::Panel::left("kitty_nav_rail")
-            .default_size(215.0)
+            .default_size(225.0)
             .resizable(true)
             .show(ui, |ui| {
                 ui.add_space(6.0);
                 ui.horizontal(|ui| {
+                    skins::status_led(ui, pal.good);
                     ui.label(
                         RichText::new("KittyCraft")
                             .size(19.0)
                             .strong()
                             .color(pal.accent),
                     );
-                    pill_badge(ui, "20 Rassen", pal.accent);
+                    pill_badge(ui, &t("20 Rassen"), pal.accent);
                 });
                 ui.label(
-                    RichText::new("Katzen- & Kitten-Berater")
+                    RichText::new(t("Katzen- & Kitten-Berater"))
                         .small()
                         .color(pal.text_muted),
                 );
@@ -350,11 +384,14 @@ impl eframe::App for KittyCraftApp {
                 }
                 if !self.views.status_msg.is_empty() {
                     ui.separator();
-                    ui.label(
-                        RichText::new(&self.views.status_msg)
-                            .small()
-                            .color(pal.good),
-                    );
+                    ui.horizontal_wrapped(|ui| {
+                        skins::status_led(ui, pal.good);
+                        ui.label(
+                            RichText::new(&self.views.status_msg)
+                                .small()
+                                .color(pal.good),
+                        );
+                    });
                 }
             });
 
@@ -365,37 +402,59 @@ impl eframe::App for KittyCraftApp {
                 .max_size(480.0)
                 .resizable(true)
                 .show(ui, |ui| {
-                    self.chat.ui(ui, &self.store, self.active_view.label());
+                    self.chat.ui(ui, &self.store, &active_label, &skin_pal);
                 });
         }
 
-        egui::CentralPanel::default().show(ui, |ui| match self.active_view {
-            ActiveView::Matcher => ui_matcher(ui, &mut self.views),
-            ActiveView::Encyclopedia => ui_encyclopedia(ui, &mut self.views),
-            ActiveView::BreedersAndRescue => ui_breeders_and_rescue(ui, &mut self.views),
-            ActiveView::Behavior => ui_behavior(ui, &mut self.views),
-            ActiveView::CatProblems => ui_cat_problems(ui, &mut self.views),
-            ActiveView::CatsInMedia => ui_cats_in_media(ui, &mut self.views),
-            ActiveView::Seniors => ui_seniors(ui, &mut self.views),
-            ActiveView::MedicalAndInsurance => {
-                ui_medical_and_insurance(ui, &mut self.views, &self.store);
-            }
-            ActiveView::LegalAndVaccines => ui_legal_and_vaccines(ui, &mut self.views),
-            ActiveView::Toxins => ui_toxins(ui, &mut self.views),
-            ActiveView::DiaryAndCalendar => ui_diary_and_calendar(ui, &mut self.views, &self.store),
-            ActiveView::ToolsAndPhotos => ui_tools_and_photos(ui, &mut self.views, &self.store),
-            ActiveView::Settings => ui_settings(
-                ui,
-                &mut self.settings,
-                &mut self.chat,
-                &self.store,
-                &mut self.skin,
-                &mut self.locale,
-            ),
-        });
+        egui::CentralPanel::default()
+            .frame(egui::Frame::NONE)
+            .show(ui, |ui| {
+                skins::paint_backdrop(
+                    ui,
+                    &skin_pal,
+                    self.skin.backdrop,
+                    time_sec,
+                    0.35,
+                    self.skin.backdrop_intensity,
+                );
+                egui::Frame::NONE
+                    .inner_margin(Margin::same(12))
+                    .show(ui, |ui| match self.active_view {
+                        ActiveView::Matcher => ui_matcher(ui, &mut self.views, &skin_pal),
+                        ActiveView::Encyclopedia => ui_encyclopedia(ui, &mut self.views, &skin_pal),
+                        ActiveView::BreedersAndRescue => {
+                            ui_breeders_and_rescue(ui, &mut self.views, &skin_pal);
+                        }
+                        ActiveView::Behavior => ui_behavior(ui, &mut self.views, &skin_pal),
+                        ActiveView::CatProblems => ui_cat_problems(ui, &mut self.views, &skin_pal),
+                        ActiveView::CatsInMedia => ui_cats_in_media(ui, &mut self.views, &skin_pal),
+                        ActiveView::Seniors => ui_seniors(ui, &mut self.views, &skin_pal),
+                        ActiveView::MedicalAndInsurance => {
+                            ui_medical_and_insurance(ui, &mut self.views, &self.store, &skin_pal);
+                        }
+                        ActiveView::LegalAndVaccines => {
+                            ui_legal_and_vaccines(ui, &mut self.views, &skin_pal);
+                        }
+                        ActiveView::Toxins => ui_toxins(ui, &mut self.views, &skin_pal),
+                        ActiveView::DiaryAndCalendar => {
+                            ui_diary_and_calendar(ui, &mut self.views, &self.store, &skin_pal);
+                        }
+                        ActiveView::ToolsAndPhotos => {
+                            ui_tools_and_photos(ui, &mut self.views, &self.store, &skin_pal);
+                        }
+                        ActiveView::Settings => ui_settings(
+                            ui,
+                            &mut self.settings,
+                            &mut self.chat,
+                            &self.store,
+                            &mut self.skin,
+                            &mut self.locale,
+                        ),
+                    });
+            });
 
         if self.show_docs_modal {
-            egui::Window::new("KittyCraft Handbuch, Docs & Bundled Skills")
+            egui::Window::new(t("KittyCraft Handbuch, Docs & Bundled Skills"))
                 .open(&mut self.show_docs_modal)
                 .default_width(680.0)
                 .show(&ctx, |ui| {
@@ -403,28 +462,32 @@ impl eframe::App for KittyCraftApp {
                         ui.selectable_value(
                             &mut self.help_tab,
                             HelpTab::QuickStart,
-                            "Kurzanleitung",
+                            t("Kurzanleitung"),
                         );
                         ui.selectable_value(&mut self.help_tab, HelpTab::Readme, "README");
-                        ui.selectable_value(&mut self.help_tab, HelpTab::Skills, "Bundled Skills");
+                        ui.selectable_value(
+                            &mut self.help_tab,
+                            HelpTab::Skills,
+                            t("Bundled Skills"),
+                        );
                         ui.selectable_value(
                             &mut self.help_tab,
                             HelpTab::Shortcuts,
-                            "Tastenkürzel",
+                            t("Tastenkürzel"),
                         );
                     });
                     ui.separator();
                     ScrollArea::vertical().max_height(430.0).show(ui, |ui| {
                         match self.help_tab {
                             HelpTab::QuickStart => {
-                                ui.heading("Willkommen bei KittyCraft");
-                                ui.label("1. Berater & Match: Wohnung vs. Freigang, Haushalt, Allergiehinweis & Pflege -> Top-Katzenrassen.");
-                                ui.label("2. Enzyklopädie: 20 Katzenrassen mit Kitten- und Erwachsenen-Porträt.");
-                                ui.label("3. Züchter & Tierschutz: KKÖ/FIFe/TICA-Checks & Tierheime.");
-                                ui.label("4. Verhalten & 2-Katzen-Regel: Klo-Formel (n+1), Kratzmöbel & Gittertür.");
-                                ui.label("5. Medizin, Gift-Lexikon & Senioren: Lilien-Notfall, FORL, CNI, 24h-Kliniken & Versicherungen.");
-                                ui.label("6. Katzi-Tagebuch, Sitter-Kalender, Rechner & Phototool.");
-                                ui.label("7. AI Katzi-Berater Chat (Ctrl+J): Fragen direkt mit gebündelten Skills klären.");
+                                ui.heading(t("Willkommen bei KittyCraft"));
+                                ui.label(t("1. Berater & Match: Wohnung vs. Freigang, Haushalt, Allergiehinweis & Pflege -> Top-Katzenrassen."));
+                                ui.label(t("2. Enzyklopädie: 20 Katzenrassen mit Kitten- und Erwachsenen-Porträt."));
+                                ui.label(t("3. Züchter & Tierschutz: KKÖ/FIFe/TICA-Checks & Tierheime."));
+                                ui.label(t("4. Verhalten & 2-Katzen-Regel: Klo-Formel (n+1), Kratzmöbel & Gittertür."));
+                                ui.label(t("5. Medizin, Gift-Lexikon & Senioren: Lilien-Notfall, FORL, CNI, 24h-Kliniken & Versicherungen."));
+                                ui.label(t("6. Katzi-Tagebuch, Sitter-Kalender, Rechner & Phototool."));
+                                ui.label(t("7. AI Katzi-Berater Chat (Ctrl+J): Fragen direkt mit gebündelten Skills klären."));
                             }
                             HelpTab::Readme => {
                                 ui.monospace(include_str!("../../../README.md"));
@@ -447,11 +510,11 @@ impl eframe::App for KittyCraftApp {
                                 }
                             }
                             HelpTab::Shortcuts => {
-                                ui.label("F1 - Handbuch & Kurzanleitung öffnen/schließen");
-                                ui.label("Ctrl+J - Katzi-Berater Chat Dock ein-/ausblenden");
-                                ui.label("Ctrl+K - Command Palette");
-                                ui.label("Ctrl+Mausrad / Ctrl+= / Ctrl+- - UI Zoom rein/raus");
-                                ui.label("Ctrl+0 - Zoom auf 100% zurücksetzen");
+                                ui.label(t("F1 - Handbuch & Kurzanleitung öffnen/schließen"));
+                                ui.label(t("Ctrl+J - Katzi-Berater Chat Dock ein-/ausblenden"));
+                                ui.label(t("Ctrl+K - Command Palette"));
+                                ui.label(t("Ctrl+Mausrad / Ctrl+= / Ctrl+- - UI Zoom rein/raus"));
+                                ui.label(t("Ctrl+0 - Zoom auf 100% zurücksetzen"));
                             }
                         }
                     });
@@ -459,38 +522,41 @@ impl eframe::App for KittyCraftApp {
         }
 
         if self.show_shortcuts_modal {
-            egui::Window::new("Keyboard Shortcuts")
+            egui::Window::new(t("Keyboard Shortcuts"))
                 .open(&mut self.show_shortcuts_modal)
                 .show(&ctx, |ui| {
-                    ui.label("F1 - Handbuch & Kurzanleitung");
-                    ui.label("Ctrl+J - Katzi-Berater Chat Dock");
-                    ui.label("Ctrl+K - Command Palette");
-                    ui.label("Ctrl+Wheel / Ctrl+= / Ctrl+- - Zoom In / Out");
-                    ui.label("Ctrl+0 - Reset Zoom (100%)");
+                    ui.label(t("F1 - Handbuch & Kurzanleitung"));
+                    ui.label(t("Ctrl+J - Katzi-Berater Chat Dock"));
+                    ui.label(t("Ctrl+K - Command Palette"));
+                    ui.label(t("Ctrl+Wheel / Ctrl+= / Ctrl+- - Zoom In / Out"));
+                    ui.label(t("Ctrl+0 - Reset Zoom (100%)"));
                 });
         }
 
         if self.show_about_modal {
-            egui::Window::new("About KittyCraft")
+            egui::Window::new(t("About KittyCraft"))
                 .open(&mut self.show_about_modal)
                 .show(&ctx, |ui| {
                     ui.heading(format!("KittyCraft v{}", env!("CARGO_PKG_VERSION")));
-                    ui.label("Pure-Rust ArtCraft Workstation für Katzen- & Kitten-Beratung, Enzyklopädie (Kitten + Erwachsen), Gift-Lexikon, Recht/Impfungen, Senioren, Katzi-Tagebuch, Sitter-Kalender & Phototool.");
-                    ui.label("License: MIT OR Apache-2.0");
+                    ui.label(t("Pure-Rust ArtCraft Workstation für Katzen- & Kitten-Beratung, Enzyklopädie (Kitten + Erwachsen), Gift-Lexikon, Recht/Impfungen, Senioren, Katzi-Tagebuch, Sitter-Kalender & Phototool."));
+                    ui.label(t("License: MIT OR Apache-2.0"));
                 });
         }
 
         if self.show_palette_modal {
             let mut open = true;
             let mut close_palette = false;
-            egui::Window::new("Command Palette")
+            egui::Window::new(t("Command Palette"))
                 .open(&mut open)
                 .show(&ctx, |ui| {
                     ui.text_edit_singleline(&mut self.palette_query);
                     let q = self.palette_query.to_lowercase();
                     for v in ActiveView::ALL {
-                        if (q.is_empty() || v.label().to_lowercase().contains(&q))
-                            && ui.button(v.label()).clicked()
+                        let lbl = v.label();
+                        if (q.is_empty()
+                            || lbl.to_lowercase().contains(&q)
+                            || v.label_key().to_lowercase().contains(&q))
+                            && ui.button(lbl).clicked()
                         {
                             self.active_view = v;
                             close_palette = true;

@@ -1,8 +1,10 @@
-use crate::theme::{build_cat_portrait, card_frame, hero_header, palette, pill_badge};
+use crate::i18n::{t, t_fmt};
+use crate::theme::{build_cat_portrait, hero_header, palette_from_skin, pill_badge};
+use craft_biz_ui::skins::{self, SkinPalette};
 use egui::{ColorImage, RichText, ScrollArea, TextureHandle, TextureOptions, Ui};
 use kittycraft_core::catalog::{
-    cat_human_age, cat_problems, check_toxin, food_ration_grams, match_breeds, media_cats,
-    CatMatchQuery, CAT_BREEDS, CAT_INSURANCES, VET_HOSPITALS,
+    cat_human_age, cat_problems, food_ration_grams, match_breeds, media_cats, CatMatchQuery,
+    CAT_BREEDS, CAT_INSURANCES, TOXIC_ITEMS, VET_HOSPITALS,
 };
 use kittycraft_core::store::KittyStore;
 use std::collections::HashMap;
@@ -73,8 +75,10 @@ fn ensure_cat_textures(
         .clone()
 }
 
+#[allow(clippy::too_many_arguments)]
 fn render_cat_photo_card(
     ui: &mut Ui,
+    skin_pal: &SkinPalette,
     cache: &mut HashMap<String, (TextureHandle, TextureHandle)>,
     breed_id: &str,
     is_kitten: bool,
@@ -82,15 +86,15 @@ fn render_cat_photo_card(
     max_h: f32,
     caption: Option<&str>,
 ) {
-    let dark = ui.visuals().dark_mode;
+    let pal = palette_from_skin(skin_pal);
     let (tk, ta) = ensure_cat_textures(ui.ctx(), cache, breed_id);
     let tex = if is_kitten { tk } else { ta };
     let sz = fit_aspect_size(&tex, max_w, max_h);
-    card_frame(ui, dark).show(ui, |ui| {
+    skins::skin_card(ui, skin_pal, |ui| {
         ui.vertical(|ui| {
             ui.add(egui::Image::new((tex.id(), tex.size_vec2())).fit_to_exact_size(sz));
             if let Some(cap) = caption {
-                ui.label(RichText::new(cap).small().weak());
+                ui.label(RichText::new(t(cap)).small().color(pal.text_muted));
             }
         });
     });
@@ -98,6 +102,7 @@ fn render_cat_photo_card(
 
 fn render_cat_photo_banner(
     ui: &mut Ui,
+    skin_pal: &SkinPalette,
     cache: &mut HashMap<String, (TextureHandle, TextureHandle)>,
     items: &[(&str, bool, &str)],
     max_w: f32,
@@ -108,7 +113,16 @@ fn render_cat_photo_banner(
             if idx > 0 {
                 ui.add_space(10.0);
             }
-            render_cat_photo_card(ui, cache, breed_id, *is_kitten, max_w, max_h, Some(caption));
+            render_cat_photo_card(
+                ui,
+                skin_pal,
+                cache,
+                breed_id,
+                *is_kitten,
+                max_w,
+                max_h,
+                Some(caption),
+            );
         }
     });
     ui.add_space(6.0);
@@ -191,40 +205,43 @@ impl Default for ViewsState {
     }
 }
 
-pub fn ui_matcher(ui: &mut Ui, st: &mut ViewsState) {
-    let dark = ui.visuals().dark_mode;
-    let pal = palette(dark);
+pub fn ui_matcher(ui: &mut Ui, st: &mut ViewsState, skin_pal: &SkinPalette) {
+    let pal = palette_from_skin(skin_pal);
     hero_header(
         ui,
-        dark,
-        "Katzen-Berater & Match",
-        "Wohnung, Haushalt, Allergiehinweis & Pflegeaufwand -> passende Rassen.",
+        skin_pal,
+        &t("Katzen-Berater & Match"),
+        &t("Wohnung, Haushalt, Allergiehinweis & Pflegeaufwand -> passende Rassen."),
     );
 
-    card_frame(ui, dark).show(ui, |ui| {
+    skins::skin_card(ui, skin_pal, |ui| {
         ui.horizontal_wrapped(|ui| {
-            ui.label("Haltung:");
-            ui.selectable_value(&mut st.match_q.housing, "wohnung".into(), "Wohnung");
+            ui.label(t("Haltung:"));
+            ui.selectable_value(&mut st.match_q.housing, "wohnung".into(), t("Wohnung"));
             ui.selectable_value(
                 &mut st.match_q.housing,
                 "freigang".into(),
-                "Freigang / Garten",
+                t("Freigang / Garten"),
             );
             ui.separator();
-            ui.label("Haushalt:");
-            ui.selectable_value(&mut st.match_q.household, "single".into(), "Single / Paar");
-            ui.selectable_value(&mut st.match_q.household, "senioren".into(), "Senioren");
+            ui.label(t("Haushalt:"));
+            ui.selectable_value(
+                &mut st.match_q.household,
+                "single".into(),
+                t("Single / Paar"),
+            );
+            ui.selectable_value(&mut st.match_q.household, "senioren".into(), t("Senioren"));
             ui.selectable_value(
                 &mut st.match_q.household,
                 "familie_kinder".into(),
-                "Familie mit Kindern",
+                t("Familie mit Kindern"),
             );
-            ui.selectable_value(&mut st.match_q.household, "hund".into(), "Mit Hund");
+            ui.selectable_value(&mut st.match_q.household, "hund".into(), t("Mit Hund"));
         });
         ui.horizontal(|ui| {
-            ui.checkbox(&mut st.match_q.allergies, "Leichte Katzenhaar-Allergie");
+            ui.checkbox(&mut st.match_q.allergies, t("Leichte Katzenhaar-Allergie"));
             ui.separator();
-            ui.label("Max. Fellpflege (1-5):");
+            ui.label(t("Max. Fellpflege (1-5):"));
             ui.add(egui::Slider::new(&mut st.match_q.max_grooming, 1..=5));
         });
     });
@@ -233,10 +250,11 @@ pub fn ui_matcher(ui: &mut Ui, st: &mut ViewsState) {
     let results = match_breeds(&st.match_q);
     ScrollArea::vertical().show(ui, |ui| {
         for r in results.into_iter().take(8) {
-            card_frame(ui, dark).show(ui, |ui| {
+            skins::skin_card(ui, skin_pal, |ui| {
                 ui.horizontal(|ui| {
                     render_cat_photo_card(
                         ui,
+                        skin_pal,
                         &mut st.portrait_cache,
                         r.breed_id,
                         false,
@@ -247,14 +265,19 @@ pub fn ui_matcher(ui: &mut Ui, st: &mut ViewsState) {
                     ui.add_space(10.0);
                     ui.vertical(|ui| {
                         ui.horizontal_wrapped(|ui| {
-                            ui.label(RichText::new(r.breed_name).size(16.0).strong());
-                            pill_badge(ui, &format!("Score {}", r.score), pal.accent);
+                            ui.label(RichText::new(t(r.breed_name)).size(16.0).strong());
+                            let score_s = r.score.to_string();
+                            pill_badge(
+                                ui,
+                                &t_fmt("Score {score}", &[("score", score_s.as_str())]),
+                                pal.accent,
+                            );
                         });
                         for ok in &r.reasons {
-                            ui.label(RichText::new(format!("+ {ok}")).color(pal.good));
+                            ui.label(RichText::new(format!("+ {}", t(ok))).color(pal.good));
                         }
                         for w in &r.warnings {
-                            ui.label(RichText::new(format!("! {w}")).color(pal.warn));
+                            ui.label(RichText::new(format!("! {}", t(w))).color(pal.warn));
                         }
                     });
                 });
@@ -264,18 +287,17 @@ pub fn ui_matcher(ui: &mut Ui, st: &mut ViewsState) {
     });
 }
 
-pub fn ui_encyclopedia(ui: &mut Ui, st: &mut ViewsState) {
-    let dark = ui.visuals().dark_mode;
-    let pal = palette(dark);
+pub fn ui_encyclopedia(ui: &mut Ui, st: &mut ViewsState, skin_pal: &SkinPalette) {
+    let pal = palette_from_skin(skin_pal);
     hero_header(
         ui,
-        dark,
-        "Katzen-Enzyklopädie (20 Rassen)",
-        "Kitten- & Erwachsenen-Porträt, Charakter, Fellpflege & Erbkrankheiten.",
+        skin_pal,
+        &t("Katzen-Enzyklopädie (20 Rassen)"),
+        &t("Kitten- & Erwachsenen-Porträt, Charakter, Fellpflege & Erbkrankheiten."),
     );
 
     ui.horizontal(|ui| {
-        ui.label("Suche:");
+        ui.label(t("Suche:"));
         ui.text_edit_singleline(&mut st.enc_search);
     });
     ui.add_space(4.0);
@@ -289,6 +311,9 @@ pub fn ui_encyclopedia(ui: &mut Ui, st: &mut ViewsState) {
                 || b.name.to_lowercase().contains(&q)
                 || b.temperament.to_lowercase().contains(&q)
                 || b.coat.to_lowercase().contains(&q)
+                || t(b.name).to_lowercase().contains(&q)
+                || t(b.temperament).to_lowercase().contains(&q)
+                || t(b.coat).to_lowercase().contains(&q)
         })
         .collect();
 
@@ -303,7 +328,7 @@ pub fn ui_encyclopedia(ui: &mut Ui, st: &mut ViewsState) {
                 .show(ui, |ui| {
                     for (idx, b) in &filtered {
                         let selected = st.enc_selected_idx == *idx;
-                        if ui.selectable_label(selected, b.name).clicked() {
+                        if ui.selectable_label(selected, t(b.name)).clicked() {
                             st.enc_selected_idx = *idx;
                         }
                     }
@@ -317,12 +342,17 @@ pub fn ui_encyclopedia(ui: &mut Ui, st: &mut ViewsState) {
                 .id_salt("cat_enc_detail")
                 .show(ui, |ui| {
                     if let Some(b) = CAT_BREEDS.get(st.enc_selected_idx) {
-                        card_frame(ui, dark).show(ui, |ui| {
-                            ui.heading(b.name);
+                        skins::skin_card(ui, skin_pal, |ui| {
+                            ui.heading(t(b.name));
+                            let origin_tr = t(b.origin);
                             ui.label(
-                                RichText::new(format!(
-                                    "Herkunft: {} | Gewicht: {} | Lebenserwartung: {} J.",
-                                    b.origin, b.weight_kg, b.lifespan_years
+                                RichText::new(t_fmt(
+                                    "Herkunft: {origin} | Gewicht: {weight} | Lebenserwartung: {lifespan} J.",
+                                    &[
+                                        ("origin", origin_tr.as_str()),
+                                        ("weight", b.weight_kg),
+                                        ("lifespan", b.lifespan_years),
+                                    ],
                                 ))
                                 .color(pal.text_muted),
                             );
@@ -330,6 +360,7 @@ pub fn ui_encyclopedia(ui: &mut Ui, st: &mut ViewsState) {
                             ui.horizontal_wrapped(|ui| {
                                 render_cat_photo_card(
                                     ui,
+                                    skin_pal,
                                     &mut st.portrait_cache,
                                     b.id,
                                     true,
@@ -340,6 +371,7 @@ pub fn ui_encyclopedia(ui: &mut Ui, st: &mut ViewsState) {
                                 ui.add_space(12.0);
                                 render_cat_photo_card(
                                     ui,
+                                    skin_pal,
                                     &mut st.portrait_cache,
                                     b.id,
                                     false,
@@ -349,15 +381,30 @@ pub fn ui_encyclopedia(ui: &mut Ui, st: &mut ViewsState) {
                                 );
                             });
                             ui.add_space(6.0);
-                            ui.label(format!("Fell: {} (Pflege {}/5)", b.coat, b.grooming_level));
-                            ui.label(format!(
-                                "Energie: {}/5 | Stimmfreude: {}/5",
-                                b.energy_level, b.vocal_level
+                            let coat_tr = t(b.coat);
+                            let groom_s = b.grooming_level.to_string();
+                            ui.label(t_fmt(
+                                "Fell: {coat} (Pflege {grooming}/5)",
+                                &[("coat", coat_tr.as_str()), ("grooming", groom_s.as_str())],
                             ));
-                            ui.label(format!("Wesen: {}", b.temperament));
+                            let energy_s = b.energy_level.to_string();
+                            let vocal_s = b.vocal_level.to_string();
+                            ui.label(t_fmt(
+                                "Energie: {energy}/5 | Stimmfreude: {vocal}/5",
+                                &[("energy", energy_s.as_str()), ("vocal", vocal_s.as_str())],
+                            ));
+                            let temp_tr = t(b.temperament);
+                            ui.label(t_fmt(
+                                "Wesen: {temperament}",
+                                &[("temperament", temp_tr.as_str())],
+                            ));
+                            let health_tr = t(b.health_notes);
                             ui.label(
-                                RichText::new(format!("Gesundheit: {}", b.health_notes))
-                                    .color(pal.warn),
+                                RichText::new(t_fmt(
+                                    "Gesundheit: {health}",
+                                    &[("health", health_tr.as_str())],
+                                ))
+                                .color(pal.warn),
                             );
                         });
                     }
@@ -365,16 +412,16 @@ pub fn ui_encyclopedia(ui: &mut Ui, st: &mut ViewsState) {
         });
 }
 
-pub fn ui_breeders_and_rescue(ui: &mut Ui, st: &mut ViewsState) {
-    let dark = ui.visuals().dark_mode;
+pub fn ui_breeders_and_rescue(ui: &mut Ui, st: &mut ViewsState, skin_pal: &SkinPalette) {
     hero_header(
         ui,
-        dark,
-        "Züchter & Katzenschutz / Tierheim",
-        "Seriöse Vereine (FIFe, TICA, KKÖ), Tierheime & Red-Flags gegen Vermehrer.",
+        skin_pal,
+        &t("Züchter & Katzenschutz / Tierheim"),
+        &t("Seriöse Vereine (FIFe, TICA, KKÖ), Tierheime & Red-Flags gegen Vermehrer."),
     );
     render_cat_photo_banner(
         ui,
+        skin_pal,
         &mut st.portrait_cache,
         &[
             ("ragdoll", true, "Seriöse Kitten-Aufzucht"),
@@ -385,33 +432,33 @@ pub fn ui_breeders_and_rescue(ui: &mut Ui, st: &mut ViewsState) {
         170.0,
     );
     ScrollArea::vertical().show(ui, |ui| {
-        card_frame(ui, dark).show(ui, |ui| {
-            ui.heading("Checkliste seriöse Zucht");
-            ui.label("- Vereinszugehörigkeit (KKÖ / ÖVEK / FIFe / DEKZV / TICA) mit Stammbaum.");
-            ui.label("- Abgabe NICHT vor der 12.-14. Lebenswoche (voll geimpft, entwurmt, sozialisiert).");
-            ui.label("- Eltern nachweislich auf HCM (Herzultraschall) & PKD (Nieren) getestet.");
-            ui.label("- Keine Abgabe von Wohnungs-Kitten in Einzelhaltung.");
+        skins::skin_card(ui, skin_pal, |ui| {
+            ui.heading(t("Checkliste seriöse Zucht"));
+            ui.label(t("- Vereinszugehörigkeit (KKÖ / ÖVEK / FIFe / DEKZV / TICA) mit Stammbaum."));
+            ui.label(t("- Abgabe NICHT vor der 12.-14. Lebenswoche (voll geimpft, entwurmt, sozialisiert)."));
+            ui.label(t("- Eltern nachweislich auf HCM (Herzultraschall) & PKD (Nieren) getestet."));
+            ui.label(t("- Keine Abgabe von Wohnungs-Kitten in Einzelhaltung."));
         });
         ui.add_space(6.0);
-        card_frame(ui, dark).show(ui, |ui| {
-            ui.heading("Tierschutz & Tierheime (Auswahl Österreich/DACH)");
-            ui.label("- TierQuarTier Wien (1220): Moderne Katzenabteilung, klare Vermittlungschecks.");
-            ui.label("- Wiener Tierschutzverein (Tierschutzhaus Vösendorf): Kitten, Paar-Katzen & Senioren.");
-            ui.label("- Pfotenhilfe Lochen / Arche Noah Graz / Katzenhilfe lokal.");
+        skins::skin_card(ui, skin_pal, |ui| {
+            ui.heading(t("Tierschutz & Tierheime (Auswahl Österreich/DACH)"));
+            ui.label(t("- TierQuarTier Wien (1220): Moderne Katzenabteilung, klare Vermittlungschecks."));
+            ui.label(t("- Wiener Tierschutzverein (Tierschutzhaus Vösendorf): Kitten, Paar-Katzen & Senioren."));
+            ui.label(t("- Pfotenhilfe Lochen / Arche Noah Graz / Katzenhilfe lokal."));
         });
     });
 }
 
-pub fn ui_behavior(ui: &mut Ui, st: &mut ViewsState) {
-    let dark = ui.visuals().dark_mode;
+pub fn ui_behavior(ui: &mut Ui, st: &mut ViewsState, skin_pal: &SkinPalette) {
     hero_header(
         ui,
-        dark,
-        "Verhalten, Erziehung & 2-Katzen-Regel",
-        "Stubenreinheit, Kratzmöbel, Gittertür-Vergesellschaftung & Clickertraining.",
+        skin_pal,
+        &t("Verhalten, Erziehung & 2-Katzen-Regel"),
+        &t("Stubenreinheit, Kratzmöbel, Gittertür-Vergesellschaftung & Clickertraining."),
     );
     render_cat_photo_banner(
         ui,
+        skin_pal,
         &mut st.portrait_cache,
         &[
             ("siam", false, "2-Katzen-Regel & Sozialverhalten"),
@@ -421,26 +468,26 @@ pub fn ui_behavior(ui: &mut Ui, st: &mut ViewsState) {
         170.0,
     );
     ScrollArea::vertical().show(ui, |ui| {
-        card_frame(ui, dark).show(ui, |ui| {
-            ui.heading("Die goldenen Regeln");
-            ui.label("- 2-Katzen-Regel: Kätzchen und junge Wohnungskatzen brauchen kätzische Gesellschaft (Ausnahme: ausdrückliche erwachsene Einzelkatzen aus dem Tierschutz).");
-            ui.label("- Katzenklo-Formel (n + 1): Anzahl Katzen + 1 Klos, offen, feines Klumpstreu, räumlich getrennt von Futter & Wasser.");
-            ui.label("- Kratzen umlenken: Stabile hohe Kratzstämme an Laufwegen (nicht im Eck versteckt).");
-            ui.label("- Langsame Vergesellschaftung: Neue Katze zuerst in Ankunftszimmer, Geruchstausch, dann Gittertür mit Leckerlis.");
+        skins::skin_card(ui, skin_pal, |ui| {
+            ui.heading(t("Die goldenen Regeln"));
+            ui.label(t("- 2-Katzen-Regel: Kätzchen und junge Wohnungskatzen brauchen kätzische Gesellschaft (Ausnahme: ausdrückliche erwachsene Einzelkatzen aus dem Tierschutz)."));
+            ui.label(t("- Katzenklo-Formel (n + 1): Anzahl Katzen + 1 Klos, offen, feines Klumpstreu, räumlich getrennt von Futter & Wasser."));
+            ui.label(t("- Kratzen umlenken: Stabile hohe Kratzstämme an Laufwegen (nicht im Eck versteckt)."));
+            ui.label(t("- Langsame Vergesellschaftung: Neue Katze zuerst in Ankunftszimmer, Geruchstausch, dann Gittertür mit Leckerlis."));
         });
     });
 }
 
-pub fn ui_seniors(ui: &mut Ui, st: &mut ViewsState) {
-    let dark = ui.visuals().dark_mode;
+pub fn ui_seniors(ui: &mut Ui, st: &mut ViewsState, skin_pal: &SkinPalette) {
     hero_header(
         ui,
-        dark,
-        "Alte Katzen (Senioren 11+)",
-        "Nierendiät (CNI), Arthrose-Hilfen, Hyperthyreose & Demenz-Nachtlicht.",
+        skin_pal,
+        &t("Alte Katzen (Senioren 11+)"),
+        &t("Nierendiät (CNI), Arthrose-Hilfen, Hyperthyreose & Demenz-Nachtlicht."),
     );
     render_cat_photo_banner(
         ui,
+        skin_pal,
         &mut st.portrait_cache,
         &[
             ("heilige_birma", false, "Würdevolles Altern"),
@@ -450,100 +497,136 @@ pub fn ui_seniors(ui: &mut Ui, st: &mut ViewsState) {
         170.0,
     );
     ScrollArea::vertical().show(ui, |ui| {
-        card_frame(ui, dark).show(ui, |ui| {
-            ui.heading("Senioren-Vorsorge ab 10 Jahren");
-            ui.label("- Jährliches Geriatrie-Blutbild inkl. SDMA (Niere), T4 (Schilddrüse) & Blutdruck.");
-            ui.label("- Arthrose erkennen: Katze springt nicht mehr auf die Fensterbank -> Aufstiegshilfen / Rampen, flacher Klo-Einstieg, Wärmekissen.");
-            ui.label("- CNI-Management: Hochwertiges Nierenfutter / Phosphatbinder, mehrere Trinkbrunnen.");
-            ui.label("- Nächtliches Miauen (kognitive Dysfunktion): Kleines Nachtlicht, feste Rituale.");
+        skins::skin_card(ui, skin_pal, |ui| {
+            ui.heading(t("Senioren-Vorsorge ab 10 Jahren"));
+            ui.label(t("- Jährliches Geriatrie-Blutbild inkl. SDMA (Niere), T4 (Schilddrüse) & Blutdruck."));
+            ui.label(t("- Arthrose erkennen: Katze springt nicht mehr auf die Fensterbank -> Aufstiegshilfen / Rampen, flacher Klo-Einstieg, Wärmekissen."));
+            ui.label(t("- CNI-Management: Hochwertiges Nierenfutter / Phosphatbinder, mehrere Trinkbrunnen."));
+            ui.label(t("- Nächtliches Miauen (kognitive Dysfunktion): Kleines Nachtlicht, feste Rituale."));
         });
     });
 }
 
-pub fn ui_medical_and_insurance(ui: &mut Ui, st: &mut ViewsState, store: &Arc<KittyStore>) {
-    let dark = ui.visuals().dark_mode;
-    let pal = palette(dark);
+pub fn ui_medical_and_insurance(
+    ui: &mut Ui,
+    st: &mut ViewsState,
+    store: &Arc<KittyStore>,
+    skin_pal: &SkinPalette,
+) {
+    let pal = palette_from_skin(skin_pal);
     hero_header(
         ui,
-        dark,
-        "Medizin, Tierspitäler & Versicherung",
-        "Typische Katzenkrankheiten, 24h Notfallkliniken, Versicherungen & Tierarzt-Log.",
+        skin_pal,
+        &t("Medizin, Tierspitäler & Versicherung"),
+        &t("Typische Katzenkrankheiten, 24h Notfallkliniken, Versicherungen & Tierarzt-Log."),
     );
     ScrollArea::vertical().show(ui, |ui| {
-        card_frame(ui, dark).show(ui, |ui| {
-            ui.heading("Typische Katzenkrankheiten");
-            ui.label("- FORL (Zahnresorption): Sehr schmerzhaft, äußerlich oft unsichtbar -> Dentalröntgen nötig!");
-            ui.label("- CNI (Chronische Niereninsuffizienz): Viel trinken/urinieren, Gewichtsverlust.");
-            ui.label("- FLUTD / Harnröhrenverschluss (Kater-Notfall!): Häufiges erfolgloses Pressen am Klo -> SOFORT Notdienst!");
-            ui.label("- HCM (Hypertrophe Kardiomyopathie): Herzwandverdickung, besonders bei BKH, Maine Coon, Ragdoll.");
+        skins::skin_card(ui, skin_pal, |ui| {
+            ui.heading(t("Typische Katzenkrankheiten"));
+            ui.label(t("- FORL (Zahnresorption): Sehr schmerzhaft, äußerlich oft unsichtbar -> Dentalröntgen nötig!"));
+            ui.label(t("- CNI (Chronische Niereninsuffizienz): Viel trinken/urinieren, Gewichtsverlust."));
+            ui.label(t("- FLUTD / Harnröhrenverschluss (Kater-Notfall!): Häufiges erfolgloses Pressen am Klo -> SOFORT Notdienst!"));
+            ui.label(t("- HCM (Hypertrophe Kardiomyopathie): Herzwandverdickung, besonders bei BKH, Maine Coon, Ragdoll."));
         });
         ui.add_space(6.0);
-        card_frame(ui, dark).show(ui, |ui| {
-            ui.heading("Notfall-Kliniken & Überweisungsspitäler");
+        skins::skin_card(ui, skin_pal, |ui| {
+            ui.heading(t("Notfall-Kliniken & Überweisungsspitäler"));
             for h in VET_HOSPITALS {
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new(h.name).strong());
-                    ui.label(format!("({})", h.city));
+                    skins::status_led(
+                        ui,
+                        if h.emergency_24h {
+                            pal.danger
+                        } else {
+                            pal.good
+                        },
+                    );
+                    ui.label(RichText::new(t(h.name)).strong());
+                    ui.label(format!("({})", t(h.city)));
                     if h.emergency_24h {
-                        pill_badge(ui, "24h NOTFALL", pal.danger);
+                        pill_badge(ui, &t("24h NOTFALL"), pal.danger);
                     }
                 });
-                ui.label(RichText::new(format!("  {} - {}", h.kind, h.specialty)).color(pal.text_muted));
+                ui.label(
+                    RichText::new(format!("  {} - {}", t(h.kind), t(h.specialty)))
+                        .color(pal.text_muted),
+                );
             }
         });
         ui.add_space(6.0);
-        card_frame(ui, dark).show(ui, |ui| {
-            ui.heading("Katzen-Versicherungen (OP & Voll)");
+        skins::skin_card(ui, skin_pal, |ui| {
+            ui.heading(t("Katzen-Versicherungen (OP & Voll)"));
             for ins in CAT_INSURANCES {
-                ui.label(RichText::new(format!("{} | {} | {}", ins.provider, ins.plan_type, ins.approx_monthly_eur)).strong());
-                ui.label(RichText::new(format!("  {}", ins.highlights)).color(pal.text_muted));
+                ui.label(
+                    RichText::new(format!(
+                        "{} | {} | {}",
+                        t(ins.provider),
+                        t(ins.plan_type),
+                        ins.approx_monthly_eur
+                    ))
+                    .strong(),
+                );
+                ui.label(RichText::new(format!("  {}", t(ins.highlights))).color(pal.text_muted));
             }
         });
         ui.add_space(6.0);
-        card_frame(ui, dark).show(ui, |ui| {
-            ui.heading("Tierarzt-Besuch dokumentieren");
+        skins::skin_card(ui, skin_pal, |ui| {
+            ui.heading(t("Tierarzt-Besuch dokumentieren"));
             ui.horizontal(|ui| {
-                ui.label("Datum:");
+                ui.label(t("Datum:"));
                 ui.text_edit_singleline(&mut st.vet_date);
-                ui.label("Klinik:");
+                ui.label(t("Klinik:"));
                 ui.text_edit_singleline(&mut st.vet_clinic);
             });
             ui.horizontal(|ui| {
-                ui.label("Grund:");
+                ui.label(t("Grund:"));
                 ui.text_edit_singleline(&mut st.vet_reason);
-                ui.label("Befund:");
+                ui.label(t("Befund:"));
                 ui.text_edit_singleline(&mut st.vet_diag);
-                ui.label("EUR:");
+                ui.label(t("EUR:"));
                 ui.text_edit_singleline(&mut st.vet_cost);
             });
-            if ui.button("Tierarzt-Besuch speichern").clicked() {
+            if ui.button(t("Tierarzt-Besuch speichern")).clicked() {
                 let cost = st.vet_cost.trim().replace(',', ".").parse::<f64>().ok();
                 if store
-                    .add_vet_visit(&st.vet_date, &st.vet_clinic, &st.vet_reason, &st.vet_diag, cost)
+                    .add_vet_visit(
+                        &st.vet_date,
+                        &st.vet_clinic,
+                        &st.vet_reason,
+                        &st.vet_diag,
+                        cost,
+                    )
                     .is_ok()
                 {
-                    st.status_msg = "Tierarzt-Besuch gespeichert.".into();
+                    st.status_msg = t("Tierarzt-Besuch gespeichert.");
                 }
             }
             if let Ok(list) = store.list_vet_visits() {
                 for v in list.into_iter().take(5) {
-                    ui.label(format!("{} | {} | {} - {} ({:.2} EUR)", v.date, v.clinic, v.reason, v.diagnosis, v.cost_eur.unwrap_or(0.0)));
+                    ui.label(format!(
+                        "{} | {} | {} - {} ({:.2} EUR)",
+                        v.date,
+                        v.clinic,
+                        v.reason,
+                        v.diagnosis,
+                        v.cost_eur.unwrap_or(0.0)
+                    ));
                 }
             }
         });
     });
 }
 
-pub fn ui_legal_and_vaccines(ui: &mut Ui, st: &mut ViewsState) {
-    let dark = ui.visuals().dark_mode;
+pub fn ui_legal_and_vaccines(ui: &mut Ui, st: &mut ViewsState, skin_pal: &SkinPalette) {
     hero_header(
         ui,
-        dark,
-        "Recht, Kastration & Impfplan",
-        "Österreichisches Tierschutzgesetz (TSchG), Balkonsicherung & Impfungen.",
+        skin_pal,
+        &t("Recht, Kastration & Impfplan"),
+        &t("Österreichisches Tierschutzgesetz (TSchG), Balkonsicherung & Impfungen."),
     );
     render_cat_photo_banner(
         ui,
+        skin_pal,
         &mut st.portrait_cache,
         &[
             ("russisch_blau", false, "Impfpass & Chip-Registrierung"),
@@ -557,33 +640,33 @@ pub fn ui_legal_and_vaccines(ui: &mut Ui, st: &mut ViewsState) {
         170.0,
     );
     ScrollArea::vertical().show(ui, |ui| {
-        card_frame(ui, dark).show(ui, |ui| {
-            ui.heading("Rechtliches (Österreich / DACH)");
-            ui.label("- Kastrationspflicht (AT): Alle Katzen mit regelmäßigem Zugang ins Freie müssen kastriert werden (Ausnahme bäuerliche Zucht nur unter strengen Auflagen).");
-            ui.label("- Balkon- & Fenstersicherung: Kippfensterschutz & stabiles Katzennetz verhindern tödliche Stürze und Einklemmen.");
-            ui.label("- Mikrochip & Heimtierausweis: Für EU-Reisen zwingend + Tollwutimpfung (mind. 21 Tage vor Abreise).");
+        skins::skin_card(ui, skin_pal, |ui| {
+            ui.heading(t("Rechtliches (Österreich / DACH)"));
+            ui.label(t("- Kastrationspflicht (AT): Alle Katzen mit regelmäßigem Zugang ins Freie müssen kastriert werden (Ausnahme bäuerliche Zucht nur unter strengen Auflagen)."));
+            ui.label(t("- Balkon- & Fenstersicherung: Kippfensterschutz & stabiles Katzennetz verhindern tödliche Stürze und Einklemmen."));
+            ui.label(t("- Mikrochip & Heimtierausweis: Für EU-Reisen zwingend + Tollwutimpfung (mind. 21 Tage vor Abreise)."));
         });
         ui.add_space(6.0);
-        card_frame(ui, dark).show(ui, |ui| {
-            ui.heading("Impfplan (Katze)");
-            ui.label("- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)");
-            ui.label("- 12. Woche: Auffrischung RCP (+ bei Freigang FeLV / Leukose)");
-            ui.label("- 16. Woche / 15 Monate: Grundimmunisierung abschließen; Tollwut bei Freigang/Reise.");
+        skins::skin_card(ui, skin_pal, |ui| {
+            ui.heading(t("Impfplan (Katze)"));
+            ui.label(t("- 8. Woche: Katzenschnupfen & Katzenseuche (RCP)"));
+            ui.label(t("- 12. Woche: Auffrischung RCP (+ bei Freigang FeLV / Leukose)"));
+            ui.label(t("- 16. Woche / 15 Monate: Grundimmunisierung abschließen; Tollwut bei Freigang/Reise."));
         });
     });
 }
 
-pub fn ui_cat_problems(ui: &mut Ui, st: &mut ViewsState) {
-    let dark = ui.visuals().dark_mode;
-    let pal = palette(dark);
+pub fn ui_cat_problems(ui: &mut Ui, st: &mut ViewsState, skin_pal: &SkinPalette) {
+    let pal = palette_from_skin(skin_pal);
     hero_header(
         ui,
-        dark,
-        "Katzen-Probleme ohne Beschönigung",
-        "Unsauberkeit, Möbelkratzen, 3-Uhr-Zoomies, Revieraggression & Freigänger-Gefahren.",
+        skin_pal,
+        &t("Katzen-Probleme ohne Beschönigung"),
+        &t("Unsauberkeit, Möbelkratzen, 3-Uhr-Zoomies, Revieraggression & Freigänger-Gefahren."),
     );
     render_cat_photo_banner(
         ui,
+        skin_pal,
         &mut st.portrait_cache,
         &[
             ("bengal", false, "Energie, Zoomies & Auslastung"),
@@ -594,43 +677,50 @@ pub fn ui_cat_problems(ui: &mut Ui, st: &mut ViewsState) {
     );
     ScrollArea::vertical().show(ui, |ui| {
         for prob in cat_problems() {
-            card_frame(ui, dark).show(ui, |ui| {
+            skins::skin_card(ui, skin_pal, |ui| {
                 ui.horizontal_wrapped(|ui| {
-                    pill_badge(ui, &prob.severity, pal.danger);
+                    pill_badge(ui, &t(&prob.severity), pal.danger);
                     ui.label(
-                        RichText::new(&prob.title)
+                        RichText::new(t(&prob.title))
                             .strong()
                             .size(16.0)
                             .color(pal.text_primary),
                     );
                 });
                 ui.add_space(4.0);
-                ui.label(RichText::new("Anzeichen:").strong());
-                ui.label(&prob.symptoms);
-                ui.label(RichText::new("Warum es passiert:").strong());
-                ui.label(&prob.why_it_happens);
-                ui.colored_label(pal.good, format!("Lösung & Management: {}", prob.solution));
+                ui.label(RichText::new(t("Anzeichen:")).strong());
+                ui.label(t(&prob.symptoms));
+                ui.label(RichText::new(t("Warum es passiert:")).strong());
+                ui.label(t(&prob.why_it_happens));
+                let sol_tr = t(&prob.solution);
+                ui.colored_label(
+                    pal.good,
+                    t_fmt(
+                        "Lösung & Management: {solution}",
+                        &[("solution", sol_tr.as_str())],
+                    ),
+                );
             });
             ui.add_space(6.0);
         }
     });
 }
 
-pub fn ui_cats_in_media(ui: &mut Ui, st: &mut ViewsState) {
-    let dark = ui.visuals().dark_mode;
-    let pal = palette(dark);
+pub fn ui_cats_in_media(ui: &mut Ui, st: &mut ViewsState, skin_pal: &SkinPalette) {
+    let pal = palette_from_skin(skin_pal);
     hero_header(
         ui,
-        dark,
-        "Katzen in Medien, Film & Popkultur",
-        "Von Garfield über Tom, Findus und Kater Mikesch bis Krummbein -- mit Realitäts-Check.",
+        skin_pal,
+        &t("Katzen in Medien, Film & Popkultur"),
+        &t("Von Garfield über Tom, Findus und Kater Mikesch bis Krummbein -- mit Realitäts-Check."),
     );
     ScrollArea::vertical().show(ui, |ui| {
         for cat in media_cats() {
-            card_frame(ui, dark).show(ui, |ui| {
+            skins::skin_card(ui, skin_pal, |ui| {
                 ui.horizontal(|ui| {
                     render_cat_photo_card(
                         ui,
+                        skin_pal,
                         &mut st.portrait_cache,
                         &cat.photo_breed_id,
                         false,
@@ -641,18 +731,19 @@ pub fn ui_cats_in_media(ui: &mut Ui, st: &mut ViewsState) {
                     ui.add_space(12.0);
                     ui.vertical(|ui| {
                         ui.label(
-                            RichText::new(&cat.name)
+                            RichText::new(t(&cat.name))
                                 .strong()
                                 .size(17.5)
                                 .color(pal.text_primary),
                         );
-                        ui.label(RichText::new(&cat.era_and_medium).color(pal.accent));
+                        ui.label(RichText::new(t(&cat.era_and_medium)).color(pal.accent));
                         ui.add_space(4.0);
-                        ui.label(&cat.story);
+                        ui.label(t(&cat.story));
                         ui.add_space(4.0);
+                        let check_tr = t(&cat.reality_check);
                         ui.colored_label(
                             pal.warn,
-                            format!("Realitäts-Check: {}", cat.reality_check),
+                            t_fmt("Realitäts-Check: {check}", &[("check", check_tr.as_str())]),
                         );
                     });
                 });
@@ -662,62 +753,89 @@ pub fn ui_cats_in_media(ui: &mut Ui, st: &mut ViewsState) {
     });
 }
 
-pub fn ui_toxins(ui: &mut Ui, st: &mut ViewsState) {
-    let dark = ui.visuals().dark_mode;
-    let pal = palette(dark);
+pub fn ui_toxins(ui: &mut Ui, st: &mut ViewsState, skin_pal: &SkinPalette) {
+    let pal = palette_from_skin(skin_pal);
     hero_header(
         ui,
-        dark,
-        "Gift-Lexikon & Notfall-Check",
-        "Lilien, Paracetamol, Teebaumöl, Pflanzen & Lebensmittel sofort prüfen.",
+        skin_pal,
+        &t("Gift-Lexikon & Notfall-Check"),
+        &t("Lilien, Paracetamol, Teebaumöl, Pflanzen & Lebensmittel sofort prüfen."),
     );
     ui.horizontal(|ui| {
-        ui.label("Substanz / Pflanze:");
+        ui.label(t("Substanz / Pflanze:"));
         ui.text_edit_singleline(&mut st.tox_query);
     });
     ui.add_space(6.0);
-    let hits = check_toxin(&st.tox_query);
+    let q = st.tox_query.trim().to_lowercase();
+    let hits: Vec<&_> = TOXIC_ITEMS
+        .iter()
+        .filter(|item| {
+            q.is_empty()
+                || item.name.to_lowercase().contains(&q)
+                || item.symptoms.to_lowercase().contains(&q)
+                || item.severity.to_lowercase().contains(&q)
+                || t(item.name).to_lowercase().contains(&q)
+                || t(item.symptoms).to_lowercase().contains(&q)
+                || t(item.severity).to_lowercase().contains(&q)
+        })
+        .collect();
     ScrollArea::vertical().show(ui, |ui| {
-        for t in hits {
-            card_frame(ui, dark).show(ui, |ui| {
+        for item in hits {
+            skins::skin_card(ui, skin_pal, |ui| {
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new(t.name).size(15.0).strong());
-                    pill_badge(ui, t.severity, pal.danger);
+                    skins::status_led(ui, pal.danger);
+                    ui.label(RichText::new(t(item.name)).size(15.0).strong());
+                    pill_badge(ui, &t(item.severity), pal.danger);
                 });
-                ui.label(format!("Symptome: {}", t.symptoms));
-                ui.label(RichText::new(format!("Sofortmaßnahme: {}", t.action)).color(pal.warn));
+                let sym_tr = t(item.symptoms);
+                ui.label(t_fmt(
+                    "Symptome: {symptoms}",
+                    &[("symptoms", sym_tr.as_str())],
+                ));
+                let act_tr = t(item.action);
+                ui.label(
+                    RichText::new(t_fmt(
+                        "Sofortmaßnahme: {action}",
+                        &[("action", act_tr.as_str())],
+                    ))
+                    .color(pal.warn),
+                );
             });
             ui.add_space(4.0);
         }
     });
 }
 
-pub fn ui_diary_and_calendar(ui: &mut Ui, st: &mut ViewsState, store: &Arc<KittyStore>) {
-    let dark = ui.visuals().dark_mode;
+pub fn ui_diary_and_calendar(
+    ui: &mut Ui,
+    st: &mut ViewsState,
+    store: &Arc<KittyStore>,
+    skin_pal: &SkinPalette,
+) {
     hero_header(
         ui,
-        dark,
-        "Katzi-Tagebuch & Sitter-Kalender",
-        "Gewicht, Stimmung, Pflege & Katzensitter-Betreuung lokal in SQLite speichern.",
+        skin_pal,
+        &t("Katzi-Tagebuch & Sitter-Kalender"),
+        &t("Gewicht, Stimmung, Pflege & Katzensitter-Betreuung lokal in SQLite speichern."),
     );
     ui.columns(2, |cols| {
-        card_frame(&cols[0], dark).show(&mut cols[0], |ui| {
-            ui.heading("Tagebuch-Eintrag");
+        skins::skin_card(&mut cols[0], skin_pal, |ui| {
+            ui.heading(t("Tagebuch-Eintrag"));
             ui.horizontal(|ui| {
-                ui.label("Datum:");
+                ui.label(t("Datum:"));
                 ui.text_edit_singleline(&mut st.diary_date);
-                ui.label("Gewicht (kg):");
+                ui.label(t("Gewicht (kg):"));
                 ui.text_edit_singleline(&mut st.diary_weight);
             });
             ui.horizontal(|ui| {
-                ui.label("Titel:");
+                ui.label(t("Titel:"));
                 ui.text_edit_singleline(&mut st.diary_title);
-                ui.label("Stimmung:");
+                ui.label(t("Stimmung:"));
                 ui.text_edit_singleline(&mut st.diary_mood);
             });
-            ui.label("Notizen:");
+            ui.label(t("Notizen:"));
             ui.text_edit_multiline(&mut st.diary_notes);
-            if ui.button("Eintrag speichern").clicked() && !st.diary_title.trim().is_empty() {
+            if ui.button(t("Eintrag speichern")).clicked() && !st.diary_title.trim().is_empty() {
                 let w = st.diary_weight.trim().replace(',', ".").parse::<f64>().ok();
                 if store
                     .add_diary(
@@ -732,7 +850,7 @@ pub fn ui_diary_and_calendar(ui: &mut Ui, st: &mut ViewsState, store: &Arc<Kitty
                 {
                     st.diary_title.clear();
                     st.diary_notes.clear();
-                    st.status_msg = "Tagebuch-Eintrag gespeichert.".into();
+                    st.status_msg = t("Tagebuch-Eintrag gespeichert.");
                 }
             }
             ui.separator();
@@ -749,23 +867,23 @@ pub fn ui_diary_and_calendar(ui: &mut Ui, st: &mut ViewsState, store: &Arc<Kitty
             }
         });
 
-        card_frame(&cols[1], dark).show(&mut cols[1], |ui| {
-            ui.heading("Katzensitter-Kalender");
+        skins::skin_card(&mut cols[1], skin_pal, |ui| {
+            ui.heading(t("Katzensitter-Kalender"));
             ui.horizontal(|ui| {
-                ui.label("Von:");
+                ui.label(t("Von:"));
                 ui.text_edit_singleline(&mut st.cal_start);
-                ui.label("Bis:");
+                ui.label(t("Bis:"));
                 ui.text_edit_singleline(&mut st.cal_end);
             });
             ui.horizontal(|ui| {
-                ui.label("Sitter:");
+                ui.label(t("Sitter:"));
                 ui.text_edit_singleline(&mut st.cal_sitter);
-                ui.label("Beziehung:");
+                ui.label(t("Beziehung:"));
                 ui.text_edit_singleline(&mut st.cal_rel);
             });
-            ui.label("Fütterung & Hinweise:");
+            ui.label(t("Fütterung & Hinweise:"));
             ui.text_edit_multiline(&mut st.cal_notes);
-            if ui.button("Sitter-Termin speichern").clicked()
+            if ui.button(t("Sitter-Termin speichern")).clicked()
                 && !st.cal_sitter.trim().is_empty()
                 && store
                     .add_sitter_event(
@@ -779,7 +897,7 @@ pub fn ui_diary_and_calendar(ui: &mut Ui, st: &mut ViewsState, store: &Arc<Kitty
                     .is_ok()
             {
                 st.cal_sitter.clear();
-                st.status_msg = "Sitter-Termin gespeichert.".into();
+                st.status_msg = t("Sitter-Termin gespeichert.");
             }
             ui.separator();
             if let Ok(events) = store.list_sitter_events() {
@@ -798,74 +916,97 @@ pub fn ui_diary_and_calendar(ui: &mut Ui, st: &mut ViewsState, store: &Arc<Kitty
     });
 }
 
-pub fn ui_tools_and_photos(ui: &mut Ui, st: &mut ViewsState, store: &Arc<KittyStore>) {
-    let dark = ui.visuals().dark_mode;
+pub fn ui_tools_and_photos(
+    ui: &mut Ui,
+    st: &mut ViewsState,
+    store: &Arc<KittyStore>,
+    skin_pal: &SkinPalette,
+) {
     hero_header(
         ui,
-        dark,
-        "Rechner & Katzi-Phototool",
-        "Futterration, Katzenklo-Formel (n+1), Menschenjahre & Foto-Archiv.",
+        skin_pal,
+        &t("Rechner & Katzi-Phototool"),
+        &t("Futterration, Katzenklo-Formel (n+1), Menschenjahre & Foto-Archiv."),
     );
     ui.columns(2, |cols| {
-        card_frame(&cols[0], dark).show(&mut cols[0], |ui| {
-            ui.heading("Futter-, Klo- & Altersrechner");
+        skins::skin_card(&mut cols[0], skin_pal, |ui| {
+            ui.heading(t("Futter-, Klo- & Altersrechner"));
             ui.horizontal(|ui| {
-                ui.label("Gewicht (kg):");
+                ui.label(t("Gewicht (kg):"));
                 ui.add(egui::Slider::new(&mut st.food_weight_kg, 0.5..=12.0));
-                ui.checkbox(&mut st.food_is_kitten, "Kitten");
+                ui.checkbox(&mut st.food_is_kitten, t("Kitten"));
             });
             ui.horizontal(|ui| {
-                ui.label("Aktivität:");
-                ui.selectable_value(&mut st.food_activity, "ruhig".into(), "Ruhig");
-                ui.selectable_value(&mut st.food_activity, "normal".into(), "Normal");
-                ui.selectable_value(&mut st.food_activity, "aktiv".into(), "Aktiv");
+                ui.label(t("Aktivität:"));
+                ui.selectable_value(&mut st.food_activity, "ruhig".into(), t("Ruhig"));
+                ui.selectable_value(&mut st.food_activity, "normal".into(), t("Normal"));
+                ui.selectable_value(&mut st.food_activity, "aktiv".into(), t("Aktiv"));
             });
             let (kcal, wet, dry) =
                 food_ration_grams(st.food_weight_kg, st.food_is_kitten, &st.food_activity);
+            let kcal_s = format!("{kcal:.0}");
+            let wet_s = format!("{wet:.0}");
+            let dry_s = format!("{dry:.0}");
             ui.label(
-                RichText::new(format!(
-                    "Bedarf: ~{kcal:.0} kcal/Tag -> {wet:.0} g Nassfutter ODER {dry:.0} g Trockenfutter"
+                RichText::new(t_fmt(
+                    "Bedarf: ~{kcal} kcal/Tag -> {wet} g Nassfutter ODER {dry} g Trockenfutter",
+                    &[
+                        ("kcal", kcal_s.as_str()),
+                        ("wet", wet_s.as_str()),
+                        ("dry", dry_s.as_str()),
+                    ],
                 ))
                 .strong(),
             );
             ui.separator();
             ui.horizontal(|ui| {
-                ui.label("Katzenjahre:");
+                ui.label(t("Katzenjahre:"));
                 ui.add(egui::Slider::new(&mut st.age_years, 0.5..=22.0));
             });
-            ui.label(format!(
-                "Entspricht ca. {:.0} Menschenjahren",
-                cat_human_age(st.age_years)
+            let human_s = format!("{:.0}", cat_human_age(st.age_years));
+            ui.label(t_fmt(
+                "Entspricht ca. {years} Menschenjahren",
+                &[("years", human_s.as_str())],
             ));
             ui.separator();
             ui.horizontal(|ui| {
-                ui.label("Anzahl Katzen:");
+                ui.label(t("Anzahl Katzen:"));
                 ui.add(egui::Slider::new(&mut st.num_cats_for_litter, 1..=8));
             });
-            ui.label(format!(
-                "Empfohlene Katzenklos (n + 1): {} Klos",
-                st.num_cats_for_litter + 1
+            let litter_s = (st.num_cats_for_litter + 1).to_string();
+            ui.label(t_fmt(
+                "Empfohlene Katzenklos (n + 1): {count} Klos",
+                &[("count", litter_s.as_str())],
             ));
         });
 
-        card_frame(&cols[1], dark).show(&mut cols[1], |ui| {
-            ui.heading("Katzi-Phototool");
+        skins::skin_card(&mut cols[1], skin_pal, |ui| {
+            ui.heading(t("Katzi-Phototool"));
             ui.horizontal(|ui| {
-                ui.label("Katzenname:");
+                ui.label(t("Katzenname:"));
                 ui.text_edit_singleline(&mut st.photo_cat);
             });
             ui.horizontal(|ui| {
-                ui.label("Preset:");
-                ui.selectable_value(&mut st.photo_preset, "Sonnenfenster Warm".into(), "Sonnenfenster");
-                ui.selectable_value(&mut st.photo_preset, "Augen-Fokus".into(), "Augen-Fokus");
-                ui.selectable_value(&mut st.photo_preset, "Kitten-Pastell".into(), "Kitten-Pastell");
+                ui.label(t("Preset:"));
+                ui.selectable_value(
+                    &mut st.photo_preset,
+                    "Sonnenfenster Warm".into(),
+                    t("Sonnenfenster"),
+                );
+                ui.selectable_value(&mut st.photo_preset, "Augen-Fokus".into(), t("Augen-Fokus"));
+                ui.selectable_value(
+                    &mut st.photo_preset,
+                    "Kitten-Pastell".into(),
+                    t("Kitten-Pastell"),
+                );
             });
             ui.horizontal(|ui| {
-                ui.label("Bildpfad:");
+                ui.label(t("Bildpfad:"));
                 ui.text_edit_singleline(&mut st.photo_path);
-                if ui.button("Datei...").clicked() {
+                if ui.button(t("Datei...")).clicked() {
+                    let filter_name = t("Bilder");
                     if let Some(p) = rfd::FileDialog::new()
-                        .add_filter("Bilder", &["png", "jpg", "jpeg", "webp"])
+                        .add_filter(&filter_name, &["png", "jpg", "jpeg", "webp"])
                         .pick_file()
                     {
                         st.photo_path = p.display().to_string();
@@ -873,22 +1014,30 @@ pub fn ui_tools_and_photos(ui: &mut Ui, st: &mut ViewsState, store: &Arc<KittySt
                 }
             });
             ui.horizontal(|ui| {
-                ui.label("Caption:");
+                ui.label(t("Caption:"));
                 ui.text_edit_singleline(&mut st.photo_caption);
             });
-            if ui.button("Foto-Metadaten speichern").clicked()
+            if ui.button(t("Foto-Metadaten speichern")).clicked()
                 && !st.photo_path.trim().is_empty()
                 && store
-                    .add_photo(&st.photo_cat, &st.photo_path, &st.photo_preset, &st.photo_caption)
+                    .add_photo(
+                        &st.photo_cat,
+                        &st.photo_path,
+                        &st.photo_preset,
+                        &st.photo_caption,
+                    )
                     .is_ok()
             {
                 st.photo_caption.clear();
-                st.status_msg = "Foto gespeichert.".into();
+                st.status_msg = t("Foto gespeichert.");
             }
             ui.separator();
             if let Ok(photos) = store.list_photos() {
                 for p in photos.into_iter().take(6) {
-                    ui.label(format!("{} | {} [{}] - {}", p.created_at, p.cat_name, p.preset, p.caption));
+                    ui.label(format!(
+                        "{} | {} [{}] - {}",
+                        p.created_at, p.cat_name, p.preset, p.caption
+                    ));
                 }
             }
         });
